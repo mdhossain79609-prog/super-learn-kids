@@ -1,1 +1,384 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111827">
+<title>SUPER LEARN KIDS - 50 Fruits</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{
+ font-family:Arial,sans-serif;
+ background:radial-gradient(circle at top,#344d85,#10172c 70%,#080d19);
+ color:white;display:flex;justify-content:center;
+ align-items:center;padding:7px
+}
+.laptop{
+ width:100%;max-width:900px;height:100%;max-height:950px;
+ display:flex;flex-direction:column;gap:4px;overflow:hidden
+}
+.brand{
+ flex:0 0 32px;display:flex;align-items:center;
+ justify-content:center;font-weight:1000;
+ font-size:clamp(17px,4vw,25px);letter-spacing:2px;
+ text-shadow:0 3px 0 #164f9b,0 5px 10px #000
+}
+.brand span{color:#ffe14a}
+.monitor{
+ flex:0 0 31%;min-height:130px;max-height:290px;
+ background:linear-gradient(145deg,#505968,#141923);
+ padding:8px;border-radius:15px;border:2px solid #7c879b;
+ box-shadow:0 7px 0 #080b12,0 12px 20px #0008
+}
+.screen{
+ width:100%;height:100%;
+ background:radial-gradient(circle,#222,#000 75%);
+ border:4px solid #07090d;border-radius:8px;
+ display:flex;flex-direction:column;justify-content:center;
+ align-items:center;overflow:hidden;position:relative
+}
+.screen-picture{
+ font-size:clamp(75px,16vh,135px);line-height:1.1;
+ filter:drop-shadow(0 12px 9px #000);animation:pop .3s
+}
+.screen-name{
+ font-size:clamp(16px,3vw,25px);font-weight:1000;
+ letter-spacing:2px;margin-top:4px;text-align:center
+}
+.speak-main{
+ position:absolute;right:9px;bottom:9px;
+ border:0;border-radius:50%;width:42px;height:42px;
+ background:linear-gradient(#fff,#b9eaff);
+ font-size:23px;box-shadow:0 3px 0 #17609a
+}
+@keyframes pop{
+ from{transform:scale(.5);opacity:0}
+ to{transform:scale(1);opacity:1}
+}
+.stand{
+ flex:0 0 7px;width:35%;margin:0 auto;
+ background:linear-gradient(#9aa3b4,#323b4e);
+ clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)
+}
+.monitor-base{
+ flex:0 0 5px;width:55%;margin:0 auto;
+ border-radius:50%;background:linear-gradient(#b3bfd2,#394357)
+}
+.selector{
+ flex:0 0 96px;min-height:80px;
+ background:linear-gradient(145deg,#08d2ed,#0874c9);
+ padding:5px;border-radius:12px;border:2px solid #75eaff;
+ box-shadow:0 5px 0 #064b83,0 8px 12px #0007;
+ display:flex;flex-direction:column;justify-content:center
+}
+.section-title{
+ flex:0 0 22px;text-align:center;font-weight:1000;font-size:13px
+}
+.selector-row{
+ flex:1;min-height:0;display:flex;align-items:center;gap:5px
+}
+.nav{
+ flex:0 0 33px;height:48px;border:0;border-radius:9px;
+ background:linear-gradient(#fff,#c8eaff);color:#07518d;
+ font-size:22px;font-weight:bold;box-shadow:0 3px 0 #15528a
+}
+.fruit-list{
+ flex:1;min-width:0;height:100%;display:flex;align-items:center;
+ gap:9px;overflow-x:auto;overflow-y:hidden;
+ scrollbar-width:none;scroll-behavior:smooth;padding:6px 3px
+}
+.fruit-list::-webkit-scrollbar{display:none}
+.fruit-card{
+ flex:0 0 60px;height:53px;border-radius:12px;
+ border:2px solid #fff;background:linear-gradient(145deg,#fff,#d4eaff);
+ display:flex;align-items:center;justify-content:center;
+ font-size:35px;box-shadow:0 4px 0 #07558c;transition:.2s
+}
+.fruit-card.selected{
+ flex-basis:76px;height:70px;font-size:48px;
+ border:4px solid #ffe64d;
+ background:linear-gradient(145deg,#fff9cb,#fff);
+ box-shadow:0 0 0 2px #ff9d00,0 5px 0 #754600,0 0 14px #fff;
+ transform:translateY(-3px)
+}
+.keyboard{
+ flex:1 1 0%;min-height:0;background:linear-gradient(145deg,#654fc0,#30235f);
+ padding:8px;border-radius:13px;border:2px solid #a18aff;
+ box-shadow:0 5px 0 #1d1640,0 9px 15px #0008;
+ display:flex;flex-direction:column;overflow:hidden
+}
+.keyboard-title{
+ flex:0 0 35px;text-align:center;font-size:14px;
+ font-weight:1000;color:#fff5a9;display:flex;
+ align-items:center;justify-content:center
+}
+.language-scroll{
+ flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
+ padding:3px 5px 8px;scrollbar-width:thin;
+ scrollbar-color:#ffe16b #33266a
+}
+.language-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px
+}
+.language-key{
+ min-height:42px;background:linear-gradient(145deg,#fff,#dfe5f5);
+ color:#25213b;border-radius:8px;border:1px solid #fff;padding:7px;
+ display:flex;align-items:center;gap:6px;
+ box-shadow:0 3px 0 #19132f;font-size:clamp(12px,2.8vw,15px);
+ font-weight:bold;overflow-wrap:anywhere;text-align:left;
+ width:100%;cursor:pointer
+}
+.language-key:active{transform:translateY(2px);box-shadow:0 1px 0 #19132f}
+.flag{font-size:18px;flex-shrink:0}
+.counter{
+ flex:0 0 19px;text-align:center;font-size:11px;
+ font-weight:bold;color:#e6e0ff;display:flex;
+ justify-content:center;align-items:center
+}
+.bottom{
+ flex:0 0 9px;background:linear-gradient(#a5afc0,#424d63);
+ border-radius:3px 3px 12px 12px;box-shadow:0 4px 0 #151b29
+}
+@media(max-height:650px){
+ .brand{flex-basis:25px}
+ .monitor{flex-basis:29%;min-height:105px}
+ .selector{flex-basis:80px}
+ .fruit-card{height:43px;flex-basis:49px;font-size:30px}
+ .fruit-card.selected{height:58px;flex-basis:65px;font-size:40px}
+ .keyboard{padding:5px}
+ .keyboard-title{flex-basis:25px}
+ .language-key{min-height:35px;padding:5px}
+}
+@media(min-width:650px){
+ .language-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+</style>
+</head>
+
+<body>
+<div class="laptop">
+
+ <div class="brand">SUPER <span>LEARN</span> KIDS</div>
+
+ <div class="monitor">
+  <div class="screen">
+   <div class="screen-picture" id="mainPicture">🍎</div>
+   <div class="screen-name" id="mainName">APPLE</div>
+   <button class="speak-main" onclick="speakCurrentEnglish()" aria-label="Speak">🔊</button>
+  </div>
+ </div>
+
+ <div class="stand"></div>
+ <div class="monitor-base"></div>
+
+ <div class="selector">
+  <div class="section-title">🍎 SELECT YOUR FRUIT — 50 FRUITS</div>
+  <div class="selector-row">
+   <button class="nav" onclick="move(-1)">❮</button>
+   <div class="fruit-list" id="fruitList"></div>
+   <button class="nav" onclick="move(1)">❯</button>
+  </div>
+ </div>
+
+ <div class="keyboard">
+  <div class="keyboard-title">🌍 10 LANGUAGE KEYBOARD — TOUCH TO SPEAK</div>
+  <div class="language-scroll">
+   <div class="language-grid" id="languageGrid"></div>
+  </div>
+  <div class="counter" id="counter">FRUIT 1 / 50</div>
+ </div>
+
+ <div class="bottom"></div>
+</div>
+
+<script>
+const fruits=[
+{emoji:"🍎",en:"Apple",bn:"আপেল",hi:"सेब",ar:"تفاح",es:"Manzana",fr:"Pomme",ur:"سیب",zh:"苹果",ja:"りんご",de:"Apfel"},
+{emoji:"🍌",en:"Banana",bn:"কলা",hi:"केला",ar:"موز",es:"Plátano",fr:"Banane",ur:"کیلا",zh:"香蕉",ja:"バナナ",de:"Banane"},
+{emoji:"🍇",en:"Grapes",bn:"আঙুর",hi:"अंगूर",ar:"عنب",es:"Uvas",fr:"Raisins",ur:"انگور",zh:"葡萄",ja:"ぶどう",de:"Trauben"},
+{emoji:"🍊",en:"Orange",bn:"কমলা",hi:"संतरा",ar:"برتقال",es:"Naranja",fr:"Orange",ur:"سنگترہ",zh:"橙子",ja:"オレンジ",de:"Orange"},
+{emoji:"🍉",en:"Watermelon",bn:"তরমুজ",hi:"तरबूज",ar:"بطيخ",es:"Sandía",fr:"Pastèque",ur:"تربوز",zh:"西瓜",ja:"すいか",de:"Wassermelone"},
+{emoji:"🍍",en:"Pineapple",bn:"আনারস",hi:"अनानास",ar:"أناناس",es:"Piña",fr:"Ananas",ur:"انناس",zh:"菠萝",ja:"パイナップル",de:"Ananas"},
+{emoji:"🥭",en:"Mango",bn:"আম",hi:"आम",ar:"مانجو",es:"Mango",fr:"Mangue",ur:"آم",zh:"芒果",ja:"マンゴー",de:"Mango"},
+{emoji:"🍓",en:"Strawberry",bn:"স্ট্রবেরি",hi:"स्ट्रॉबेरी",ar:"فراولة",es:"Fresa",fr:"Fraise",ur:"اسٹرابیری",zh:"草莓",ja:"いちご",de:"Erdbeere"},
+{emoji:"🍐",en:"Pear",bn:"নাশপাতি",hi:"नाशपाती",ar:"كمثرى",es:"Pera",fr:"Poire",ur:"ناشپاتی",zh:"梨",ja:"なし",de:"Birne"},
+{emoji:"🍑",en:"Peach",bn:"পীচ ফল",hi:"आड़ू",ar:"خوخ",es:"Melocotón",fr:"Pêche",ur:"آڑو",zh:"桃子",ja:"もも",de:"Pfirsich"},
+{emoji:"🍒",en:"Cherry",bn:"চেরি",hi:"चेरी",ar:"كرز",es:"Cereza",fr:"Cerise",ur:"چیری",zh:"樱桃",ja:"さくらんぼ",de:"Kirsche"},
+{emoji:"🥝",en:"Kiwi",bn:"কিউই",hi:"कीवी",ar:"كيوي",es:"Kiwi",fr:"Kiwi",ur:"کیوی",zh:"猕猴桃",ja:"キウイ",de:"Kiwi"},
+{emoji:"🍋",en:"Lemon",bn:"লেবু",hi:"नींबू",ar:"ليمون",es:"Limón",fr:"Citron",ur:"لیموں",zh:"柠檬",ja:"レモン",de:"Zitrone"},
+{emoji:"🥥",en:"Coconut",bn:"নারকেল",hi:"नारियल",ar:"جوز الهند",es:"Coco",fr:"Noix de coco",ur:"ناریل",zh:"椰子",ja:"ココナッツ",de:"Kokosnuss"},
+{emoji:"🍈",en:"Melon",bn:"বাঙ্গি",hi:"खरबूजा",ar:"شمام",es:"Melón",fr:"Melon",ur:"خربوزہ",zh:"甜瓜",ja:"メロン",de:"Melone"},
+{emoji:"🫐",en:"Blueberry",bn:"ব্লুবেরি",hi:"ब्लूबेरी",ar:"توت أزرق",es:"Arándano",fr:"Myrtille",ur:"بلیو بیری",zh:"蓝莓",ja:"ブルーベリー",de:"Blaubeere"},
+{emoji:"🍅",en:"Tomato",bn:"টমেটো",hi:"टमाटर",ar:"طماطم",es:"Tomate",fr:"Tomate",ur:"ٹماٹر",zh:"番茄",ja:"トマト",de:"Tomate"},
+{emoji:"🫒",en:"Olive",bn:"জলপাই",hi:"जैतून",ar:"زيتون",es:"Aceituna",fr:"Olive",ur:"زیتون",zh:"橄榄",ja:"オリーブ",de:"Olive"},
+{emoji:"🍏",en:"Green Apple",bn:"সবুজ আপেল",hi:"हरा सेब",ar:"تفاح أخضر",es:"Manzana verde",fr:"Pomme verte",ur:"سبز سیب",zh:"青苹果",ja:"青りんご",de:"Grüner Apfel"},
+{emoji:"🍈",en:"Honeydew",bn:"মধু তরমুজ",hi:"हनीड्यू खरबूजा",ar:"شمام عسلي",es:"Melón verde",fr:"Melon miel",ur:"شہد خربوزہ",zh:"蜜瓜",ja:"ハニーデューメロン",de:"Honigmelone"},
+{emoji:"🟣",en:"Passion Fruit",bn:"প্যাশন ফল",hi:"पैशन फ्रूट",ar:"فاكهة العاطفة",es:"Maracuyá",fr:"Fruit de la passion",ur:"جوش پھل",zh:"百香果",ja:"パッションフルーツ",de:"Passionsfrucht"},
+{emoji:"🍈",en:"Guava",bn:"পেয়ারা",hi:"अमरूद",ar:"جوافة",es:"Guayaba",fr:"Goyave",ur:"امرود",zh:"番石榴",ja:"グアバ",de:"Guave"},
+{emoji:"🍈",en:"Papaya",bn:"পেঁপে",hi:"पपीता",ar:"بابايا",es:"Papaya",fr:"Papaye",ur:"پپیتا",zh:"木瓜",ja:"パパイヤ",de:"Papaya"},
+{emoji:"🍈",en:"Jackfruit",bn:"কাঁঠাল",hi:"कटहल",ar:"جاك فروت",es:"Yaca",fr:"Jacquier",ur:"کٹہل",zh:"菠萝蜜",ja:"ジャックフルーツ",de:"Jackfrucht"},
+{emoji:"🍈",en:"Avocado",bn:"অ্যাভোকাডো",hi:"एवोकाडो",ar:"أفوكادو",es:"Aguacate",fr:"Avocat",ur:"ایووکاڈو",zh:"牛油果",ja:"アボカド",de:"Avocado"},
+{emoji:"🍈",en:"Dragon Fruit",bn:"ড্রাগন ফল",hi:"ड्रैगन फ्रूट",ar:"فاكهة التنين",es:"Pitaya",fr:"Fruit du dragon",ur:"ڈریگن فروٹ",zh:"火龙果",ja:"ドラゴンフルーツ",de:"Drachenfrucht"},
+{emoji:"🍈",en:"Lychee",bn:"লিচু",hi:"लीची",ar:"ليتشي",es:"Lichi",fr:"Litchi",ur:"لیچی",zh:"荔枝",ja:"ライチ",de:"Litschi"},
+{emoji:"🍈",en:"Longan",bn:"লংগান",hi:"लोंगन",ar:"لونجان",es:"Longán",fr:"Longane",ur:"لونگن",zh:"龙眼",ja:"リュウガン",de:"Longan"},
+{emoji:"🍈",en:"Rambutan",bn:"রামবুটান",hi:"रामबूटन",ar:"رامبوتان",es:"Rambután",fr:"Ramboutan",ur:"رامبوٹن",zh:"红毛丹",ja:"ランブータン",de:"Rambutan"},
+{emoji:"🍈",en:"Durian",bn:"ডুরিয়ান",hi:"डूरियन",ar:"دوريان",es:"Durian",fr:"Durian",ur:"ڈورین",zh:"榴莲",ja:"ドリアン",de:"Durian"},
+{emoji:"🍈",en:"Tamarind",bn:"তেঁতুল",hi:"इमली",ar:"تمر هندي",es:"Tamarindo",fr:"Tamarin",ur:"املی",zh:"罗望子",ja:"タマリンド",de:"Tamarinde"},
+{emoji:"🍈",en:"Date",bn:"খেজুর",hi:"खजूर",ar:"تمر",es:"Dátil",fr:"Datte",ur:"کھجور",zh:"椰枣",ja:"デーツ",de:"Dattel"},
+{emoji:"🍈",en:"Fig",bn:"ডুমুর",hi:"अंजीर",ar:"تين",es:"Higo",fr:"Figue",ur:"انجیر",zh:"无花果",ja:"いちじく",de:"Feige"},
+{emoji:"🍈",en:"Pomegranate",bn:"ডালিম",hi:"अनार",ar:"رمان",es:"Granada",fr:"Grenade",ur:"انار",zh:"石榴",ja:"ザクロ",de:"Granatapfel"},
+{emoji:"🍈",en:"Plum",bn:"আলুবোখারা",hi:"आलूबुखारा",ar:"برقوق",es:"Ciruela",fr:"Prune",ur:"آلو بخارا",zh:"李子",ja:"プラム",de:"Pflaume"},
+{emoji:"🍈",en:"Apricot",bn:"খুবানি",hi:"खुबानी",ar:"مشمش",es:"Albaricoque",fr:"Abricot",ur:"خوبانی",zh:"杏",ja:"アンズ",de:"Aprikose"},
+{emoji:"🍈",en:"Blackberry",bn:"ব্ল্যাকবেরি",hi:"ब्लैकबेरी",ar:"توت أسود",es:"Mora",fr:"Mûre",ur:"بلیک بیری",zh:"黑莓",ja:"ブラックベリー",de:"Brombeere"},
+{emoji:"🍈",en:"Raspberry",bn:"রাস্পবেরি",hi:"रसभरी",ar:"توت العليق",es:"Frambuesa",fr:"Framboise",ur:"راسبیری",zh:"覆盆子",ja:"ラズベリー",de:"Himbeere"},
+{emoji:"🍈",en:"Cranberry",bn:"ক্র্যানবেরি",hi:"क्रैनबेरी",ar:"توت بري",es:"Arándano rojo",fr:"Canneberge",ur:"کرین بیری",zh:"蔓越莓",ja:"クランベリー",de:"Preiselbeere"},
+{emoji:"🍈",en:"Grapefruit",bn:"জাম্বুরা",hi:"चकोतरा",ar:"جريب فروت",es:"Pomelo",fr:"Pamplemousse",ur:"چکوترا",zh:"葡萄柚",ja:"グレープフルーツ",de:"Grapefruit"},
+{emoji:"🍈",en:"Sweet Lime",bn:"মিষ্টি লেবু",hi:"मौसंबी",ar:"ليمون حلو",es:"Lima dulce",fr:"Citron doux",ur:"موسمی",zh:"甜橙",ja:"スイートライム",de:"Süße Limette"},
+{emoji:"🍈",en:"Custard Apple",bn:"আতা",hi:"सीताफल",ar:"تفاح القشطة",es:"Chirimoya",fr:"Pomme cannelle",ur:"شریفہ",zh:"释迦果",ja:"カスタードアップル",de:"Zimtapfel"},
+{emoji:"🍈",en:"Star Fruit",bn:"কামরাঙা",hi:"कमरख",ar:"فاكهة النجمة",es:"Carambola",fr:"Carambole",ur:"کمروخ",zh:"杨桃",ja:"スターフルーツ",de:"Sternfrucht"},
+{emoji:"🍈",en:"Amla",bn:"আমলকী",hi:"आंवला",ar:"أملا",es:"Amla",fr:"Amla",ur:"آملہ",zh:"余甘子",ja:"アムラ",de:"Amla"},
+{emoji:"🍈",en:"Indian Jujube",bn:"কুল",hi:"बेर",ar:"عناب هندي",es:"Azufaifa india",fr:"Jujube indien",ur:"بیر",zh:"印度枣",ja:"インドナツメ",de:"Indische Jujube"},
+{emoji:"🍈",en:"Mulberry",bn:"তুঁত",hi:"शहतूत",ar:"توت",es:"Mora de morera",fr:"Mûre de mûrier",ur:"شہتوت",zh:"桑葚",ja:"マルベリー",de:"Maulbeere"},
+{emoji:"🍈",en:"Quince",bn:"কুইন্স ফল",hi:"श्रीफल",ar:"سفرجل",es:"Membrillo",fr:"Coing",ur:"بہی",zh:"榅桲",ja:"マルメロ",de:"Quitte"},
+{emoji:"🍈",en:"Persimmon",bn:"পার্সিমন",hi:"जापानी फल",ar:"كاكي",es:"Caqui",fr:"Kaki",ur:"جاپانی پھل",zh:"柿子",ja:"柿",de:"Kaki"},
+{emoji:"🍈",en:"Cantaloupe",bn:"খরমুজ",hi:"खरबूजा",ar:"شمام",es:"Cantalupo",fr:"Cantaloup",ur:"خربوزہ",zh:"哈密瓜",ja:"カンタロープ",de:"Cantaloupe"},
+{emoji:"🍈",en:"Soursop",bn:"লক্ষ্মণ ফল",hi:"रामफल",ar:"قشطة شائكة",es:"Guanábana",fr:"Corossol",ur:"سورسোপ",zh:"刺果番荔枝",ja:"サワーソップ",de:"Sauersack"},
+{emoji:"🍈",en:"Mangosteen",bn:"ম্যাঙ্গোস্টিন",hi:"मैंगोस्टीन",ar:"مانغوستين",es:"Mangostán",fr:"Mangoustan",ur:"مینگوستین",zh:"山竹",ja:"マンゴスチン",de:"Mangostane"},
+{emoji:"🍈",en:"Breadfruit",bn:"ব্রেডফ্রুট",hi:"विलायती कटहल",ar:"فاكهة الخبز",es:"Fruta del pan",fr:"Fruit à pain",ur:"بریڈ فروٹ",zh:"面包果",ja:"パンノキの実",de:"Brotfrucht"}
+];
+
+const languages=[
+{key:"bn",name:"বাংলা",flag:"🇧🇩",voice:"bn-BD"},
+{key:"en",name:"English",flag:"🇬🇧",voice:"en-US"},
+{key:"hi",name:"हिन्दी",flag:"🇮🇳",voice:"hi-IN"},
+{key:"ar",name:"العربية",flag:"🇸🇦",voice:"ar-SA"},
+{key:"es",name:"Español",flag:"🇪🇸",voice:"es-ES"},
+{key:"fr",name:"Français",flag:"🇫🇷",voice:"fr-FR"},
+{key:"ur",name:"اردو",flag:"🇵🇰",voice:"ur-PK"},
+{key:"zh",name:"中文",flag:"🇨🇳",voice:"zh-CN"},
+{key:"ja",name:"日本語",flag:"🇯🇵",voice:"ja-JP"},
+{key:"de",name:"Deutsch",flag:"🇩🇪",voice:"de-DE"}
+];
+
+let current=0;
+const fruitList=document.getElementById("fruitList");
+const mainPicture=document.getElementById("mainPicture");
+const mainName=document.getElementById("mainName");
+const languageGrid=document.getElementById("languageGrid");
+const counter=document.getElementById("counter");
+
+function speak(text,lang){
+ if(!("speechSynthesis" in window)){
+  alert("এই ব্রাউজারে Voice সুবিধা নেই।");
+  return;
+ }
+ speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang=lang;
+ utterance.rate=0.78;
+ utterance.pitch=1.08;
+ utterance.volume=1;
+
+ const voices=speechSynthesis.getVoices();
+ const shortLang=lang.toLowerCase().split("-")[0];
+ const match=voices.find(v=>v.lang.toLowerCase().startsWith(shortLang));
+ if(match) utterance.voice=match;
+
+ speechSynthesis.speak(utterance);
+}
+
+function speakCurrentEnglish(){
+ speak(fruits[current].en,"en-US");
+}
+
+function createCards(){
+ fruitList.innerHTML="";
+ fruits.forEach((fruit,index)=>{
+  const card=document.createElement("button");
+  card.className="fruit-card";
+  card.textContent=fruit.emoji;
+  card.setAttribute("aria-label",fruit.en);
+  card.onclick=()=>selectFruit(index,true);
+  fruitList.appendChild(card);
+ });
+}
+
+function showLanguages(fruit){
+ languageGrid.innerHTML="";
+ languages.forEach(lang=>{
+  const key=document.createElement("button");
+  key.className="language-key";
+  key.type="button";
+
+  const flag=document.createElement("span");
+  flag.className="flag";
+  flag.textContent=lang.flag;
+
+  const name=document.createElement("span");
+  name.textContent=lang.name+" — "+fruit[lang.key];
+
+  key.appendChild(flag);
+  key.appendChild(name);
+  key.onclick=()=>speak(fruit[lang.key],lang.voice);
+
+  languageGrid.appendChild(key);
+ });
+ document.querySelector(".language-scroll").scrollTop=0;
+}
+
+function selectFruit(index,playVoice=false){
+ current=(index+fruits.length)%fruits.length;
+ const fruit=fruits[current];
+
+ mainPicture.style.animation="none";
+ void mainPicture.offsetWidth;
+ mainPicture.textContent=fruit.emoji;
+ mainPicture.style.animation="pop .3s";
+ mainName.textContent=fruit.en.toUpperCase();
+
+ showLanguages(fruit);
+
+ const cards=fruitList.querySelectorAll(".fruit-card");
+ cards.forEach((card,i)=>{
+  card.classList.toggle("selected",i===current);
+ });
+
+ const selected=cards[current];
+ if(selected){
+  const target=selected.offsetLeft-fruitList.clientWidth/2+selected.clientWidth/2;
+  fruitList.scrollTo({left:target,behavior:"smooth"});
+ }
+
+ counter.textContent="FRUIT "+(current+1)+" / "+fruits.length;
+
+ if(playVoice) speak(fruit.en,"en-US");
+}
+
+function move(direction){
+ selectFruit(current+direction,true);
+}
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="ArrowRight")move(1);
+ if(e.key==="ArrowLeft")move(-1);
+});
+
+let startX=0;
+fruitList.addEventListener("touchstart",e=>{
+ startX=e.touches[0].clientX;
+},{passive:true});
+
+fruitList.addEventListener("touchend",e=>{
+ const distance=e.changedTouches[0].clientX-startX;
+ if(Math.abs(distance)>45)move(distance<0?1:-1);
+},{passive:true});
+
+createCards();
+selectFruit(0,false);
+
+</script>
+</body>
+</html>
