@@ -1,1 +1,752 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07152f">
+<title>SUPER LEARN KIDS - Typing Computer</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+html,body{
+ width:100%;height:100%;overflow:hidden;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(145deg,#07152f,#142d59,#07152f);
+}
+
+.app{
+ width:100%;height:100dvh;max-width:900px;margin:auto;
+ padding:8px;display:flex;flex-direction:column;gap:7px;
+}
+
+/* MONITOR */
+.monitor{
+ flex:0 0 40%;min-height:145px;max-height:330px;
+ background:linear-gradient(145deg,#26364c,#080d18);
+ border:6px solid #71869f;border-radius:20px;
+ padding:9px;display:flex;
+ box-shadow:0 7px 0 #273c59,0 12px 20px #0008;
+}
+.screen{
+ width:100%;height:100%;min-height:0;
+ resize:none;outline:none;
+ border:2px solid #263c55;border-radius:10px;
+ background:#020509;color:#e9fff3;
+ padding:14px;font-size:clamp(22px,5vw,32px);
+ line-height:1.5;font-weight:700;
+ font-family:Arial,sans-serif;overflow:auto;
+ caret-color:#41ffad;
+}
+
+/* MONITOR STAND */
+.stand{
+ flex:0 0 10px;width:27%;margin:-7px auto 0;
+ background:linear-gradient(90deg,#536b88,#d8e0ea,#536b88);
+ border-radius:0 0 8px 8px;
+}
+.base{
+ flex:0 0 6px;width:48%;margin:-8px auto 0;
+ background:#9aaec5;border-radius:10px;
+}
+
+/* FIVE MAIN BUTTONS */
+.main-buttons{
+ flex:0 0 auto;display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;
+}
+.main-btn{
+ min-width:0;min-height:53px;border:0;border-radius:12px;
+ color:white;font-weight:900;
+ font-size:clamp(9px,2.5vw,14px);
+ box-shadow:0 4px 0 #0006,0 5px 8px #0003;
+ cursor:pointer;padding:4px 2px;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;gap:3px;text-align:center;
+}
+.main-btn:active{transform:translateY(3px)}
+.main-btn .emoji{font-size:19px}
+.clear-btn{background:linear-gradient(145deg,#ff6262,#b81515)}
+.english-btn{background:linear-gradient(145deg,#25d783,#087447)}
+.calc-btn{background:linear-gradient(145deg,#ffbd43,#df7600)}
+.symbol-btn{background:linear-gradient(145deg,#ae6aff,#6426b8)}
+.language-btn{background:linear-gradient(145deg,#17c9ee,#0872b9)}
+
+/* KEYBOARD PANEL - DARK COLOR */
+.keyboard-panel{
+ flex:1;min-height:0;
+ background:linear-gradient(145deg,#172c55,#101b39,#24194c);
+ border:3px solid #5575ad;border-radius:17px;
+ padding:8px;overflow:hidden;
+ display:flex;flex-direction:column;
+ box-shadow:inset 0 2px 9px #ffffff18;
+}
+.panel-heading{
+ flex:0 0 auto;color:#ffffff;text-align:center;
+ font-size:14px;font-weight:900;padding:2px 0 9px;
+ letter-spacing:.5px;
+}
+.keyboard-scroll{
+ flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;
+ overscroll-behavior:contain;padding:3px 2px 14px;
+ scrollbar-width:thin;
+ scrollbar-color:#6ca7ff #172447;
+}
+.key-row{
+ display:flex;justify-content:center;gap:6px;
+ margin-bottom:9px;width:100%;
+}
+.key{
+ flex:1;min-width:0;min-height:59px;
+ border:2px solid #a8d5ff;
+ border-radius:12px;
+ background:linear-gradient(145deg,#f8fdff,#a8d5ff);
+ color:#10284d;font-weight:900;
+ font-size:clamp(17px,4.5vw,24px);
+ box-shadow:0 5px 0 #5276a4,0 6px 9px #0005;
+ cursor:pointer;touch-action:manipulation;
+ padding:4px 2px;
+}
+.key:active{
+ transform:translateY(4px);
+ box-shadow:0 1px 0 #5276a4;
+}
+.key.special{
+ flex:1.5;
+ background:linear-gradient(145deg,#ffbd54,#ed7d12);
+ border-color:#ffe0a0;color:#321b00;
+ font-size:clamp(11px,3vw,15px);
+}
+.key.space{flex:3}
+.key.active{
+ background:linear-gradient(145deg,#fff16a,#ff9d18);
+ color:#302000;
+ border-color:#fff5b0;
+}
+
+/* LANGUAGE BUTTONS */
+.language-list{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
+}
+.lang-option{
+ min-height:59px;border:2px solid #9ddcff;
+ border-radius:13px;
+ background:linear-gradient(145deg,#1b8cc9,#174d91);
+ color:white;font-weight:900;font-size:17px;
+ box-shadow:0 5px 0 #092b55;cursor:pointer;
+}
+.lang-option:active{transform:translateY(3px)}
+
+/* CALCULATOR BUTTONS */
+.calc-grid{
+ width:100%;max-width:520px;margin:0 auto;
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:10px;
+}
+.calc-key{
+ min-height:62px;border:2px solid #b8dcff;
+ border-radius:13px;
+ background:linear-gradient(145deg,#f7fcff,#a8d4ff);
+ color:#183653;font-size:24px;font-weight:900;
+ box-shadow:0 5px 0 #5276a4;cursor:pointer;
+}
+.calc-key:active{transform:translateY(4px)}
+.calc-key.operator{
+ background:linear-gradient(145deg,#ffbd4a,#e77e00);
+ color:white;border-color:#ffe1a0;
+}
+.calc-key.action{
+ background:linear-gradient(145deg,#ff6868,#c82c2c);
+ color:white;border-color:#ffb0b0;
+}
+.calc-key.equal{
+ background:linear-gradient(145deg,#27d58c,#07834e);
+ color:white;border-color:#a1ffd4;
+}
+.calc-key.zero{grid-column:span 2}
+
+@media(max-height:700px){
+ .app{padding:6px;gap:5px}
+ .monitor{flex-basis:39%;min-height:125px}
+ .main-btn{min-height:46px}
+ .key{min-height:53px}
+ .calc-key{min-height:53px}
+ .panel-heading{padding-bottom:5px}
+ .key-row{margin-bottom:7px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+ <!-- BLACK MONITOR -->
+ <div class="monitor">
+  <textarea id="typingScreen" class="screen"
+   readonly inputmode="none" autocomplete="off"
+   autocorrect="off" spellcheck="false"
+   aria-label="Typing screen"></textarea>
+ </div>
+
+ <div class="stand"></div>
+ <div class="base"></div>
+
+ <!-- FIVE MAIN BUTTONS -->
+ <div class="main-buttons">
+  <button class="main-btn clear-btn" onclick="clearScreen()">
+   <span class="emoji">🧹</span>CLEAR
+  </button>
+
+  <button class="main-btn english-btn" onclick="showKeyboard('english')">
+   <span class="emoji">🔤</span>English A/a
+  </button>
+
+  <button class="main-btn calc-btn" onclick="showKeyboard('calculator')">
+   <span class="emoji">🧮</span>Calculator
+  </button>
+
+  <button class="main-btn symbol-btn" onclick="showKeyboard('symbols')">
+   <span class="emoji">✳️</span>Symbols !@#
+  </button>
+
+  <button class="main-btn language-btn" onclick="showKeyboard('languages')">
+   <span class="emoji">🌍</span>10 Languages
+  </button>
+ </div>
+
+ <!-- KEYBOARD -->
+ <div class="keyboard-panel">
+  <div class="panel-heading" id="panelHeading">⌨️ ENGLISH KEYBOARD</div>
+  <div class="keyboard-scroll" id="keyboardArea"></div>
+ </div>
+
+</div>
+
+<script>
+const screen=document.getElementById("typingScreen");
+const area=document.getElementById("keyboardArea");
+const heading=document.getElementById("panelHeading");
+
+let currentMode="english";
+let currentLanguage="english";
+let shiftOn=false;
+let capsOn=false;
+let calcExpression="";
+let calcFinished=false;
+
+/* LANGUAGE LAYOUTS */
+const languages={
+
+english:{
+ name:"ENGLISH",
+ rows:[
+  ["1","2","3","4","5","6","7","8","9","0"],
+  ["A","B","C","D","E","F","G","H","I"],
+  ["J","K","L","M","N","O","P","Q","R"],
+  ["S","T","U","V","W","X","Y","Z"],
+  ["SHIFT","CAPS","BACK"],
+  ["SPACE","ENTER"]
+ ]
+},
+
+bengali:{
+ name:"বাংলা",
+ rows:[
+  ["০","১","২","৩","৪","৫","৬","৭","৮","৯"],
+  ["অ","আ","ই","ঈ","উ","ঊ","ঋ"],
+  ["এ","ঐ","ও","ঔ","ক","খ","গ"],
+  ["ঘ","ঙ","চ","ছ","জ","ঝ","ঞ"],
+  ["ট","ঠ","ড","ঢ","ণ","ত","থ"],
+  ["দ","ধ","ন","প","ফ","ব","ভ"],
+  ["ম","য","র","ল","শ","ষ","স"],
+  ["হ","া","ি","ী","ু","ূ","ে"],
+  ["ৈ","ো","ৌ","ং","ঃ","্","ঁ"],
+  ["BACK","SPACE","ENTER"]
+ ]
+},
+
+arabic:{
+ name:"العربية",
+ rows:[
+  ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"],
+  ["ض","ص","ث","ق","ف","غ","ع","ه","خ","ح","ج"],
+  ["ش","س","ي","ب","ل","ا","ت","ن","م","ك"],
+  ["ئ","ء","ؤ","ر","لا","ى","ة","و","ز","ظ"],
+  ["BACK","SPACE","ENTER"]
+ ]
+},
+
+hindi:{
+ name:"हिन्दी",
+ rows:[
+  ["०","१","२","३","४","५","६","७","८","९"],
+  ["अ","आ","इ","ई","उ","ऊ","ऋ"],
+  ["ए","ऐ","ओ","औ","क","ख","ग"],
+  ["घ","ङ","च","छ","ज","झ","ञ"],
+  ["ट","ठ","ड","ढ","ण","त","थ"],
+  ["द","ध","न","प","फ","ब","भ"],
+  ["म","य","र","ल","व","श","ष"],
+  ["स","ह","ा","ि","ी","ु","ू"],
+  ["े","ै","ो","ौ","ं","ः","्"],
+  ["BACK","SPACE","ENTER"]
+ ]
+},
+
+spanish:{
+ name:"ESPAÑOL",
+ rows:[
+  ["1","2","3","4","5","6","7","8","9","0"],
+  ["A","B","C","D","E","F","G","H","I"],
+  ["J","K","L","M","N","Ñ","O","P","Q"],
+  ["R","S","T","U","V","W","X","Y","Z"],
+  ["Á","É","Í","Ó","Ú","Ü"],
+  ["SHIFT","CAPS","BACK","SPACE","ENTER"]
+ ]
+},
+
+french:{
+ name:"FRANÇAIS",
+ rows:[
+  ["1","2","3","4","5","6","7","8","9","0"],
+  ["A","B","C","D","E","F","G","H","I"],
+  ["J","K","L","M","N","O","P","Q","R"],
+  ["S","T","U","V","W","X","Y","Z"],
+  ["É","È","À","Ç","Ù","Ô","Ê"],
+  ["SHIFT","CAPS","BACK","SPACE","ENTER"]
+ ]
+},
+
+urdu:{
+ name:"اردو",
+ rows:[
+  ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"],
+  ["ق","و","ع","ر","ت","ے","ء","ی","ہ","پ"],
+  ["ا","س","د","ف","گ","ح","ج","ک","ل"],
+  ["ز","ش","چ","ب","ن","م","ں","ٹ","ڈ"],
+  ["BACK","SPACE","ENTER"]
+ ]
+},
+
+chinese:{
+ name:"中文",
+ rows:[
+  ["1","2","3","4","5","6","7","8","9","0"],
+  ["a","o","e","i","u","ü"],
+  ["b","p","m","f","d","t"],
+  ["n","l","g","k","h","j"],
+  ["q","x","zh","ch","sh","r"],
+  ["z","c","s","y","w"],
+  ["BACK","SPACE","ENTER"]
+ ]
+},
+
+japanese:{
+ name:"日本語",
+ rows:[
+  ["１","２","３","４","５","６","７","８","９","０"],
+  ["あ","い","う","え","お"],
+  ["か","き","く","け","こ"],
+  ["さ","し","す","せ","そ"],
+  ["た","ち","つ","て","と"],
+  ["な","に","ぬ","ね","の"],
+  ["は","ひ","ふ","へ","ほ"],
+  ["ま","み","む","め","も"],
+  ["や","ゆ","よ","わ","を","ん"],
+  ["ら","り","る","れ","ろ"],
+  ["BACK","SPACE","ENTER"]
+ ]
+},
+
+german:{
+ name:"DEUTSCH",
+ rows:[
+  ["1","2","3","4","5","6","7","8","9","0"],
+  ["A","B","C","D","E","F","G","H","I"],
+  ["J","K","L","M","N","O","P","Q","R"],
+  ["S","T","U","V","W","X","Y","Z"],
+  ["Ä","Ö","Ü","ß"],
+  ["SHIFT","CAPS","BACK","SPACE","ENTER"]
+ ]
+}
+};
+
+/* CLEAR */
+function clearScreen(){
+ screen.value="";
+ calcExpression="";
+ calcFinished=false;
+}
+
+/* MODE SWITCH */
+function showKeyboard(mode){
+ currentMode=mode;
+
+ if(mode==="calculator"){
+  calcExpression="";
+  calcFinished=false;
+  heading.textContent="🧮 CALCULATOR BUTTONS";
+  renderCalculator();
+  return;
+ }
+
+ if(mode==="languages"){
+  heading.textContent="🌍 SELECT LANGUAGE";
+  renderLanguages();
+  return;
+ }
+
+ if(mode==="symbols"){
+  heading.textContent="✳️ SYMBOL KEYBOARD";
+  renderSymbols();
+  return;
+ }
+
+ currentLanguage="english";
+ shiftOn=false;
+ capsOn=false;
+ renderKeyboard();
+}
+
+/* LANGUAGE SELECT */
+function renderLanguages(){
+ area.innerHTML="";
+ const list=document.createElement("div");
+ list.className="language-list";
+
+ Object.keys(languages).forEach(code=>{
+  const btn=document.createElement("button");
+  btn.className="lang-option";
+  btn.textContent=languages[code].name;
+
+  btn.onclick=()=>{
+   currentLanguage=code;
+   currentMode="language";
+   shiftOn=false;
+   capsOn=false;
+   renderKeyboard();
+  };
+
+  list.appendChild(btn);
+ });
+
+ area.appendChild(list);
+}
+
+/* KEY LABEL */
+function keyLabel(value){
+ if(value==="BACK")return "⌫";
+ if(value==="ENTER")return "↵ ENTER";
+ if(value==="SPACE")return "SPACE";
+ if(value==="SHIFT")return "⬆ SHIFT";
+ if(value==="CAPS")return "CAPS LOCK";
+
+ if(/^[A-Z]$/.test(value)){
+  return (capsOn!==shiftOn)?value:value.toLowerCase();
+ }
+ return value;
+}
+
+/* DRAW KEYBOARD */
+function renderKeyboard(){
+ const lang=languages[currentLanguage];
+ heading.textContent="⌨️ "+lang.name+" KEYBOARD";
+ area.innerHTML="";
+
+ lang.rows.forEach(row=>{
+  const rowDiv=document.createElement("div");
+  rowDiv.className="key-row";
+
+  row.forEach(value=>{
+   const btn=document.createElement("button");
+   btn.className="key";
+
+   if(["SHIFT","CAPS","BACK","SPACE","ENTER"].includes(value)){
+    btn.classList.add("special");
+   }
+
+   if(value==="SPACE")btn.classList.add("space");
+   if(value==="SHIFT"&&shiftOn)btn.classList.add("active");
+   if(value==="CAPS"&&capsOn)btn.classList.add("active");
+
+   btn.textContent=keyLabel(value);
+   btn.onclick=()=>pressKey(value);
+
+   rowDiv.appendChild(btn);
+  });
+
+  area.appendChild(rowDiv);
+ });
+}
+
+/* TYPE KEY */
+function pressKey(key){
+ if(key==="SHIFT"){
+  shiftOn=!shiftOn;
+  renderKeyboard();
+  return;
+ }
+
+ if(key==="CAPS"){
+  capsOn=!capsOn;
+  renderKeyboard();
+  return;
+ }
+
+ if(key==="BACK"){
+  deleteAtCursor();
+  return;
+ }
+
+ if(key==="SPACE"){
+  insertText(" ");
+  return;
+ }
+
+ if(key==="ENTER"){
+  insertText("\n");
+  return;
+ }
+
+ let value=key;
+
+ if(/^[A-Z]$/.test(key)){
+  value=(capsOn!==shiftOn)?key:key.toLowerCase();
+ }
+
+ insertText(value);
+
+ if(shiftOn){
+  shiftOn=false;
+  renderKeyboard();
+ }
+}
+
+/* CUSTOM TYPING - NO PHONE KEYBOARD */
+function insertText(value){
+ const start=screen.selectionStart;
+ const end=screen.selectionEnd;
+ screen.setRangeText(value,start,end,"end");
+}
+
+function deleteAtCursor(){
+ const start=screen.selectionStart;
+ const end=screen.selectionEnd;
+
+ if(start!==end){
+  screen.setRangeText("",start,end,"end");
+ }else if(start>0){
+  screen.setRangeText("",start-1,start,"end");
+ }
+}
+
+/* SYMBOLS */
+function renderSymbols(){
+ area.innerHTML="";
+
+ const rows=[
+  ["1","2","3","4","5","6","7","8","9","0"],
+  ["!","@","#","$","%","&","*","(",")"],
+  ["-","+","=","/","\\","?",":",";"],
+  ["'","\"","[","]","{","}","<",">"],
+  ["০","১","২","৩","৪","৫","৬","৭","৮","৯"],
+  ["BACK","SPACE","ENTER"]
+ ];
+
+ rows.forEach(row=>{
+  const rowDiv=document.createElement("div");
+  rowDiv.className="key-row";
+
+  row.forEach(value=>{
+   const btn=document.createElement("button");
+   btn.className="key";
+
+   if(["BACK","SPACE","ENTER"].includes(value)){
+    btn.classList.add("special");
+   }
+   if(value==="SPACE")btn.classList.add("space");
+
+   btn.textContent=
+    value==="BACK"?"⌫":
+    value==="SPACE"?"SPACE":
+    value==="ENTER"?"↵ ENTER":value;
+
+   btn.onclick=()=>{
+    if(value==="BACK")deleteAtCursor();
+    else if(value==="SPACE")insertText(" ");
+    else if(value==="ENTER")insertText("\n");
+    else insertText(value);
+   };
+
+   rowDiv.appendChild(btn);
+  });
+
+  area.appendChild(rowDiv);
+ });
+}
+
+/* CALCULATOR BUTTONS ONLY */
+function renderCalculator(){
+ area.innerHTML="";
+
+ const grid=document.createElement("div");
+ grid.className="calc-grid";
+
+ const keys=[
+  ["C","action"],["BACK","action"],["%","operator"],["/","operator"],
+  ["7",""],["8",""],["9",""],["*","operator"],
+  ["4",""],["5",""],["6",""],["-","operator"],
+  ["1",""],["2",""],["3",""],["+","operator"],
+  ["0","zero"],[".",""],["=","equal"]
+ ];
+
+ keys.forEach(([value,style])=>{
+  const btn=document.createElement("button");
+  btn.className="calc-key "+style;
+  btn.textContent=
+   value==="BACK"?"⌫":
+   value==="/"?"÷":
+   value==="*"?"×":
+   value==="-"?"−":value;
+
+  btn.onclick=()=>calculatorPress(value);
+  grid.appendChild(btn);
+ });
+
+ area.appendChild(grid);
+}
+
+/* CALCULATOR OUTPUT ON BLACK MONITOR */
+function updateCalcScreen(){
+ screen.value=calcExpression;
+}
+
+/* CALCULATOR ACTIONS */
+function calculatorPress(key){
+ if(key==="C"){
+  calcExpression="";
+  calcFinished=false;
+  updateCalcScreen();
+  return;
+ }
+
+ if(key==="BACK"){
+  if(calcFinished){
+   calcExpression="";
+   calcFinished=false;
+  }else{
+   calcExpression=calcExpression.slice(0,-1);
+  }
+  updateCalcScreen();
+  return;
+ }
+
+ if(key==="="){
+  calculateResult();
+  return;
+ }
+
+ if(key==="%"){
+  const match=calcExpression.match(/(\d+\.?\d*)$/);
+  if(match){
+   const number=Number(match[1])/100;
+   calcExpression=calcExpression.slice(0,-match[1].length)+number;
+  }
+  updateCalcScreen();
+  return;
+ }
+
+ if(calcFinished && /[0-9.]/.test(key)){
+  calcExpression="";
+  calcFinished=false;
+ }
+
+ if(/[+\-*/]/.test(key)){
+  if(!calcExpression&&key!=="-")return;
+  if(/[+\-*/]$/.test(calcExpression)){
+   calcExpression=calcExpression.slice(0,-1);
+  }
+ }
+
+ if(key==="."){
+  const last=calcExpression.split(/[+\-*/]/).pop();
+  if(last.includes("."))return;
+  if(!last)calcExpression+="0";
+ }
+
+ if(calcExpression.length>=35)return;
+
+ calcExpression+=key;
+ updateCalcScreen();
+}
+
+/* SAFE CALCULATOR */
+function calculateResult(){
+ if(!calcExpression)return;
+
+ try{
+  if(!/^[0-9+\-*/.() ]+$/.test(calcExpression))throw Error();
+
+  const tokens=calcExpression.match(/(?:\d+\.?\d*|\.\d+)|[+\-*/()]/g);
+  if(!tokens||tokens.join("")!==calcExpression)throw Error();
+
+  let p=0;
+
+  function factor(){
+   if(tokens[p]==="-"){p++;return -factor()}
+   if(tokens[p]==="+"){p++;return factor()}
+   if(tokens[p]==="("){
+    p++;
+    const v=expression();
+    if(tokens[p]!==")")throw Error();
+    p++;
+    return v;
+   }
+   const v=Number(tokens[p++]);
+   if(!Number.isFinite(v))throw Error();
+   return v;
+  }
+
+  function term(){
+   let v=factor();
+   while(tokens[p]==="*"||tokens[p]==="/"){
+    const op=tokens[p++];
+    const n=factor();
+    if(op==="/"){
+     if(n===0)throw Error();
+     v/=n;
+    }else v*=n;
+   }
+   return v;
+  }
+
+  function expression(){
+   let v=term();
+   while(tokens[p]==="+"||tokens[p]==="-"){
+    const op=tokens[p++];
+    const n=term();
+    v=op==="+"?v+n:v-n;
+   }
+   return v;
+  }
+
+  const result=expression();
+  if(p!==tokens.length||!Number.isFinite(result))throw Error();
+
+  calcExpression=String(Number(result.toPrecision(12)));
+  calcFinished=true;
+  updateCalcScreen();
+
+ }catch(e){
+  calcExpression="Error";
+  calcFinished=true;
+  updateCalcScreen();
+ }
+}
+
+/* INITIAL KEYBOARD */
+showKeyboard("english");
+</script>
+</body>
+</html>
