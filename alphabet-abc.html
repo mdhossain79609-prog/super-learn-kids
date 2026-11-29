@@ -687,6 +687,13 @@ const soundBtn=document.getElementById("soundBtn");
 const pictureBtn=document.getElementById("pictureBtn");
 const popup=document.getElementById("languagePopup");
 
+if("speechSynthesis" in window){
+ window.speechSynthesis.getVoices();
+ window.speechSynthesis.onvoiceschanged=()=>{
+  window.speechSynthesis.getVoices();
+ };
+}
+
 function getData(){return languages[currentLanguage]}
 function currentChar(){return getData().letters[currentIndex]}
 
@@ -743,6 +750,53 @@ wordEl.textContent=ex[1];
  if(selected)selected.scrollIntoView({block:"nearest",inline:"nearest"});
 }
 
+const femaleVoiceHints=[
+ "female","woman","girl","zira","aria","jenny","samantha","victoria","karen","moira","fiona",
+ "lekha","heera","swara","neerja","salma","hoda","paulina","monica","lucia","elvira","helena",
+ "amelie","audrey","claire","sadia","gulzar","xiaoxiao","xiaoyi","tingting","kyoko","haruka","nanami",
+ "marlene","vicki","katja","google हिन्दी","google বাংলা","google español","google français",
+ "google 日本語","google 中文","google deutsch","google اردو"
+];
+
+const maleVoiceHints=[
+ "male","man","boy","david","mark","rishi","prabhat","jorge","diego","henri","thomas",
+ "yunxi","kunjian","kenji","daichi","stefan","hans"
+];
+
+function pickVoiceForLanguage(voices, langCode, langKey){
+ const lowerLang=langCode.toLowerCase();
+ const baseLang=lowerLang.split("-")[0];
+
+ const exactMatches=voices.filter(v=>v.lang.toLowerCase()===lowerLang);
+ const prefixMatches=voices.filter(v=>v.lang.toLowerCase().startsWith(baseLang));
+ const candidates=exactMatches.length?exactMatches:prefixMatches;
+
+ // ইংরেজি ও আরবি কণ্ঠ আগের মতোই রাখা হয়েছে
+ if(langKey==="en" || langKey==="ar"){
+  return exactMatches[0] || prefixMatches[0] || null;
+ }
+
+ if(!candidates.length)return null;
+
+ const scoreVoice=(voice)=>{
+  const name=voice.name.toLowerCase();
+  let score=0;
+  if(voice.lang.toLowerCase()===lowerLang)score+=10;
+  if(femaleVoiceHints.some(hint=>name.includes(hint)))score+=50;
+  if(name.includes("natural")||name.includes("online")||name.includes("neural")||name.includes("google"))score+=15;
+  if(maleVoiceHints.some(hint=>name.includes(hint)))score-=40;
+  return score;
+ };
+
+ return [...candidates].sort((a,b)=>scoreVoice(b)-scoreVoice(a))[0];
+}
+
+function cleanSpeechText(text, langKey){
+ if(langKey==="bn"){
+  return text.replace(/।/g,"। ").replace(/\s+/g," ").trim();
+ }
+ return text.replace(/\s+/g," ").trim();
+}
 
 function speak(text){
  if(!("speechSynthesis" in window)){
@@ -753,27 +807,30 @@ function speak(text){
  const synth=window.speechSynthesis;
  synth.cancel();
 
- const utterance=new SpeechSynthesisUtterance(text);
+ const langKey=currentLanguage;
+ const cleanText=cleanSpeechText(text, langKey);
+ const utterance=new SpeechSynthesisUtterance(cleanText);
  utterance.lang=getData().locale;
- utterance.rate=0.82;
- utterance.pitch=1.08;
  utterance.volume=1;
 
+ // ইংরেজি ও আরবির rate/pitch অপরিবর্তিত; বাংলা ও অন্যান্য ভাষার জন্য পরিষ্কার ও স্পষ্ট নারী কণ্ঠের মান
+ if(langKey==="en" || langKey==="ar"){
+  utterance.rate=0.82;
+  utterance.pitch=1.08;
+ }else if(langKey==="bn"){
+  utterance.rate=0.78;
+  utterance.pitch=1.18;
+ }else{
+  utterance.rate=0.80;
+  utterance.pitch=1.16;
+ }
+
  const voices=synth.getVoices();
- const languageCode=getData().locale.toLowerCase();
+ const selectedVoice=pickVoiceForLanguage(voices, getData().locale, langKey);
 
- const matchingVoice=voices.find(v=>
-  v.lang.toLowerCase()===languageCode
- );
-
- const similarVoice=voices.find(v=>
-  v.lang.toLowerCase().startsWith(languageCode.split("-")[0])
- );
-
- if(matchingVoice){
-  utterance.voice=matchingVoice;
- }else if(similarVoice){
-  utterance.voice=similarVoice;
+ if(selectedVoice){
+  utterance.voice=selectedVoice;
+  utterance.lang=selectedVoice.lang;
  }
 
  synth.resume();
@@ -783,6 +840,15 @@ function speak(text){
 function speakCurrent(){
  const ch=currentChar();
  const ex=getExample(ch);
+
+ if(currentLanguage==="bn"){
+  if(pictureOn){
+   speak(ch+"। "+ex[1]+"। "+ex[2]);
+  }else{
+   speak(ch);
+  }
+  return;
+ }
 
  if(pictureOn){
   speak(ch+". "+ex[1]+". "+ex[2]);
