@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#b91c1c">
+<title>SUPER LEARN KIDS - ১ থেকে ১০০ থ্রিডি সংখ্যা ও বানান</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+html,body{
+ width:100%;height:100%;
+ overflow:hidden;
+ font-family:"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif;
+ background:linear-gradient(145deg,#180c2e,#341129,#180c2e);
+ color:#ffffff;
+}
+
+.app{
+ width:100%;
+ height:100dvh;
+ max-width:980px;
+ margin:0 auto;
+ padding:8px;
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+}
+
+/* ওপরের কন্ট্রোল প্যানেল */
+.top-panel{
+ flex:0 0 auto;
+ background:rgba(24,14,44,0.92);
+ border:2.5px solid #fda4af;
+ border-radius:16px;
+ padding:7px 9px;
+ box-shadow:0 5px 0 #120921,0 8px 16px rgba(0,0,0,0.45);
+ display:flex;
+ flex-direction:column;
+ gap:6px;
+}
+
+.header-row{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:6px;
+ flex-wrap:wrap;
+}
+
+.app-title{
+ font-size:clamp(16px,4vw,24px);
+ font-weight:900;
+ color:#fde047;
+ -webkit-text-stroke:0.8px #141414;
+ paint-order:stroke fill;
+ text-shadow:0 2px 0 #854d0e;
+}
+
+.btn-group{
+ display:flex;
+ gap:5px;
+ flex-wrap:wrap;
+}
+
+.action-btn{
+ border:2px solid #ffffff;
+ border-radius:11px;
+ padding:5px 9px;
+ font-family:inherit;
+ font-size:clamp(12px,2.9vw,15px);
+ font-weight:900;
+ color:#ffffff;
+ -webkit-text-stroke:0.5px #141414;
+ paint-order:stroke fill;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,0.6),0 3px 0 rgba(0,0,0,0.45);
+ cursor:pointer;
+ -webkit-tap-highlight-color:transparent;
+ transition:transform .08s ease;
+}
+.action-btn:active{transform:translateY(2px)}
+.lang-toggle-btn{background:linear-gradient(180deg,#38bdf8,#0284c7)}
+.play-btn{background:linear-gradient(180deg,#4ade80,#16a34a)}
+.stop-btn{background:linear-gradient(180deg,#fb7185,#e11d48)}
+
+/* ১–১০০ রেঞ্জ বাটন */
+.range-bar{
+ display:grid;
+ grid-template-columns:repeat(6,minmax(0,1fr));
+ gap:4px;
+}
+
+@media(min-width:640px){
+ .range-bar{
+  grid-template-columns:repeat(11,minmax(0,1fr));
+ }
+}
+
+.range-btn{
+ min-height:32px;
+ border:2px solid #ffffff;
+ border-radius:9px;
+ background:linear-gradient(180deg,#fb923c,#ea580c);
+ color:#ffffff;
+ font-family:inherit;
+ font-size:clamp(11px,2.6vw,14px);
+ font-weight:900;
+ -webkit-text-stroke:0.5px #141414;
+ paint-order:stroke fill;
+ box-shadow:0 3px 0 #7c2d12;
+ cursor:pointer;
+ padding:2px;
+}
+.range-btn.active{
+ background:linear-gradient(180deg,#fde047,#eab308);
+ color:#141414;
+ -webkit-text-stroke:0;
+ box-shadow:0 3px 0 #854d0e,0 0 10px rgba(253,224,71,0.75);
+}
+
+/* স্ক্রলযোগ্য সংখ্যা কার্ড গ্রিড */
+.scroll-area{
+ flex:1 1 auto;
+ min-height:0;
+ overflow-y:auto;
+ overflow-x:hidden;
+ overscroll-behavior:contain;
+ -webkit-overflow-scrolling:touch;
+ padding:6px 4px 18px;
+ border-radius:18px;
+ background:rgba(15,9,28,0.68);
+ border:2px solid rgba(253,164,175,0.45);
+ scrollbar-width:thin;
+ scrollbar-color:#fb7185 #2a1326;
+}
+
+.cards-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+
+@media(min-width:680px){
+ .cards-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+ }
+}
+
+/* ছবির মতো আলাদা উঁচু-নিচু ৩ডি কার্ড */
+.num-card{
+ border:3px solid #ffffff;
+ border-radius:22px;
+ background:var(--card-bg,linear-gradient(180deg,#ef4444 0%,#b91c1c 100%));
+ box-shadow:
+  inset 0 3px 0 rgba(255,255,255,0.55),
+  0 8px 0 var(--card-shadow,#7f1d1d),
+  0 12px 18px rgba(0,0,0,0.5);
+ padding:14px 10px 16px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ cursor:pointer;
+ transition:transform .09s ease,filter .12s ease;
+ -webkit-tap-highlight-color:transparent;
+}
+
+.num-card:hover{
+ filter:brightness(1.05);
+ transform:translateY(-2px);
+}
+
+.num-card:active{
+ transform:translateY(5px);
+ box-shadow:
+  inset 0 2px 0 rgba(255,255,255,0.45),
+  0 2px 0 var(--card-shadow,#7f1d1d);
+}
+
+.num-card.playing{
+ outline:4px solid #fde047;
+ box-shadow:
+  inset 0 3px 0 rgba(255,255,255,0.85),
+  0 8px 0 var(--card-shadow,#7f1d1d),
+  0 0 20px rgba(253,224,71,0.95);
+}
+
+/* ওপরে বড় ৩ডি সংখ্যা */
+.top-3d-digit{
+ font-size:clamp(56px,15vw,92px);
+ font-weight:900;
+ line-height:1.02;
+ color:var(--text-3d,#22c55e);
+ -webkit-text-stroke:1.4px #141414;
+ paint-order:stroke fill;
+ text-shadow:
+  -1.4px -1.4px 0 #141414,
+   1.4px -1.4px 0 #141414,
+  -1.4px  1.4px 0 #141414,
+   1.4px  1.4px 0 #141414,
+   0      3px   0 var(--text-depth,#14532d),
+   0      6px   0 var(--text-depth,#14532d),
+   0      9px   6px rgba(0,0,0,0.45);
+}
+
+/* মাঝে আলাদা বিভাজক রেখা */
+.divider-line{
+ width:72%;
+ height:2px;
+ border-radius:999px;
+ background:rgba(255,255,255,0.38);
+}
+
+/* নিচে আলাদা ৩ডি শব্দ (যেমন: Three / তিন) */
+.bottom-3d-word{
+ font-size:clamp(26px,6.8vw,42px);
+ font-weight:900;
+ font-style:italic;
+ line-height:1.1;
+ color:var(--text-3d,#22c55e);
+ -webkit-text-stroke:1.1px #141414;
+ paint-order:stroke fill;
+ text-shadow:
+  -1.1px -1.1px 0 #141414,
+   1.1px -1.1px 0 #141414,
+  -1.1px  1.1px 0 #141414,
+   1.1px  1.1px 0 #141414,
+   0      2.5px 0 var(--text-depth,#14532d),
+   0      5px   0 var(--text-depth,#14532d),
+   0      7px   5px rgba(0,0,0,0.45);
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+ <header class="top-panel">
+  <div class="header-row">
+   <h1 class="app-title">🔢 ১–১০০ থ্রিডি সংখ্যা ও কণ্ঠ</h1>
+   <div class="btn-group">
+    <button type="button" class="action-btn lang-toggle-btn" id="modeToggleBtn">🌐 ইংরেজি + বাংলা</button>
+    <button type="button" class="action-btn play-btn" id="playRangeBtn">▶ সব শুনুন</button>
+    <button type="button" class="action-btn stop-btn" id="stopBtn">⏹ থামুন</button>
+   </div>
+  </div>
+  <nav class="range-bar" id="rangeBar"></nav>
+ </header>
+
+ <main class="scroll-area" id="scrollArea">
+  <div class="cards-grid" id="cardsGrid"></div>
+ </main>
+</div>
+
+<script>
+const cardThemes = [
+ { bg: "linear-gradient(180deg,#ef4444 0%,#b91c1c 100%)", shadow: "#7f1d1d", text: "#4ade80", depth: "#14532d" },
+ { bg: "linear-gradient(180deg,#2563eb 0%,#1d4ed8 100%)", shadow: "#1e3a8a", text: "#fde047", depth: "#854d0e" },
+ { bg: "linear-gradient(180deg,#9333ea 0%,#6b21a8 100%)", shadow: "#4c1d95", text: "#67e8f9", depth: "#155e75" },
+ { bg: "linear-gradient(180deg,#059669 0%,#047857 100%)", shadow: "#064e3b", text: "#fef08a", depth: "#854d0e" },
+ { bg: "linear-gradient(180deg,#db2777 0%,#9d174d 100%)", shadow: "#831843", text: "#86efac", depth: "#14532d" },
+ { bg: "linear-gradient(180deg,#ea580c 0%,#c2410c 100%)", shadow: "#7c2d12", text: "#ffffff", depth: "#475569" }
+];
+
+const enOnes = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
+const enTeens = ["Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
+const enTens = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+
+function numberToEnglish(n){
+ if(n < 10) return enOnes[n];
+ if(n < 20) return enTeens[n - 10];
+ if(n === 100) return "One Hundred";
+ const t = Math.floor(n / 10);
+ const o = n % 10;
+ return o === 0 ? enTens[t] : `${enTens[t]} ${enOnes[o]}`;
+}
+
+const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+function toBanglaNumber(n){
+ return String(n).split("").map(d => bnDigits[Number(d)]).join("");
+}
+
+const bnOnes = ["", "এক", "দুই", "তিন", "চার", "পাঁচ", "ছয়", "সাত", "আট", "নয়"];
+const bnExact = {
+ 10: "দশ", 11: "এগারো", 12: "বারো", 13: "তেরো", 14: "চৌদ্দ", 15: "পনেরো",
+ 16: "ষোলো", 17: "সতেরো", 18: "আঠারো", 19: "উনিশ", 20: "বিশ",
+ 21: "একুশ", 22: "বাইশ", 23: "তেইশ", 24: "চব্বিশ", 25: "পঁচিশ",
+ 26: "ছাব্বিশ", 27: "সাতাশ", 28: "আঠাশ", 29: "উনত্রিশ", 30: "ত্রিশ",
+ 31: "একত্রিশ", 32: "বত্রিশ", 33: "তেত্রিশ", 34: "চৌত্রিশ", 35: "পঁয়ত্রিশ",
+ 36: "ছত্রিশ", 37: "সাঁইত্রিশ", 38: "আটত্রিশ", 39: "উনচল্লিশ", 40: "চল্লিশ",
+ 41: "একচল্লিশ", 42: "বিয়াল্লিশ", 43: "তেতাল্লিশ", 44: "চুয়াল্লিশ", 45: "পঁয়তাল্লিশ",
+ 46: "ছেচল্লিশ", 47: "সাতচল্লিশ", 48: "আটচল্লিশ", 49: "উনপঞ্চাশ", 50: "পঞ্চাশ",
+ 51: "একান্ন", 52: "বাহান্ন", 53: "তিপ্পান্ন", 54: "চুয়ান্ন", 55: "পঞ্চান্ন",
+ 56: "ছাপ্পান্ন", 57: "সাতান্ন", 58: "আটান্ন", 59: "ঊনষাট", 60: "ষাট",
+ 61: "একষট্টি", 62: "বাষট্টি", 63: "তেষট্টি", 64: "চৌষট্টি", 65: "পঁয়ষট্টি",
+ 66: "ছেষট্টি", 67: "সাতষট্টি", 68: "আটষট্টি", 69: "উনসত্তর", 70: "সত্তর",
+ 71: "একাত্তর", 72: "বাহাত্তর", 73: "তিয়াত্তর", 74: "চুয়াত্তর", 75: "পঁচাত্তর",
+ 76: "ছিয়াত্তর", 77: "সাতাত্তর", 78: "আটাত্তর", 79: "উনআশি", 80: "আশি",
+ 81: "একাশি", 82: "বিরাশি", 83: "তিরাশি", 84: "চুরাশি", 85: "পঁচাশি",
+ 86: "ছিয়াশি", 87: "সাতাশি", 88: "আটাশি", 89: "উননব্বই", 90: "নব্বই",
+ 91: "একানব্বই", 92: "বিরানব্বই", 93: "তিরানব্বই", 94: "চুরানব্বই", 95: "পঁচানব্বই",
+ 96: "ছিয়ানব্বই", 97: "সাতানব্বই", 98: "আটানব্বই", 99: "নিরানব্বই", 100: "একশো"
+};
+
+function numberToBangla(n){
+ if(n < 10) return bnOnes[n];
+ return bnExact[n] || toBanglaNumber(n);
+}
+
+const ranges = [
+ { label: "সব ১–১০০", start: 1, end: 100 },
+ { label: "১–১০", start: 1, end: 10 },
+ { label: "১১–২০", start: 11, end: 20 },
+ { label: "২১–৩০", start: 21, end: 30 },
+ { label: "৩১–৪০", start: 31, end: 40 },
+ { label: "৪১–৫০", start: 41, end: 50 },
+ { label: "৫১–৬০", start: 51, end: 60 },
+ { label: "৬১–৭০", start: 61, end: 70 },
+ { label: "৭১–৮০", start: 71, end: 80 },
+ { label: "৮১–৯০", start: 81, end: 90 },
+ { label: "৯১–১০০", start: 91, end: 100 }
+];
+
+const rangeBarEl = document.getElementById("rangeBar");
+const cardsGridEl = document.getElementById("cardsGrid");
+const scrollAreaEl = document.getElementById("scrollArea");
+const modeToggleBtn = document.getElementById("modeToggleBtn");
+const playRangeBtn = document.getElementById("playRangeBtn");
+const stopBtn = document.getElementById("stopBtn");
+
+let selectedRangeIdx = 1; // ১–১০ দিয়ে শুরু
+let displayMode = "en"; // "en" = 3 / Three, "bn" = ৩ / তিন
+let isAutoPlaying = false;
+let autoTimer = null;
+let voices = [];
+
+function loadVoices(){
+ if(!("speechSynthesis" in window)) return;
+ voices = window.speechSynthesis.getVoices() || [];
+}
+loadVoices();
+if("speechSynthesis" in window && typeof window.speechSynthesis.onvoiceschanged !== "undefined"){
+ window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function speakItem(n, onDone){
+ if(!("speechSynthesis" in window)){
+  if(typeof onDone === "function") onDone();
+  return;
+ }
+ const synth = window.speechSynthesis;
+ synth.cancel();
+
+ const enWord = numberToEnglish(n);
+ const bnWord = numberToBangla(n);
+ const isEnglish = displayMode === "en";
+ const utter = new SpeechSynthesisUtterance(isEnglish ? `${n}, ${enWord}` : `${bnWord}`);
+ utter.lang = isEnglish ? "en-US" : "bn-BD";
+ utter.rate = 0.88;
+ utter.pitch = 1.1;
+ utter.volume = 1;
+
+ const prefix = isEnglish ? "en" : "bn";
+ const matched = voices.find(v => v.lang.toLowerCase().startsWith(prefix));
+ if(matched) utter.voice = matched;
+
+ utter.onend = () => { if(typeof onDone === "function") onDone(); };
+ utter.onerror = () => { if(typeof onDone === "function") onDone(); };
+
+ synth.resume();
+ synth.speak(utter);
+}
+
+function stopPlayback(){
+ isAutoPlaying = false;
+ if(autoTimer){
+  clearTimeout(autoTimer);
+  autoTimer = null;
+ }
+ document.querySelectorAll(".num-card.playing").forEach(el => el.classList.remove("playing"));
+ if("speechSynthesis" in window){
+  window.speechSynthesis.cancel();
+ }
+}
+
+function renderRangeButtons(){
+ rangeBarEl.innerHTML = "";
+ ranges.forEach((r, idx) => {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "range-btn" + (idx === selectedRangeIdx ? " active" : "");
+  btn.textContent = r.label;
+  btn.onclick = () => {
+   stopPlayback();
+   selectedRangeIdx = idx;
+   renderRangeButtons();
+   renderCards();
+  };
+  rangeBarEl.appendChild(btn);
+ });
+}
+
+function renderCards(){
+ const r = ranges[selectedRangeIdx];
+ cardsGridEl.innerHTML = "";
+
+ for(let n = r.start; n <= r.end; n++){
+  const theme = cardThemes[(n - 1) % cardThemes.length];
+  const topVal = displayMode === "en" ? String(n) : toBanglaNumber(n);
+  const bottomVal = displayMode === "en" ? numberToEnglish(n) : numberToBangla(n);
+
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "num-card";
+  card.dataset.num = String(n);
+  card.style.setProperty("--card-bg", theme.bg);
+  card.style.setProperty("--card-shadow", theme.shadow);
+  card.style.setProperty("--text-3d", theme.text);
+  card.style.setProperty("--text-depth", theme.depth);
+
+  card.innerHTML = `
+   <span class="top-3d-digit">${topVal}</span>
+   <span class="divider-line"></span>
+   <span class="bottom-3d-word">${bottomVal}</span>
+  `;
+
+  card.onclick = () => {
+   stopPlayback();
+   card.classList.add("playing");
+   setTimeout(() => card.classList.remove("playing"), 850);
+   speakItem(n);
+  };
+
+  cardsGridEl.appendChild(card);
+ }
+
+ scrollAreaEl.scrollTop = 0;
+}
+
+function playCurrentRange(){
+ stopPlayback();
+ isAutoPlaying = true;
+ const cards = Array.from(document.querySelectorAll(".num-card"));
+ let idx = 0;
+
+ function nextStep(){
+  if(!isAutoPlaying || idx >= cards.length){
+   stopPlayback();
+   return;
+  }
+  document.querySelectorAll(".num-card.playing").forEach(el => el.classList.remove("playing"));
+  const card = cards[idx];
+  const n = Number(card.dataset.num);
+  idx++;
+
+  card.classList.add("playing");
+  card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+  speakItem(n, () => {
+   if(!isAutoPlaying) return;
+   autoTimer = setTimeout(nextStep, 300);
+  });
+ }
+
+ nextStep();
+}
+
+modeToggleBtn.addEventListener("click", () => {
+ stopPlayback();
+ displayMode = displayMode === "en" ? "bn" : "en";
+ modeToggleBtn.textContent = displayMode === "en" ? "🌐 ইংরেজি + বাংলা" : "🌐 বাংলা + ইংরেজি";
+ renderCards();
+});
+
+playRangeBtn.addEventListener("click", playCurrentRange);
+stopBtn.addEventListener("click", stopPlayback);
+
+renderRangeButtons();
+renderCards();
+</script>
+</body>
+</html>
