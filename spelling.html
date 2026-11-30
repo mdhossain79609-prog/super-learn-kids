@@ -1,1 +1,569 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#132247">
+<title>SUPER LEARN KIDS - বাংলা বানান ও কার শিক্ষা</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
 
+html,body{
+ width:100%;height:100%;
+ overflow:hidden;
+ font-family:"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif;
+ background:linear-gradient(145deg,#0b1736,#192f63,#0b1736);
+ color:#ffffff;
+}
+
+.app{
+ width:100%;
+ height:100dvh;
+ max-width:980px;
+ margin:0 auto;
+ padding:7px;
+ display:flex;
+ flex-direction:column;
+ gap:7px;
+}
+
+/* ওপরের অংশ কিছুটা ছোট (প্রায় ৩৭%) */
+.top-half{
+ flex:0 0 37%;
+ min-height:0;
+ background:linear-gradient(180deg,rgba(22,39,84,0.96),rgba(12,23,52,0.96));
+ border:2.5px solid #7aa2f7;
+ border-radius:16px;
+ padding:6px 8px;
+ box-shadow:
+  inset 0 2px 0 rgba(255,255,255,0.25),
+  0 4px 0 #070e22,
+  0 7px 14px rgba(0,0,0,0.45);
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ gap:5px;
+ overflow-y:auto;
+}
+
+.title-row{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:6px;
+ flex-wrap:nowrap;
+}
+
+.main-title{
+ font-size:clamp(16px,4vw,24px);
+ font-weight:900;
+ white-space:nowrap;
+ color:#fff038;
+ -webkit-text-stroke:0.85px #141414;
+ paint-order:stroke fill;
+ text-shadow:0 2px 0 #7a5f00;
+}
+
+.action-bar{
+ display:flex;
+ gap:5px;
+ flex-shrink:0;
+}
+
+.ctrl-btn{
+ border:2px solid #ffffff;
+ border-radius:11px;
+ padding:4px 8px;
+ font-family:inherit;
+ font-size:clamp(12px,2.8vw,15px);
+ font-weight:900;
+ color:#ffffff;
+ -webkit-text-stroke:0.6px #141414;
+ paint-order:stroke fill;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,0.65),0 3px 0 rgba(0,0,0,0.4);
+ cursor:pointer;
+ white-space:nowrap;
+ -webkit-tap-highlight-color:transparent;
+ transition:transform .08s ease;
+}
+.ctrl-btn:active{
+ transform:translateY(2px);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,0.4),0 1px 0 rgba(0,0,0,0.4);
+}
+.listen-btn{background:linear-gradient(180deg,#34d399,#059669)}
+.auto-btn{background:linear-gradient(180deg,#fbbf24,#d97706)}
+.stop-btn{background:linear-gradient(180deg,#fb7185,#e11d48)}
+
+/* ১০টি কার-চিহ্নের থ্রিডি ট্যাব */
+.kar-tabs{
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:5px;
+}
+
+.kar-tab{
+ min-height:36px;
+ border:2px solid #ffffff;
+ border-radius:10px;
+ background:var(--tab-bg,linear-gradient(180deg,#38bdf8,#0284c7));
+ color:#fff038;
+ font-family:inherit;
+ font-size:clamp(15px,3.5vw,20px);
+ font-weight:900;
+ -webkit-text-stroke:0.75px #141414;
+ paint-order:stroke fill;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,0.65),0 3px 0 var(--tab-shadow,#075985);
+ cursor:pointer;
+ transition:transform .08s ease;
+ -webkit-tap-highlight-color:transparent;
+ padding:1px 3px;
+}
+.kar-tab:active{
+ transform:translateY(2px);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,0.4),0 1px 0 var(--tab-shadow,#075985);
+}
+.kar-tab.active{
+ outline:2.5px solid #fff799;
+ transform:translateY(-1px);
+ box-shadow:inset 0 2px 0 rgba(255,255,255,0.85),0 4px 0 var(--tab-shadow,#075985),0 0 10px rgba(255,247,153,0.8);
+}
+
+/* বর্তমান কার-চিহ্নের ব্যানার */
+.current-kar-banner{
+ background:linear-gradient(90deg,#253f82,#3b2275);
+ border:2px solid #93b4ff;
+ border-radius:12px;
+ padding:5px 10px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ box-shadow:0 3px 0 #09122b;
+}
+
+.banner-sample{
+ font-size:clamp(19px,4.5vw,28px);
+ font-weight:900;
+ white-space:nowrap;
+ color:#fff038;
+ -webkit-text-stroke:0.9px #141414;
+ paint-order:stroke fill;
+ text-shadow:0 2px 0 #7a5f00;
+}
+
+.banner-desc{
+ font-size:clamp(12px,2.8vw,16px);
+ font-weight:800;
+ color:#e0f2fe;
+ text-align:right;
+}
+
+/* বড় স্ক্রলযোগ্য বানান এলাকা */
+.bottom-half{
+ flex:1 1 auto;
+ min-height:0;
+ display:flex;
+ flex-direction:column;
+ gap:6px;
+}
+
+.scroll-area{
+ flex:1 1 auto;
+ min-height:0;
+ overflow-y:auto;
+ overflow-x:hidden;
+ overscroll-behavior:contain;
+ -webkit-overflow-scrolling:touch;
+ padding:8px 6px 18px;
+ border-radius:18px;
+ background:rgba(10,20,46,0.78);
+ border:2.5px solid rgba(147,180,255,0.55);
+ scrollbar-width:thin;
+ scrollbar-color:#60a5fa #172554;
+}
+
+.spelling-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+
+@media(min-width:720px){
+ .spelling-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+ }
+}
+
+/* বড়, মোটা ও স্পষ্ট থ্রিডি বানান কার্ড */
+.spell-card{
+ position:relative;
+ border:3px solid #ffffff;
+ border-radius:22px;
+ background:var(--card-bg,linear-gradient(180deg,#ff6b8b,#e11d48));
+ box-shadow:
+  inset 0 4px 0 rgba(255,255,255,0.75),
+  inset 0 -4px 0 rgba(0,0,0,0.22),
+  0 7px 0 var(--card-shadow,#881337),
+  0 12px 18px rgba(0,0,0,0.5);
+ padding:14px 8px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
+ cursor:pointer;
+ transition:transform .09s ease,box-shadow .09s ease,filter .12s ease;
+ -webkit-tap-highlight-color:transparent;
+}
+
+.spell-card:hover{
+ filter:brightness(1.06);
+ transform:translateY(-2px);
+}
+
+.spell-card:active{
+ transform:translateY(5px);
+ box-shadow:
+  inset 0 2px 0 rgba(255,255,255,0.5),
+  0 2px 0 var(--card-shadow,#881337),
+  0 4px 6px rgba(0,0,0,0.35);
+}
+
+.spell-card.playing{
+ outline:4px solid #fff799;
+ box-shadow:
+  inset 0 4px 0 rgba(255,255,255,0.88),
+  0 7px 0 var(--card-shadow,#881337),
+  0 0 20px rgba(255,247,153,0.95);
+}
+
+/* অনেক বড় ও স্পষ্ট ভাঙা বানান: ক + া = */
+.formula-text{
+ font-size:clamp(28px,6.8vw,40px);
+ font-weight:900;
+ line-height:1.15;
+ color:#ffffff;
+ -webkit-text-stroke:1.1px #141414;
+ paint-order:stroke fill;
+ text-shadow:
+  -1px -1px 0 #141414,
+   1px -1px 0 #141414,
+  -1px  1px 0 #141414,
+   1px  1px 0 #141414,
+   0    3px 0 rgba(0,0,0,0.55);
+ letter-spacing:0.5px;
+}
+
+/* অনেক বড় থ্রিডি যুক্ত অক্ষর: কা */
+.result-3d{
+ font-size:clamp(66px,16.5vw,104px);
+ font-weight:900;
+ line-height:1.05;
+ color:#fff038;
+ -webkit-text-stroke:1.5px #141414;
+ paint-order:stroke fill;
+ text-shadow:
+  -1.5px -1.5px 0 #141414,
+   1.5px -1.5px 0 #141414,
+  -1.5px  1.5px 0 #141414,
+   1.5px  1.5px 0 #141414,
+   0      3.5px 0 #d4ad00,
+   0      6.5px 0 #b89400,
+   0      9px   0 #8a6900,
+   0      12px  8px rgba(0,0,0,0.5);
+}
+
+.pronounce-tag{
+ font-size:clamp(16px,3.8vw,21px);
+ font-weight:900;
+ color:#ffffff;
+ -webkit-text-stroke:0.7px #141414;
+ paint-order:stroke fill;
+ background:rgba(0,0,0,0.34);
+ padding:3px 12px;
+ border-radius:999px;
+ border:2px solid rgba(255,255,255,0.75);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,0.4);
+}
+
+/* নিচের নেভিগেশন বাটন */
+.bottom-nav{
+ flex:0 0 auto;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+}
+
+.nav-page-btn{
+ min-height:42px;
+ border:2.5px solid #ffffff;
+ border-radius:14px;
+ background:linear-gradient(180deg,#60a5fa,#2563eb);
+ color:#ffffff;
+ font-family:inherit;
+ font-size:clamp(16px,3.8vw,22px);
+ font-weight:900;
+ -webkit-text-stroke:0.8px #141414;
+ paint-order:stroke fill;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,0.65),0 4px 0 #1e3a8a,0 6px 10px rgba(0,0,0,0.4);
+ cursor:pointer;
+ -webkit-tap-highlight-color:transparent;
+ transition:transform .08s ease;
+}
+.nav-page-btn:active{
+ transform:translateY(3px);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,0.4),0 1px 0 #1e3a8a;
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+ <header class="top-half">
+  <div class="title-row">
+   <h1 class="main-title">📖 বাংলা বানান শিক্ষা</h1>
+   <div class="action-bar">
+    <button type="button" class="ctrl-btn listen-btn" id="repeatCurrentBtn">🔊 কার</button>
+    <button type="button" class="ctrl-btn auto-btn" id="playAllBtn">▶ সব শুনুন</button>
+    <button type="button" class="ctrl-btn stop-btn" id="stopSpeakBtn">⏹ থামুন</button>
+   </div>
+  </div>
+
+  <nav class="kar-tabs" id="karTabs" aria-label="স্বরচিহ্ন পেজসমূহ"></nav>
+
+  <section class="current-kar-banner">
+   <div class="banner-sample" id="bannerSample">ক + া = কা</div>
+   <div class="banner-desc" id="bannerDesc">আ-কার (া) — নিচে স্ক্রল করুন</div>
+  </section>
+ </header>
+
+ <section class="bottom-half">
+  <main class="scroll-area" id="scrollArea">
+   <div class="spelling-grid" id="spellingGrid"></div>
+  </main>
+
+  <footer class="bottom-nav">
+   <button type="button" class="nav-page-btn" id="prevKarBtn">← আগের চিহ্ন</button>
+   <button type="button" class="nav-page-btn" id="nextKarBtn">পরের চিহ্ন →</button>
+  </footer>
+ </section>
+</div>
+
+<script>
+const karList = [
+ { sign: "া", name: "আ-কার", soundHint: "আ", tabBg: "linear-gradient(180deg,#ff6b8b,#e11d48)", tabShadow: "#881337" },
+ { sign: "ি", name: "ই-কার", soundHint: "ই", tabBg: "linear-gradient(180deg,#38bdf8,#0284c7)", tabShadow: "#075985" },
+ { sign: "ী", name: "ঈ-কার", soundHint: "ঈ", tabBg: "linear-gradient(180deg,#4ade80,#16a34a)", tabShadow: "#14532d" },
+ { sign: "ু", name: "উ-কার", soundHint: "উ", tabBg: "linear-gradient(180deg,#c084fc,#9333ea)", tabShadow: "#581c87" },
+ { sign: "ূ", name: "ঊ-কার", soundHint: "ঊ", tabBg: "linear-gradient(180deg,#fb923c,#ea580c)", tabShadow: "#7c2d12" },
+ { sign: "ৃ", name: "ঋ-কার", soundHint: "ঋ", tabBg: "linear-gradient(180deg,#2dd4bf,#0d9488)", tabShadow: "#134e4a" },
+ { sign: "ে", name: "এ-কার", soundHint: "এ", tabBg: "linear-gradient(180deg,#f472b6,#db2777)", tabShadow: "#831843" },
+ { sign: "ৈ", name: "ঐ-কার", soundHint: "ঐ", tabBg: "linear-gradient(180deg,#facc15,#ca8a04)", tabShadow: "#713f12" },
+ { sign: "ো", name: "ও-কার", soundHint: "ও", tabBg: "linear-gradient(180deg,#818cf8,#4f46e5)", tabShadow: "#312e81" },
+ { sign: "ৌ", name: "ঔ-কার", soundHint: "ঔ", tabBg: "linear-gradient(180deg,#fb7185,#be123c)", tabShadow: "#881337" }
+];
+
+const consonants = [
+ "ক","খ","গ","ঘ","ঙ",
+ "চ","ছ","জ","ঝ","ঞ",
+ "ট","ঠ","ড","ঢ","ণ",
+ "ত","থ","দ","ধ","ন",
+ "প","ফ","ব","ভ","ম",
+ "য","র","ল","শ","ষ","স","হ",
+ "ড়","ঢ়","য়"
+];
+
+const cardColors = [
+ { bg: "linear-gradient(180deg,#ff6b8b 0%,#e11d48 100%)", shadow: "#881337" },
+ { bg: "linear-gradient(180deg,#38bdf8 0%,#0284c7 100%)", shadow: "#075985" },
+ { bg: "linear-gradient(180deg,#4ade80 0%,#16a34a 100%)", shadow: "#14532d" },
+ { bg: "linear-gradient(180deg,#c084fc 0%,#9333ea 100%)", shadow: "#581c87" },
+ { bg: "linear-gradient(180deg,#fb923c 0%,#ea580c 100%)", shadow: "#7c2d12" },
+ { bg: "linear-gradient(180deg,#f472b6 0%,#db2777 100%)", shadow: "#831843" },
+ { bg: "linear-gradient(180deg,#2dd4bf 0%,#0d9488 100%)", shadow: "#134e4a" },
+ { bg: "linear-gradient(180deg,#818cf8 0%,#4f46e5 100%)", shadow: "#312e81" }
+];
+
+const karTabsEl = document.getElementById("karTabs");
+const spellingGridEl = document.getElementById("spellingGrid");
+const scrollAreaEl = document.getElementById("scrollArea");
+const bannerSampleEl = document.getElementById("bannerSample");
+const bannerDescEl = document.getElementById("bannerDesc");
+const repeatCurrentBtn = document.getElementById("repeatCurrentBtn");
+const playAllBtn = document.getElementById("playAllBtn");
+const stopSpeakBtn = document.getElementById("stopSpeakBtn");
+const prevKarBtn = document.getElementById("prevKarBtn");
+const nextKarBtn = document.getElementById("nextKarBtn");
+
+let currentKarIndex = 0;
+let autoPlayActive = false;
+let autoPlayTimer = null;
+let voicesList = [];
+
+function loadVoices(){
+ if(!("speechSynthesis" in window)) return;
+ voicesList = window.speechSynthesis.getVoices() || [];
+}
+loadVoices();
+if("speechSynthesis" in window && typeof window.speechSynthesis.onvoiceschanged !== "undefined"){
+ window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function getBanglaVoice(){
+ if(!voicesList.length) loadVoices();
+ const bn = voicesList.filter(v => v.lang.toLowerCase().startsWith("bn"));
+ if(!bn.length) return null;
+ return bn.find(v => /female|woman|girl|sara|priya|ananya|nipa|tanisha/i.test(v.name)) || bn[0];
+}
+
+function stopAutoPlay(){
+ autoPlayActive = false;
+ if(autoPlayTimer){
+  clearTimeout(autoPlayTimer);
+  autoPlayTimer = null;
+ }
+ document.querySelectorAll(".spell-card.playing").forEach(el => el.classList.remove("playing"));
+}
+
+function speakText(text, onDone){
+ if(!("speechSynthesis" in window)){
+  if(typeof onDone === "function") onDone();
+  return;
+ }
+ const synth = window.speechSynthesis;
+ synth.cancel();
+
+ const utter = new SpeechSynthesisUtterance(text);
+ utter.lang = "bn-BD";
+ utter.rate = 0.85;
+ utter.pitch = 1.15;
+ utter.volume = 1;
+
+ const voice = getBanglaVoice();
+ if(voice) utter.voice = voice;
+
+ utter.onend = () => {
+  if(typeof onDone === "function") onDone();
+ };
+ utter.onerror = () => {
+  if(typeof onDone === "function") onDone();
+ };
+
+ synth.resume();
+ synth.speak(utter);
+}
+
+function renderTabs(){
+ karTabsEl.innerHTML = "";
+ karList.forEach((kar, idx) => {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "kar-tab" + (idx === currentKarIndex ? " active" : "");
+  btn.style.setProperty("--tab-bg", kar.tabBg);
+  btn.style.setProperty("--tab-shadow", kar.tabShadow);
+  btn.textContent = kar.sign;
+  btn.title = kar.name;
+  btn.onclick = () => selectKarPage(idx, true);
+  karTabsEl.appendChild(btn);
+ });
+}
+
+function renderSpellingPage(){
+ const kar = karList[currentKarIndex];
+ bannerSampleEl.textContent = `ক + ${kar.sign} = ক${kar.sign}`;
+ bannerDescEl.textContent = `${kar.name} (${kar.sign}) — নিচে স্ক্রল করুন`;
+
+ spellingGridEl.innerHTML = "";
+ consonants.forEach((ch, i) => {
+  const combined = ch + kar.sign;
+  const col = cardColors[i % cardColors.length];
+
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "spell-card";
+  card.style.setProperty("--card-bg", col.bg);
+  card.style.setProperty("--card-shadow", col.shadow);
+
+  card.innerHTML = `
+   <span class="formula-text">${ch} + ${kar.sign} =</span>
+   <span class="result-3d">${combined}</span>
+   <span class="pronounce-tag">🔊 ${combined}</span>
+  `;
+
+  card.onclick = () => {
+   stopAutoPlay();
+   card.classList.add("playing");
+   setTimeout(() => card.classList.remove("playing"), 900);
+   speakText(`${ch} যোগ ${kar.name}, ${combined}`);
+  };
+
+  spellingGridEl.appendChild(card);
+ });
+
+ scrollAreaEl.scrollTop = 0;
+}
+
+function selectKarPage(index, shouldSpeak){
+ stopAutoPlay();
+ currentKarIndex = (index + karList.length) % karList.length;
+ renderTabs();
+ renderSpellingPage();
+ if(shouldSpeak){
+  const kar = karList[currentKarIndex];
+  speakText(`${kar.name} পেজ। ক যোগ ${kar.sign} সমান ক${kar.sign}`);
+ }
+}
+
+function playAllInCurrentPage(){
+ stopAutoPlay();
+ autoPlayActive = true;
+ const kar = karList[currentKarIndex];
+ const cards = Array.from(document.querySelectorAll(".spell-card"));
+ let i = 0;
+
+ function step(){
+  if(!autoPlayActive || i >= cards.length){
+   stopAutoPlay();
+   return;
+  }
+  document.querySelectorAll(".spell-card.playing").forEach(el => el.classList.remove("playing"));
+  const card = cards[i];
+  card.classList.add("playing");
+  card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+  const ch = consonants[i];
+  const combined = ch + kar.sign;
+  i++;
+
+  speakText(`${ch} যোগ ${kar.name}, ${combined}`, () => {
+   if(!autoPlayActive) return;
+   autoPlayTimer = setTimeout(step, 350);
+  });
+ }
+
+ step();
+}
+
+repeatCurrentBtn.addEventListener("click", () => {
+ stopAutoPlay();
+ const kar = karList[currentKarIndex];
+ speakText(`${kar.name}। যেমন: ক যোগ ${kar.sign} সমান ক${kar.sign}`);
+});
+
+playAllBtn.addEventListener("click", playAllInCurrentPage);
+
+stopSpeakBtn.addEventListener("click", () => {
+ stopAutoPlay();
+ if("speechSynthesis" in window){
+  window.speechSynthesis.cancel();
+ }
+});
+
+prevKarBtn.addEventListener("click", () => selectKarPage(currentKarIndex - 1, true));
+nextKarBtn.addEventListener("click", () => selectKarPage(currentKarIndex + 1, true));
+
+renderTabs();
+renderSpellingPage();
+</script>
+</body>
+</html>
