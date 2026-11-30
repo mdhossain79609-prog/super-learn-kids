@@ -44,8 +44,8 @@ body{
  border-radius:22px;
  background:var(--btn-bg, linear-gradient(145deg,#87d44b,#6bb832));
  box-shadow:
-  inset 0 3px 4px #ffffff88,
-  inset 0 -4px 8px #00000024,
+  inset 0 3px 5px #ffffff88,
+  inset 0 -5px 10px #00000029,
   0 10px 20px #2b35562e;
  cursor:pointer;
  display:flex;
@@ -60,7 +60,7 @@ body{
 .month-btn:hover{
  transform:translateY(-2px);
  box-shadow:
-  inset 0 3px 5px #ffffffaa,
+  inset 0 3px 6px #ffffffaa,
   0 14px 24px #2b355638;
 }
 .month-btn:active{
@@ -69,22 +69,27 @@ body{
 .month-btn.active{
  box-shadow:
   inset 0 0 0 4px #fff799,
-  inset 0 3px 4px #ffffffaa,
+  inset 0 3px 5px #ffffffaa,
   0 12px 24px #2b35563b;
 }
 .en-name{
- font-size:clamp(34px,9vw,68px);
- font-weight:900;
+ font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+ font-size:clamp(40px,9.8vw,78px);
+ font-weight:800;
  line-height:1.05;
- letter-spacing:0.5px;
- color:#f7d625;
+ letter-spacing:0.3px;
+ color:#f7e326;
  text-shadow:
-  0 2px 0 #c7a408,
-  0 4px 0 #9b7d02,
-  0 6px 0 #6e5800,
-  0 10px 14px #00000055;
+  1px 1px 0 #c9ae06,
+  2px 2px 0 #c2a604,
+  3px 3px 0 #b89b02,
+  4px 4px 0 #ad9000,
+  5px 5px 0 #9e8200,
+  6px 8px 10px rgba(0,0,0,0.34),
+  8px 12px 18px rgba(0,0,0,0.22);
 }
 .bn-name{
+ font-family:"Noto Sans Bengali",Arial,sans-serif;
  font-size:clamp(32px,8.5vw,62px);
  font-weight:1000;
  line-height:1.15;
@@ -105,73 +110,61 @@ const months = [
  {
   en: "January",
   bn: "জানুয়ারি",
-  bnSpeak: "জানুয়ারি",
   bg: "radial-gradient(circle at 50% 25%,#26c8db 0%,#0fa8bd 70%,#098c9e 100%)"
  },
  {
   en: "February",
   bn: "ফেব্রুয়ারি",
-  bnSpeak: "ফেব্রুয়ারি",
   bg: "radial-gradient(circle at 50% 25%,#b589ff 0%,#9260f0 70%,#7340d6 100%)"
  },
  {
   en: "March",
   bn: "মার্চ",
-  bnSpeak: "মার্চ",
   bg: "radial-gradient(circle at 50% 25%,#95de49 0%,#77c42d 70%,#5aa31a 100%)"
  },
  {
   en: "April",
   bn: "এপ্রিল",
-  bnSpeak: "এপ্রিল",
   bg: "radial-gradient(circle at 50% 25%,#ff9e6d 0%,#f27c44 70%,#d15b24 100%)"
  },
  {
   en: "May",
   bn: "মে",
-  bnSpeak: "মে",
   bg: "radial-gradient(circle at 50% 25%,#68b5ff 0%,#3f93f0 70%,#2372cf 100%)"
  },
  {
   en: "June",
   bn: "জুন",
-  bnSpeak: "জুন",
   bg: "radial-gradient(circle at 50% 25%,#ff8ac4 0%,#eb5ea4 70%,#c93c82 100%)"
  },
  {
   en: "July",
   bn: "জুলাই",
-  bnSpeak: "জুলাই",
   bg: "radial-gradient(circle at 50% 25%,#55e0a8 0%,#2cc286 70%,#159e67 100%)"
  },
  {
   en: "August",
   bn: "আগস্ট",
-  bnSpeak: "আগস্ট",
   bg: "radial-gradient(circle at 50% 25%,#ffd15c 0%,#f5b427 70%,#d1910d 100%)"
  },
  {
   en: "September",
   bn: "সেপ্টেম্বর",
-  bnSpeak: "সেপ্টেম্বর",
   bg: "radial-gradient(circle at 50% 25%,#73d4ff 0%,#45b3eb 70%,#258ec4 100%)"
  },
  {
   en: "October",
   bn: "অক্টোবর",
-  bnSpeak: "অক্টোবর",
   bg: "radial-gradient(circle at 50% 25%,#d48cff 0%,#b461eb 70%,#903ec7 100%)"
  },
  {
   en: "November",
   bn: "নভেম্বর",
-  bnSpeak: "নভেম্বর",
   bg: "radial-gradient(circle at 50% 25%,#dcdedf 0%,#c7c9cc 70%,#b2b4b8 100%)"
  },
  {
   en: "December",
   bn: "ডিসেম্বর",
-  bnSpeak: "ডিসেম্বর",
   bg: "radial-gradient(circle at 50% 25%,#7ce38b 0%,#4ec462 70%,#2fa143 100%)"
  }
 ];
@@ -189,20 +182,12 @@ function speakMonth(m){
  enUtterance.rate = 0.85;
  enUtterance.pitch = 1.05;
 
- const bnUtterance = new SpeechSynthesisUtterance(m.bnSpeak);
- bnUtterance.lang = "bn-BD";
- bnUtterance.rate = 0.82;
- bnUtterance.pitch = 1.15;
-
  const voices = synth.getVoices();
  const enVoice = voices.find(v => v.lang.toLowerCase().startsWith("en"));
- const bnVoice = voices.find(v => v.lang.toLowerCase().startsWith("bn"));
  if(enVoice) enUtterance.voice = enVoice;
- if(bnVoice) bnUtterance.voice = bnVoice;
 
  synth.resume();
  synth.speak(enUtterance);
- synth.speak(bnUtterance);
 }
 
 function renderMonths(){
