@@ -6,13 +6,20 @@
 <title>3D Scientific Calculator</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+html,body{
+ width:100%;
+ height:100%;
+ height:100vh;
+ height:100dvh;
+ overflow:hidden;
+ overscroll-behavior:none;
+ touch-action:manipulation;
+}
 body{
- min-height:100vh;
- min-height:100dvh;
  display:flex;
  align-items:center;
  justify-content:center;
- padding:14px;
+ padding:10px;
  font-family:"Segoe UI",Roboto,Arial,sans-serif;
  background:
   radial-gradient(circle at 18% 18%,#312e81 0%,transparent 48%),
@@ -21,36 +28,41 @@ body{
  color:#f8fafc;
 }
 
-/* ৩ডি ক্যালকুলেটর বডি */
+/* ৩ডি ক্যালকুলেটর বডি (স্ক্রিনের ভেতর ফিট থাকবে) */
 .calculator{
  width:100%;
- max-width:450px;
+ max-width:440px;
+ max-height:100%;
  background:linear-gradient(160deg,#334155 0%,#1e293b 48%,#0f172a 100%);
  border:3px solid #64748b;
  border-top-color:#94a3b8;
  border-left-color:#94a3b8;
- border-radius:32px;
- padding:22px 18px 26px;
+ border-radius:28px;
+ padding:clamp(12px,2vh,20px) 15px clamp(14px,2.2vh,22px);
  box-shadow:
-  0 14px 0 #090e1a,
-  0 22px 0 #04070d,
-  0 34px 55px rgba(0,0,0,0.75),
+  0 10px 0 #090e1a,
+  0 16px 0 #04070d,
+  0 26px 42px rgba(0,0,0,0.75),
   inset 0 3px 2px rgba(255,255,255,0.28),
   inset 0 -4px 8px rgba(0,0,0,0.5);
- position:relative;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ overflow:hidden;
 }
 
 .header{
  display:flex;
  align-items:center;
  justify-content:space-between;
- margin-bottom:14px;
+ margin-bottom:clamp(8px,1.4vh,14px);
  padding:0 4px;
+ flex:0 0 auto;
 }
 .brand{
- font-size:15px;
+ font-size:14px;
  font-weight:900;
- letter-spacing:1.4px;
+ letter-spacing:1.3px;
  color:#fde047;
  text-shadow:
   0 1px 0 #a16207,
@@ -63,10 +75,10 @@ body{
  align-items:center;
 }
 .badge{
- font-size:12px;
+ font-size:11.5px;
  font-weight:800;
- padding:5px 11px;
- border-radius:10px;
+ padding:4px 10px;
+ border-radius:9px;
  background:linear-gradient(180deg,#334155,#1e293b);
  border:1.5px solid #475569;
  border-top-color:#64748b;
@@ -93,33 +105,38 @@ body{
  border:3px solid #475569;
  border-top-color:#090d16;
  border-left-color:#090d16;
- border-radius:20px;
- padding:14px 18px;
- margin-bottom:18px;
+ border-radius:18px;
+ padding:clamp(10px,1.6vh,14px) 16px;
+ margin-bottom:clamp(10px,1.8vh,16px);
  text-align:right;
  box-shadow:
   inset 0 6px 14px rgba(0,0,0,0.85),
   inset 0 -2px 4px rgba(56,189,248,0.18),
   0 2px 0 rgba(255,255,255,0.15);
- min-height:110px;
+ min-height:clamp(82px,13vh,106px);
  display:flex;
  flex-direction:column;
  justify-content:space-between;
  overflow:hidden;
+ flex:0 0 auto;
 }
 .expression{
- font-size:16px;
+ font-size:15px;
  font-weight:600;
  color:#7dd3fc;
- min-height:24px;
- word-break:break-all;
+ min-height:20px;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
  text-shadow:0 0 8px rgba(56,189,248,0.35);
 }
 .result{
- font-size:36px;
+ font-size:clamp(28px,5vh,36px);
  font-weight:800;
  color:#fef08a;
- word-break:break-all;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
  line-height:1.15;
  text-shadow:
   0 2px 0 #854d0e,
@@ -130,15 +147,16 @@ body{
 .keypad{
  display:grid;
  grid-template-columns:repeat(5,minmax(0,1fr));
- gap:10px 9px;
+ gap:clamp(7px,1.2vh,10px) 8px;
+ flex:1 1 auto;
 }
 
 /* সব বাটনের বেস ৩ডি স্টাইল */
 button.key{
- height:50px;
+ height:clamp(40px,6.4vh,50px);
  border:none;
- border-radius:15px;
- font-size:16px;
+ border-radius:14px;
+ font-size:15px;
  font-weight:800;
  cursor:pointer;
  position:relative;
@@ -151,18 +169,18 @@ button.key:hover{
  filter:brightness(1.08);
 }
 button.key:active{
- transform:translateY(5px);
+ transform:translateY(4px);
 }
 
-/* সায়েন্টিফিক বাটন (নীলচে বেগুনি ৩ডি) */
+/* সায়েন্টিফিক বাটন */
 button.sci{
  background:linear-gradient(180deg,#6366f1 0%,#4338ca 100%);
  color:#ffffff;
- font-size:14px;
+ font-size:13.5px;
  text-shadow:0 1.5px 0 #1e1b4b;
  box-shadow:
-  0 6px 0 #1e1b4b,
-  0 9px 12px rgba(0,0,0,0.45);
+  0 5px 0 #1e1b4b,
+  0 8px 10px rgba(0,0,0,0.45);
 }
 button.sci:active{
  box-shadow:
@@ -170,15 +188,15 @@ button.sci:active{
   0 2px 4px rgba(0,0,0,0.45);
 }
 
-/* নাম্বার বাটন (উজ্জ্বল স্লেট-সিলভার ৩ডি) */
+/* নাম্বার বাটন */
 button.num{
  background:linear-gradient(180deg,#64748b 0%,#334155 100%);
  color:#ffffff;
- font-size:19px;
+ font-size:18px;
  text-shadow:0 2px 0 #0f172a;
  box-shadow:
-  0 6px 0 #0f172a,
-  0 9px 12px rgba(0,0,0,0.45);
+  0 5px 0 #0f172a,
+  0 8px 10px rgba(0,0,0,0.45);
 }
 button.num:active{
  box-shadow:
@@ -186,15 +204,15 @@ button.num:active{
   0 2px 4px rgba(0,0,0,0.45);
 }
 
-/* অপারেটর বাটন (সোনালি-কমলা ৩ডি) */
+/* অপারেটর বাটন */
 button.op{
  background:linear-gradient(180deg,#fbbf24 0%,#d97706 100%);
  color:#1e1b4b;
- font-size:20px;
+ font-size:19px;
  text-shadow:0 1px 0 rgba(255,255,255,0.5);
  box-shadow:
-  0 6px 0 #78350f,
-  0 9px 12px rgba(0,0,0,0.45);
+  0 5px 0 #78350f,
+  0 8px 10px rgba(0,0,0,0.45);
 }
 button.op:active{
  box-shadow:
@@ -202,15 +220,15 @@ button.op:active{
   0 2px 4px rgba(0,0,0,0.45);
 }
 
-/* DEL ও AC বাটন (লাল-গোলাপি ৩ডি) */
+/* DEL ও AC বাটন */
 button.clear{
  background:linear-gradient(180deg,#fb7185 0%,#e11d48 100%);
  color:#ffffff;
- font-size:14px;
+ font-size:13.5px;
  text-shadow:0 1.5px 0 #881337;
  box-shadow:
-  0 6px 0 #881337,
-  0 9px 12px rgba(0,0,0,0.45);
+  0 5px 0 #881337,
+  0 8px 10px rgba(0,0,0,0.45);
 }
 button.clear:active{
  box-shadow:
@@ -218,15 +236,15 @@ button.clear:active{
   0 2px 4px rgba(0,0,0,0.45);
 }
 
-/* সমান (=) বাটন (সবুজ ৩ডি) */
+/* সমান (=) বাটন */
 button.equal{
  background:linear-gradient(180deg,#34d399 0%,#059669 100%);
  color:#ffffff;
- font-size:22px;
+ font-size:21px;
  text-shadow:0 2px 0 #064e3b;
  box-shadow:
-  0 6px 0 #064e3b,
-  0 9px 12px rgba(0,0,0,0.45);
+  0 5px 0 #064e3b,
+  0 8px 10px rgba(0,0,0,0.45);
 }
 button.equal:active{
  box-shadow:
@@ -471,6 +489,11 @@ window.addEventListener("keydown", (e) => {
   document.querySelector('[data-action="ac"]').click();
  }
 });
+
+// টাচ স্ক্রল সম্পূর্ণ প্রতিরোধ
+document.addEventListener("touchmove", (e) => {
+ e.preventDefault();
+}, { passive: false });
 </script>
 </body>
 </html>
