@@ -1,1 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#cedaf8">
+<title>SUPER LEARN KIDS - 6 Seasons</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+ width:100%;height:100%;
+ overflow:hidden;
+ font-family:"Helvetica Neue",Helvetica,Arial,"Noto Sans Bengali",sans-serif;
+ background:#d2dcf9;
+ color:#222;
+}
+body{
+ height:100vh;height:100dvh;
+ background:
+  radial-gradient(circle at 20% 20%,#e4d9ff 0%,transparent 45%),
+  radial-gradient(circle at 80% 80%,#cfe4ff 0%,transparent 45%),
+  linear-gradient(155deg,#d6e4fb 0%,#dfd8fa 55%,#cddcf7 100%);
+}
+.app{
+ width:100%;height:100%;
+ padding:12px;
+ overflow-y:auto;
+ overflow-x:hidden;
+ overscroll-behavior:contain;
+ -webkit-overflow-scrolling:touch;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:14px;
+ scrollbar-width:thin;
+ scrollbar-color:#8fa6e0 #e3e8fb;
+}
+.season-btn{
+ width:100%;
+ max-width:960px;
+ min-height:clamp(140px,24.5vh,215px);
+ flex:0 0 auto;
+ border:3px solid #ffffffcc;
+ border-radius:22px;
+ background:var(--btn-bg, linear-gradient(145deg,#87d44b,#6bb832));
+ box-shadow:
+  inset 0 3px 5px #ffffff88,
+  inset 0 -5px 10px #00000029,
+  0 10px 20px #2b35562e;
+ cursor:pointer;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
+ padding:16px 14px;
+ transition:transform .14s ease,box-shadow .14s ease;
+ -webkit-tap-highlight-color:transparent;
+}
+.season-btn:hover{
+ transform:translateY(-2px);
+ box-shadow:
+  inset 0 3px 6px #ffffffaa,
+  0 14px 24px #2b355638;
+}
+.season-btn:active{
+ transform:scale(0.985);
+}
+.season-btn.active{
+ box-shadow:
+  inset 0 0 0 4px #fff799,
+  inset 0 3px 5px #ffffffaa,
+  0 12px 24px #2b35563b;
+}
+.en-main{
+ font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+ font-size:clamp(40px,9.8vw,78px);
+ font-weight:800;
+ line-height:1.05;
+ letter-spacing:0.3px;
+ color:#f7e326;
+ text-shadow:
+  1px 1px 0 #c9ae06,
+  2px 2px 0 #c2a604,
+  3px 3px 0 #b89b02,
+  4px 4px 0 #ad9000,
+  5px 5px 0 #9e8200,
+  6px 8px 10px rgba(0,0,0,0.34),
+  8px 12px 18px rgba(0,0,0,0.22);
+}
+.bn-sub{
+ font-family:"Noto Sans Bengali",Arial,sans-serif;
+ font-size:clamp(30px,7.5vw,56px);
+ font-weight:1000;
+ line-height:1.15;
+ color:#c2184c;
+ -webkit-text-stroke:1.2px #690523;
+ text-shadow:
+  0 2px 0 #820c30,
+  0 4px 0 #59041e,
+  0 9px 14px #00000054;
+}
+</style>
+</head>
+<body>
+<main class="app" id="seasonsList"></main>
 
+<script>
+const banglaSeasons = [
+ {
+  en: "Summer",
+  bn: "গ্রীষ্মকাল",
+  bg: "radial-gradient(circle at 50% 25%,#ff9e6d 0%,#f27c44 70%,#d15b24 100%)"
+ },
+ {
+  en: "Rainy Season",
+  bn: "বর্ষাকাল",
+  bg: "radial-gradient(circle at 50% 25%,#68b5ff 0%,#3f93f0 70%,#2372cf 100%)"
+ },
+ {
+  en: "Autumn",
+  bn: "শরৎকাল",
+  bg: "radial-gradient(circle at 50% 25%,#95de49 0%,#77c42d 70%,#5aa31a 100%)"
+ },
+ {
+  en: "Late Autumn",
+  bn: "হেমন্তকাল",
+  bg: "radial-gradient(circle at 50% 25%,#ffd15c 0%,#f5b427 70%,#d1910d 100%)"
+ },
+ {
+  en: "Winter",
+  bn: "শীতকাল",
+  bg: "radial-gradient(circle at 50% 25%,#73d4ff 0%,#45b3eb 70%,#258ec4 100%)"
+ },
+ {
+  en: "Spring",
+  bn: "বসন্তকাল",
+  bg: "radial-gradient(circle at 50% 25%,#ff8ac4 0%,#eb5ea4 70%,#c93c82 100%)"
+ }
+];
+
+const listEl = document.getElementById("seasonsList");
+let activeIndex = 0;
+
+function speakSeason(s){
+ if(!("speechSynthesis" in window)) return;
+ const synth = window.speechSynthesis;
+ synth.cancel();
+
+ const enUtterance = new SpeechSynthesisUtterance(s.en);
+ enUtterance.lang = "en-US";
+ enUtterance.rate = 0.85;
+ enUtterance.pitch = 1.05;
+
+ const voices = synth.getVoices();
+ const enVoice = voices.find(v => v.lang.toLowerCase().startsWith("en"));
+ if(enVoice) enUtterance.voice = enVoice;
+
+ synth.resume();
+ synth.speak(enUtterance);
+}
+
+function renderSeasons(){
+ listEl.innerHTML = "";
+ banglaSeasons.forEach((s, idx) => {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "season-btn" + (idx === activeIndex ? " active" : "");
+  btn.style.setProperty("--btn-bg", s.bg);
+  btn.innerHTML = `
+   <span class="en-main">${s.en}</span>
+   <span class="bn-sub">${s.bn}</span>
+  `;
+  btn.addEventListener("click", () => {
+   activeIndex = idx;
+   renderSeasons();
+   speakSeason(s);
+  });
+  listEl.appendChild(btn);
+ });
+}
+
+renderSeasons();
+</script>
+</body>
+</html>
