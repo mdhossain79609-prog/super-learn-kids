@@ -1,1 +1,476 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>3D Scientific Calculator</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ min-height:100vh;
+ min-height:100dvh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:14px;
+ font-family:"Segoe UI",Roboto,Arial,sans-serif;
+ background:
+  radial-gradient(circle at 18% 18%,#312e81 0%,transparent 48%),
+  radial-gradient(circle at 82% 82%,#0f766e 0%,transparent 48%),
+  linear-gradient(145deg,#0f172a 0%,#1e1b4b 55%,#090d16 100%);
+ color:#f8fafc;
+}
 
+/* ৩ডি ক্যালকুলেটর বডি */
+.calculator{
+ width:100%;
+ max-width:450px;
+ background:linear-gradient(160deg,#334155 0%,#1e293b 48%,#0f172a 100%);
+ border:3px solid #64748b;
+ border-top-color:#94a3b8;
+ border-left-color:#94a3b8;
+ border-radius:32px;
+ padding:22px 18px 26px;
+ box-shadow:
+  0 14px 0 #090e1a,
+  0 22px 0 #04070d,
+  0 34px 55px rgba(0,0,0,0.75),
+  inset 0 3px 2px rgba(255,255,255,0.28),
+  inset 0 -4px 8px rgba(0,0,0,0.5);
+ position:relative;
+}
+
+.header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:14px;
+ padding:0 4px;
+}
+.brand{
+ font-size:15px;
+ font-weight:900;
+ letter-spacing:1.4px;
+ color:#fde047;
+ text-shadow:
+  0 1px 0 #a16207,
+  0 2px 0 #713f12,
+  0 4px 6px rgba(0,0,0,0.6);
+}
+.badges{
+ display:flex;
+ gap:8px;
+ align-items:center;
+}
+.badge{
+ font-size:12px;
+ font-weight:800;
+ padding:5px 11px;
+ border-radius:10px;
+ background:linear-gradient(180deg,#334155,#1e293b);
+ border:1.5px solid #475569;
+ border-top-color:#64748b;
+ color:#cbd5e1;
+ cursor:pointer;
+ user-select:none;
+ box-shadow:0 3px 0 #090d16;
+ transition:transform .08s ease,box-shadow .08s ease;
+}
+.badge:active{
+ transform:translateY(2px);
+ box-shadow:0 1px 0 #090d16;
+}
+.badge.active{
+ background:linear-gradient(180deg,#38bdf8,#0284c7);
+ border-color:#7dd3fc;
+ color:#ffffff;
+ box-shadow:0 3px 0 #075985;
+}
+
+/* ভেতরে বসানো ৩ডি এলসিডি ডিসপ্লে */
+.display{
+ background:linear-gradient(180deg,#060b14 0%,#0f1a2e 100%);
+ border:3px solid #475569;
+ border-top-color:#090d16;
+ border-left-color:#090d16;
+ border-radius:20px;
+ padding:14px 18px;
+ margin-bottom:18px;
+ text-align:right;
+ box-shadow:
+  inset 0 6px 14px rgba(0,0,0,0.85),
+  inset 0 -2px 4px rgba(56,189,248,0.18),
+  0 2px 0 rgba(255,255,255,0.15);
+ min-height:110px;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ overflow:hidden;
+}
+.expression{
+ font-size:16px;
+ font-weight:600;
+ color:#7dd3fc;
+ min-height:24px;
+ word-break:break-all;
+ text-shadow:0 0 8px rgba(56,189,248,0.35);
+}
+.result{
+ font-size:36px;
+ font-weight:800;
+ color:#fef08a;
+ word-break:break-all;
+ line-height:1.15;
+ text-shadow:
+  0 2px 0 #854d0e,
+  0 0 12px rgba(253,224,71,0.35);
+}
+
+/* ৩ডি কীপ্যাড গ্রিড */
+.keypad{
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:10px 9px;
+}
+
+/* সব বাটনের বেস ৩ডি স্টাইল */
+button.key{
+ height:50px;
+ border:none;
+ border-radius:15px;
+ font-size:16px;
+ font-weight:800;
+ cursor:pointer;
+ position:relative;
+ transition:transform .07s ease,box-shadow .07s ease,filter .12s ease;
+ -webkit-tap-highlight-color:transparent;
+ border-top:2px solid rgba(255,255,255,0.45);
+ border-left:1px solid rgba(255,255,255,0.2);
+}
+button.key:hover{
+ filter:brightness(1.08);
+}
+button.key:active{
+ transform:translateY(5px);
+}
+
+/* সায়েন্টিফিক বাটন (নীলচে বেগুনি ৩ডি) */
+button.sci{
+ background:linear-gradient(180deg,#6366f1 0%,#4338ca 100%);
+ color:#ffffff;
+ font-size:14px;
+ text-shadow:0 1.5px 0 #1e1b4b;
+ box-shadow:
+  0 6px 0 #1e1b4b,
+  0 9px 12px rgba(0,0,0,0.45);
+}
+button.sci:active{
+ box-shadow:
+  0 1px 0 #1e1b4b,
+  0 2px 4px rgba(0,0,0,0.45);
+}
+
+/* নাম্বার বাটন (উজ্জ্বল স্লেট-সিলভার ৩ডি) */
+button.num{
+ background:linear-gradient(180deg,#64748b 0%,#334155 100%);
+ color:#ffffff;
+ font-size:19px;
+ text-shadow:0 2px 0 #0f172a;
+ box-shadow:
+  0 6px 0 #0f172a,
+  0 9px 12px rgba(0,0,0,0.45);
+}
+button.num:active{
+ box-shadow:
+  0 1px 0 #0f172a,
+  0 2px 4px rgba(0,0,0,0.45);
+}
+
+/* অপারেটর বাটন (সোনালি-কমলা ৩ডি) */
+button.op{
+ background:linear-gradient(180deg,#fbbf24 0%,#d97706 100%);
+ color:#1e1b4b;
+ font-size:20px;
+ text-shadow:0 1px 0 rgba(255,255,255,0.5);
+ box-shadow:
+  0 6px 0 #78350f,
+  0 9px 12px rgba(0,0,0,0.45);
+}
+button.op:active{
+ box-shadow:
+  0 1px 0 #78350f,
+  0 2px 4px rgba(0,0,0,0.45);
+}
+
+/* DEL ও AC বাটন (লাল-গোলাপি ৩ডি) */
+button.clear{
+ background:linear-gradient(180deg,#fb7185 0%,#e11d48 100%);
+ color:#ffffff;
+ font-size:14px;
+ text-shadow:0 1.5px 0 #881337;
+ box-shadow:
+  0 6px 0 #881337,
+  0 9px 12px rgba(0,0,0,0.45);
+}
+button.clear:active{
+ box-shadow:
+  0 1px 0 #881337,
+  0 2px 4px rgba(0,0,0,0.45);
+}
+
+/* সমান (=) বাটন (সবুজ ৩ডি) */
+button.equal{
+ background:linear-gradient(180deg,#34d399 0%,#059669 100%);
+ color:#ffffff;
+ font-size:22px;
+ text-shadow:0 2px 0 #064e3b;
+ box-shadow:
+  0 6px 0 #064e3b,
+  0 9px 12px rgba(0,0,0,0.45);
+}
+button.equal:active{
+ box-shadow:
+  0 1px 0 #064e3b,
+  0 2px 4px rgba(0,0,0,0.45);
+}
+</style>
+</head>
+<body>
+
+<div class="calculator">
+ <div class="header">
+  <span class="brand">SCIENTIFIC 3D PRO</span>
+  <div class="badges">
+   <span class="badge active" id="angleToggle" title="Degree / Radian পরিবর্তন করুন">DEG</span>
+   <span class="badge" id="invToggle" title="Inverse ফাংশন চালু/বন্ধ">INV</span>
+  </div>
+ </div>
+
+ <div class="display">
+  <div class="expression" id="exprDisplay"></div>
+  <div class="result" id="resDisplay">0</div>
+ </div>
+
+ <div class="keypad">
+  <!-- সারি ১ -->
+  <button class="key sci" data-fn="sin" id="btnSin">sin</button>
+  <button class="key sci" data-fn="cos" id="btnCos">cos</button>
+  <button class="key sci" data-fn="tan" id="btnTan">tan</button>
+  <button class="key clear" data-action="del">DEL</button>
+  <button class="key clear" data-action="ac">AC</button>
+
+  <!-- সারি ২ -->
+  <button class="key sci" data-fn="ln" id="btnLn">ln</button>
+  <button class="key sci" data-fn="log" id="btnLog">log</button>
+  <button class="key sci" data-val="(">(</button>
+  <button class="key sci" data-val=")">)</button>
+  <button class="key op" data-val="/">÷</button>
+
+  <!-- সারি ৩ -->
+  <button class="key sci" data-fn="sqrt">√</button>
+  <button class="key num" data-val="7">7</button>
+  <button class="key num" data-val="8">8</button>
+  <button class="key num" data-val="9">9</button>
+  <button class="key op" data-val="*">×</button>
+
+  <!-- সারি ৪ -->
+  <button class="key sci" data-val="^">xʸ</button>
+  <button class="key num" data-val="4">4</button>
+  <button class="key num" data-val="5">5</button>
+  <button class="key num" data-val="6">6</button>
+  <button class="key op" data-val="-">−</button>
+
+  <!-- সারি ৫ -->
+  <button class="key sci" data-fn="fact">n!</button>
+  <button class="key num" data-val="1">1</button>
+  <button class="key num" data-val="2">2</button>
+  <button class="key num" data-val="3">3</button>
+  <button class="key op" data-val="+">+</button>
+
+  <!-- সারি ৬ -->
+  <button class="key sci" data-val="π">π</button>
+  <button class="key sci" data-val="e">e</button>
+  <button class="key num" data-val="0">0</button>
+  <button class="key num" data-val=".">.</button>
+  <button class="key equal" data-action="calc">=</button>
+ </div>
+</div>
+
+<script>
+const exprDisplay = document.getElementById("exprDisplay");
+const resDisplay = document.getElementById("resDisplay");
+const angleToggle = document.getElementById("angleToggle");
+const invToggle = document.getElementById("invToggle");
+
+let expression = "";
+let isDegree = true;
+let isInv = false;
+let lastAnswer = "0";
+
+angleToggle.addEventListener("click", () => {
+ isDegree = !isDegree;
+ angleToggle.textContent = isDegree ? "DEG" : "RAD";
+});
+
+invToggle.addEventListener("click", () => {
+ isInv = !isInv;
+ invToggle.classList.toggle("active", isInv);
+ document.getElementById("btnSin").textContent = isInv ? "sin⁻¹" : "sin";
+ document.getElementById("btnCos").textContent = isInv ? "cos⁻¹" : "cos";
+ document.getElementById("btnTan").textContent = isInv ? "tan⁻¹" : "tan";
+ document.getElementById("btnLn").textContent = isInv ? "eˣ" : "ln";
+ document.getElementById("btnLog").textContent = isInv ? "10ˣ" : "log";
+});
+
+function factorial(n){
+ if(n < 0 || !Number.isInteger(n)) return NaN;
+ if(n > 170) return Infinity;
+ let res = 1;
+ for(let i = 2; i <= n; i++) res *= i;
+ return res;
+}
+
+function toRad(deg){ return (deg * Math.PI) / 180; }
+function toDeg(rad){ return (rad * 180) / Math.PI; }
+
+function sinFn(x){ return isDegree ? Math.sin(toRad(x)) : Math.sin(x); }
+function cosFn(x){ return isDegree ? Math.cos(toRad(x)) : Math.cos(x); }
+function tanFn(x){
+ if(isDegree && Math.abs(x % 180) === 90) return NaN;
+ return isDegree ? Math.tan(toRad(x)) : Math.tan(x);
+}
+function asinFn(x){ return isDegree ? toDeg(Math.asin(x)) : Math.asin(x); }
+function acosFn(x){ return isDegree ? toDeg(Math.acos(x)) : Math.acos(x); }
+function atanFn(x){ return isDegree ? toDeg(Math.atan(x)) : Math.atan(x); }
+
+function updateScreen(){
+ exprDisplay.textContent = expression
+  .replace(/\*/g, "×")
+  .replace(/\//g, "÷");
+}
+
+function evaluateExpression(raw){
+ if(!raw) return "0";
+ let code = raw;
+
+ const openCount = (code.match(/\(/g) || []).length;
+ const closeCount = (code.match(/\)/g) || []).length;
+ if(openCount > closeCount){
+  code += ")".repeat(openCount - closeCount);
+ }
+
+ code = code
+  .replace(/(\d)(π|e|\(|sin|cos|tan|asin|acos|atan|log|ln|sqrt|exp10)/g, "$1*$2")
+  .replace(/(\)|π|e)(\d|\(|π|e)/g, "$1*$2");
+
+ code = code.replace(/(\d+(?:\.\d+)?)!/g, "factorial($1)");
+
+ code = code
+  .replace(/π/g, "Math.PI")
+  .replace(/\be\b/g, "Math.E")
+  .replace(/\^/g, "**")
+  .replace(/\basin\(/g, "asinFn(")
+  .replace(/\bacos\(/g, "acosFn(")
+  .replace(/\batan\(/g, "atanFn(")
+  .replace(/\bsin\(/g, "sinFn(")
+  .replace(/\bcos\(/g, "cosFn(")
+  .replace(/\btan\(/g, "tanFn(")
+  .replace(/\blog\(/g, "Math.log10(")
+  .replace(/\bln\(/g, "Math.log(")
+  .replace(/\bsqrt\(/g, "Math.sqrt(")
+  .replace(/\bexp10\(/g, "10**(");
+
+ const fn = new Function(
+  "sinFn","cosFn","tanFn","asinFn","acosFn","atanFn","factorial",
+  `"use strict"; return (${code});`
+ );
+ const val = fn(sinFn, cosFn, tanFn, asinFn, acosFn, atanFn, factorial);
+
+ if(typeof val !== "number" || Number.isNaN(val)) return "Math Error";
+ if(!Number.isFinite(val)) return val > 0 ? "Infinity" : "-Infinity";
+
+ const rounded = Math.round(val * 1e12) / 1e12;
+ return String(rounded);
+}
+
+document.querySelector(".keypad").addEventListener("click", (e) => {
+ const btn = e.target.closest("button.key");
+ if(!btn) return;
+
+ const val = btn.dataset.val;
+ const fn = btn.dataset.fn;
+ const action = btn.dataset.action;
+
+ if(action === "ac"){
+  expression = "";
+  resDisplay.textContent = "0";
+  updateScreen();
+  return;
+ }
+
+ if(action === "del"){
+  expression = expression.slice(0, -1);
+  updateScreen();
+  return;
+ }
+
+ if(action === "calc"){
+  try{
+   const ans = evaluateExpression(expression);
+   resDisplay.textContent = ans;
+   if(ans !== "Math Error" && !ans.includes("Infinity")){
+    lastAnswer = ans;
+    expression = ans;
+   }
+  }catch{
+   resDisplay.textContent = "Syntax Error";
+  }
+  return;
+ }
+
+ if(fn){
+  if(fn === "fact"){
+   expression += "!";
+  }else if(fn === "sqrt"){
+   expression += "sqrt(";
+  }else if(fn === "sin"){
+   expression += isInv ? "asin(" : "sin(";
+  }else if(fn === "cos"){
+   expression += isInv ? "acos(" : "cos(";
+  }else if(fn === "tan"){
+   expression += isInv ? "atan(" : "tan(";
+  }else if(fn === "ln"){
+   expression += isInv ? "e^(" : "ln(";
+  }else if(fn === "log"){
+   expression += isInv ? "exp10(" : "log(";
+  }
+  updateScreen();
+  return;
+ }
+
+ if(val !== undefined){
+  if(expression === "" && ["+","*","/","^"].includes(val)){
+   expression = lastAnswer + val;
+  }else{
+   expression += val;
+  }
+  updateScreen();
+ }
+});
+
+window.addEventListener("keydown", (e) => {
+ if((e.key >= "0" && e.key <= "9") || ["+","-","*","/",".","(",")","^"].includes(e.key)){
+  expression += e.key;
+  updateScreen();
+ }else if(e.key === "Enter" || e.key === "="){
+  e.preventDefault();
+  document.querySelector('[data-action="calc"]').click();
+ }else if(e.key === "Backspace"){
+  document.querySelector('[data-action="del"]').click();
+ }else if(e.key === "Escape"){
+  document.querySelector('[data-action="ac"]').click();
+ }
+});
+</script>
+</body>
+</html>
