@@ -141,20 +141,79 @@ const banglaSeasons = [
 
 const listEl = document.getElementById("seasonsList");
 let activeIndex = 0;
+let availableVoices = [];
+let bnTimer = null;
+
+function loadVoices(){
+ if(!("speechSynthesis" in window)) return;
+ availableVoices = window.speechSynthesis.getVoices();
+}
+
+loadVoices();
+if("speechSynthesis" in window && typeof window.speechSynthesis.onvoiceschanged !== "undefined"){
+ window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function pickVoice(langPrefix){
+ if(!availableVoices.length) loadVoices();
+ const prefix = langPrefix.toLowerCase();
+ return (
+  availableVoices.find(v => v.lang.toLowerCase().startsWith(prefix + "-")) ||
+  availableVoices.find(v => v.lang.toLowerCase().startsWith(prefix)) ||
+  null
+ );
+}
 
 function speakSeason(s){
  if(!("speechSynthesis" in window)) return;
  const synth = window.speechSynthesis;
+
+ if(bnTimer){
+  clearTimeout(bnTimer);
+  bnTimer = null;
+ }
  synth.cancel();
 
  const enUtterance = new SpeechSynthesisUtterance(s.en);
  enUtterance.lang = "en-US";
- enUtterance.rate = 0.85;
+ enUtterance.rate = 0.82;
  enUtterance.pitch = 1.05;
+ enUtterance.volume = 1;
 
- const voices = synth.getVoices();
- const enVoice = voices.find(v => v.lang.toLowerCase().startsWith("en"));
+ const enVoice = pickVoice("en");
  if(enVoice) enUtterance.voice = enVoice;
+
+ const bnUtterance = new SpeechSynthesisUtterance(s.bn);
+ bnUtterance.lang = "bn-BD";
+ bnUtterance.rate = 0.82;
+ bnUtterance.pitch = 1.05;
+ bnUtterance.volume = 1;
+
+ const bnVoice = pickVoice("bn");
+ if(bnVoice) bnUtterance.voice = bnVoice;
+
+ let bnSpoken = false;
+ const triggerBangla = () => {
+  if(bnSpoken) return;
+  bnSpoken = true;
+  if(bnTimer){
+   clearTimeout(bnTimer);
+   bnTimer = null;
+  }
+  synth.resume();
+  synth.speak(bnUtterance);
+ };
+
+ enUtterance.onend = () => {
+  bnTimer = setTimeout(triggerBangla, 220);
+ };
+
+ enUtterance.onerror = () => {
+  bnTimer = setTimeout(triggerBangla, 220);
+ };
+
+ // কিছু ব্রাউজারে onend ফায়ার না করলে ফলব্যাক হিসেবে বাংলা কণ্ঠ চালু হবে
+ bnTimer = setTimeout(triggerBangla, 1400);
 
  synth.resume();
  synth.speak(enUtterance);
