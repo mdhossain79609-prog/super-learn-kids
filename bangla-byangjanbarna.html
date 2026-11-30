@@ -290,7 +290,7 @@ body{
  shape-rendering:geometricPrecision;
 }
 
-/* প্রতিটি পেজের নিচে নেক্সট বাটন */
+/* প্রতিটি পেজের নিচে পরবর্তী বাটন */
 .detail-bottom-bar{
  width:100%;
  max-width:980px;
@@ -336,7 +336,7 @@ body{
  </div>
 
  <div class="detail-bottom-bar">
-  <button type="button" class="next-btn" id="nextBtn">নেক্সট →</button>
+  <button type="button" class="next-btn" id="nextBtn">পরবর্তী →</button>
  </div>
 </div>
 
@@ -353,6 +353,7 @@ const palettes = [
 ];
 
 const customArtByChar = {
+ /* ক - কাক */
  "ক": (sh) => `
   <svg viewBox="110 35 420 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="কাক">
    <ellipse cx="320" cy="316" rx="185" ry="16" fill="${sh}"/>
@@ -366,15 +367,10 @@ const customArtByChar = {
    <path d="M292,276 L282,306 M326,276 L336,306" stroke="#ff9d1c" stroke-width="7" stroke-linecap="round"/>
   </svg>`,
 
+ /* খ - খরগোশ */
  "খ": (sh) => `
   <svg viewBox="110 20 440 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="খরগোশ">
-   <defs>
-    <radialGradient id="rabBody" cx="38%" cy="30%" r="70%">
-     <stop offset="0%" stop-color="#ffffff"/>
-     <stop offset="65%" stop-color="#e5ecfa"/>
-     <stop offset="100%" stop-color="#b4c2de"/>
-    </radialGradient>
-   </defs>
+   <defs><radialGradient id="rabBody" cx="38%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#e5ecfa"/><stop offset="100%" stop-color="#b4c2de"/></radialGradient></defs>
    <ellipse cx="330" cy="316" rx="195" ry="18" fill="${sh}"/>
    <ellipse cx="288" cy="96" rx="28" ry="74" transform="rotate(-14 288 96)" fill="#dce4f5" stroke="#141414" stroke-width="2.5"/>
    <ellipse cx="290" cy="98" rx="14" ry="54" transform="rotate(-14 290 98)" fill="#ff85a8"/>
@@ -383,30 +379,28 @@ const customArtByChar = {
    <circle cx="212" cy="252" r="28" fill="#ffffff" stroke="#141414" stroke-width="2.5"/>
    <ellipse cx="335" cy="242" rx="112" ry="66" fill="url(#rabBody)" stroke="#141414" stroke-width="2.5"/>
    <circle cx="330" cy="176" r="64" fill="url(#rabBody)" stroke="#141414" stroke-width="2.5"/>
-   <circle cx="306" cy="166" r="10" fill="#182038"/>
-   <circle cx="309" cy="163" r="3.5" fill="#ffffff"/>
-   <circle cx="354" cy="166" r="10" fill="#182038"/>
-   <circle cx="357" cy="163" r="3.5" fill="#ffffff"/>
+   <circle cx="306" cy="166" r="10" fill="#182038"/><circle cx="309" cy="163" r="3.5" fill="#ffffff"/>
+   <circle cx="354" cy="166" r="10" fill="#182038"/><circle cx="357" cy="163" r="3.5" fill="#ffffff"/>
    <ellipse cx="330" cy="184" rx="11" ry="8" fill="#ff4d79" stroke="#141414" stroke-width="2"/>
    <path d="M330,192 Q318,204 310,198 M330,192 Q342,204 350,198" fill="none" stroke="#141414" stroke-width="2.5" stroke-linecap="round"/>
   </svg>`,
 
+ /* গ - গরু */
  "গ": (sh) => `
   <svg viewBox="105 40 450 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="গরু">
    <ellipse cx="330" cy="316" rx="200" ry="16" fill="${sh}"/>
    <rect x="215" y="218" width="24" height="90" rx="10" fill="#d9c39e" stroke="#141414" stroke-width="2.5"/>
    <rect x="375" y="218" width="24" height="90" rx="10" fill="#d9c39e" stroke="#141414" stroke-width="2.5"/>
    <ellipse cx="315" cy="192" rx="126" ry="74" fill="#fff7e6" stroke="#141414" stroke-width="2.5"/>
-   <ellipse cx="275" cy="178" rx="34" ry="24" fill="#8c5327"/>
-   <ellipse cx="348" cy="204" rx="28" ry="20" fill="#8c5327"/>
+   <ellipse cx="275" cy="178" rx="34" ry="24" fill="#8c5327"/><ellipse cx="348" cy="204" rx="28" ry="20" fill="#8c5327"/>
    <circle cx="442" cy="148" r="54" fill="#fff7e6" stroke="#141414" stroke-width="2.5"/>
    <path d="M416,98 Q402,62 422,58 Q432,74 434,96 Z" fill="#ffe699" stroke="#141414" stroke-width="2.5"/>
    <path d="M468,98 Q482,62 462,58 Q452,74 450,96 Z" fill="#ffe699" stroke="#141414" stroke-width="2.5"/>
    <ellipse cx="442" cy="174" rx="38" ry="24" fill="#ffb8c8" stroke="#141414" stroke-width="2.5"/>
-   <circle cx="426" cy="138" r="8" fill="#141414"/>
-   <circle cx="458" cy="138" r="8" fill="#141414"/>
+   <circle cx="426" cy="138" r="8" fill="#141414"/><circle cx="458" cy="138" r="8" fill="#141414"/>
   </svg>`,
 
+ /* ঘ - ঘুড়ি */
  "ঘ": (sh) => `
   <svg viewBox="140 25 360 305" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ঘুড়ি">
    <ellipse cx="320" cy="316" rx="140" ry="14" fill="${sh}"/>
@@ -418,20 +412,19 @@ const customArtByChar = {
    <path d="M320,278 Q285,296 320,312" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round"/>
   </svg>`,
 
+ /* ঙ - ব্যাঙ */
  "ঙ": (sh) => `
   <svg viewBox="110 55 420 275" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ব্যাঙ">
    <ellipse cx="320" cy="314" rx="195" ry="16" fill="${sh}"/>
    <ellipse cx="320" cy="212" rx="135" ry="74" fill="#5ce038" stroke="#141414" stroke-width="2.5"/>
    <ellipse cx="320" cy="228" rx="92" ry="44" fill="#c8ff9e"/>
-   <circle cx="255" cy="128" r="36" fill="#5ce038" stroke="#141414" stroke-width="2.5"/>
-   <circle cx="385" cy="128" r="36" fill="#5ce038" stroke="#141414" stroke-width="2.5"/>
-   <circle cx="255" cy="128" r="18" fill="#ffffff" stroke="#141414" stroke-width="2"/>
-   <circle cx="385" cy="128" r="18" fill="#ffffff" stroke="#141414" stroke-width="2"/>
-   <circle cx="258" cy="128" r="9" fill="#141414"/>
-   <circle cx="382" cy="128" r="9" fill="#141414"/>
+   <circle cx="255" cy="128" r="36" fill="#5ce038" stroke="#141414" stroke-width="2.5"/><circle cx="385" cy="128" r="36" fill="#5ce038" stroke="#141414" stroke-width="2.5"/>
+   <circle cx="255" cy="128" r="18" fill="#ffffff" stroke="#141414" stroke-width="2"/><circle cx="385" cy="128" r="18" fill="#ffffff" stroke="#141414" stroke-width="2"/>
+   <circle cx="258" cy="128" r="9" fill="#141414"/><circle cx="382" cy="128" r="9" fill="#141414"/>
    <path d="M245,196 Q320,234 395,196" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round"/>
   </svg>`,
 
+ /* চ - চাঁদ */
  "চ": (sh) => `
   <svg viewBox="140 30 360 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="চাঁদ">
    <ellipse cx="320" cy="316" rx="145" ry="15" fill="${sh}"/>
@@ -439,6 +432,7 @@ const customArtByChar = {
    <polygon points="435,95 446,118 472,122 453,140 458,166 435,153 412,166 417,140 398,122 424,118" fill="#ffe838" stroke="#141414" stroke-width="2"/>
   </svg>`,
 
+ /* ছ - ছাতা */
  "ছ": (sh) => `
   <svg viewBox="120 35 400 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ছাতা">
    <ellipse cx="320" cy="316" rx="170" ry="15" fill="${sh}"/>
@@ -448,6 +442,7 @@ const customArtByChar = {
    <circle cx="320" cy="76" r="12" fill="#ffe629" stroke="#141414" stroke-width="2"/>
   </svg>`,
 
+ /* জ - জাহাজ */
  "জ": (sh) => `
   <svg viewBox="95 45 450 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="জাহাজ">
    <path d="M95,274 Q205,252 320,274 T545,274 L545,322 L95,322 Z" fill="#1e88e5" stroke="#141414" stroke-width="2.5"/>
@@ -455,26 +450,337 @@ const customArtByChar = {
    <rect x="225" y="168" width="190" height="47" rx="8" fill="#ffffff" stroke="#141414" stroke-width="2.5"/>
    <rect x="265" y="106" width="38" height="62" rx="6" fill="#ffd600" stroke="#141414" stroke-width="2.5"/>
    <rect x="335" y="122" width="38" height="46" rx="6" fill="#00e676" stroke="#141414" stroke-width="2.5"/>
+  </svg>`,
+
+ /* ঝ - ঝর্ণা */
+ "ঝ": (sh) => `
+  <svg viewBox="110 30 420 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ঝর্ণা">
+   <ellipse cx="320" cy="316" rx="195" ry="15" fill="${sh}"/>
+   <polygon points="145,265 255,95 365,265" fill="#64748b" stroke="#141414" stroke-width="2.5"/>
+   <polygon points="275,265 385,115 495,265" fill="#475569" stroke="#141414" stroke-width="2.5"/>
+   <path d="M255,105 L235,285 L315,285 L285,105 Z" fill="#38bdf8" stroke="#141414" stroke-width="2.5"/>
+   <ellipse cx="275" cy="292" rx="115" ry="20" fill="#0284c7" stroke="#141414" stroke-width="2.5"/>
+  </svg>`,
+
+ /* ঞ - মিঞা (৩ডি পাগড়ি/টুপি) */
+ "ঞ": (sh) => `
+  <svg viewBox="120 40 400 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="মিঞা">
+   <ellipse cx="320" cy="316" rx="175" ry="16" fill="${sh}"/>
+   <ellipse cx="320" cy="205" rx="135" ry="68" fill="#ffffff" stroke="#141414" stroke-width="2.5"/>
+   <path d="M195,188 C195,88 445,88 445,188 C445,222 195,222 195,188 Z" fill="#ff7043" stroke="#141414" stroke-width="2.5"/>
+   <circle cx="320" cy="158" r="24" fill="#ffd54f" stroke="#141414" stroke-width="2.5"/>
+  </svg>`,
+
+ /* ট - টিয়া */
+ "ট": (sh) => `
+  <svg viewBox="120 35 400 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="টিয়া">
+   <ellipse cx="320" cy="316" rx="170" ry="15" fill="${sh}"/>
+   <path d="M275,225 L205,305 L245,305 L298,242 Z" fill="#22c55e" stroke="#141414" stroke-width="2.5"/>
+   <ellipse cx="315" cy="192" rx="74" ry="82" fill="#22c55e" stroke="#141414" stroke-width="2.5"/>
+   <path d="M358,158 Q382,172 358,186 Z" fill="#ef4444" stroke="#141414" stroke-width="2"/>
+   <path d="M385,152 C425,152 425,186 385,186 Z" fill="#ff3b30" stroke="#141414" stroke-width="2.5"/>
+   <circle cx="362" cy="142" r="8" fill="#141414"/><circle cx="365" cy="140" r="3" fill="#ffffff"/>
+  </svg>`,
+
+ /* ঠ - ঠেলাগাড়ি */
+ "ঠ": (sh) => `
+  <svg viewBox="95 55 450 275" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ঠেলাগাড়ি">
+   <ellipse cx="320" cy="316" rx="205" ry="15" fill="${sh}"/>
+   <polygon points="155,105 475,105 445,225 185,225" fill="#d97706" stroke="#141414" stroke-width="2.5"/>
+   <line x1="155" y1="168" x2="105" y2="168" stroke="#92400e" stroke-width="10" stroke-linecap="round"/>
+   <circle cx="225" cy="264" r="42" fill="#334155" stroke="#141414" stroke-width="3"/><circle cx="225" cy="264" r="16" fill="#cbd5e1" stroke="#141414" stroke-width="2"/>
+   <circle cx="415" cy="264" r="42" fill="#334155" stroke="#141414" stroke-width="3"/><circle cx="415" cy="264" r="16" fill="#cbd5e1" stroke="#141414" stroke-width="2"/>
+  </svg>`,
+
+ /* ড - ডাব */
+ "ড": (sh) => `
+  <svg viewBox="145 30 350 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ডাব">
+   <ellipse cx="320" cy="316" rx="140" ry="15" fill="${sh}"/>
+   <path d="M320,52 C235,52 195,128 195,196 C195,258 248,298 320,298 C392,298 445,258 445,196 C445,128 405,52 320,52 Z" fill="#65d638" stroke="#141414" stroke-width="2.5"/>
+   <path d="M320,52 C275,52 252,128 252,196 C252,258 282,298 320,298 C358,298 388,258 388,196 C388,128 365,52 320,52 Z" fill="#89eb5e"/>
+   <ellipse cx="320" cy="64" rx="34" ry="14" fill="#996633" stroke="#141414" stroke-width="2.5"/>
+  </svg>`,
+
+ /* ঢ - ঢোল */
+ "ঢ": (sh) => `
+  <svg viewBox="115 45 410 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ঢোল">
+   <ellipse cx="320" cy="316" rx="180" ry="15" fill="${sh}"/>
+   <path d="M175,95 C235,145 405,145 465,95 L465,265 C405,215 235,215 175,265 Z" fill="#c2410c" stroke="#141414" stroke-width="2.5"/>
+   <ellipse cx="175" cy="180" rx="26" ry="86" fill="#fef3c7" stroke="#141414" stroke-width="2.5"/>
+   <ellipse cx="465" cy="180" rx="26" ry="86" fill="#fef3c7" stroke="#141414" stroke-width="2.5"/>
+   <line x1="235" y1="122" x2="235" y2="238" stroke="#facc15" stroke-width="5"/><line x1="320" y1="130" x2="320" y2="230" stroke="#facc15" stroke-width="5"/><line x1="405" y1="122" x2="405" y2="238" stroke="#facc15" stroke-width="5"/>
+  </svg>`,
+
+ /* ণ - হরিণ */
+ "ণ": (sh) => `
+  <svg viewBox="110 25 420 305" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="হরিণ">
+   <ellipse cx="320" cy="316" rx="190" ry="16" fill="${sh}"/>
+   <path d="M355,105 L340,62 M350,82 L326,72 M355,75 L372,58" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+   <path d="M395,105 L410,62 M400,82 L424,72 M395,75 L378,58" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+   <rect x="215" y="220" width="18" height="88" rx="8" fill="#b45309" stroke="#141414" stroke-width="2.5"/><rect x="335" y="220" width="18" height="88" rx="8" fill="#b45309" stroke="#141414" stroke-width="2.5"/>
+   <ellipse cx="295" cy="198" rx="95" ry="56" fill="#d97706" stroke="#141414" stroke-width="2.5"/>
+   <circle cx="268" cy="188" r="7" fill="#fef3c7"/><circle cx="296" cy="184" r="7" fill="#fef3c7"/><circle cx="322" cy="190" r="7" fill="#fef3c7"/>
+   <circle cx="376" cy="144" r="46" fill="#d97706" stroke="#141414" stroke-width="2.5"/>
+   <circle cx="388" cy="136" r="7" fill="#141414"/><circle cx="416" cy="156" r="7" fill="#141414"/>
+  </svg>`,
+
+ /* ত - তারা */
+ "ত": (sh) => `
+  <svg viewBox="130 30 380 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="তারা">
+   <ellipse cx="320" cy="316" rx="165" ry="15" fill="${sh}"/>
+   <polygon points="320,42 366,136 470,150 394,222 414,324 320,274 226,324 246,222 170,150 274,136" fill="#ffe629" stroke="#141414" stroke-width="3"/>
+   <circle cx="292" cy="168" r="10" fill="#141414"/><circle cx="348" cy="168" r="10" fill="#141414"/>
+   <path d="M296,204 Q320,224 344,204" fill="none" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/>
+  </svg>`,
+
+ /* থ - থালা */
+ "থ": (sh) => `
+  <svg viewBox="105 55 430 275" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="থালা">
+   <ellipse cx="320" cy="316" rx="195" ry="15" fill="${sh}"/>
+   <ellipse cx="320" cy="212" rx="185" ry="64" fill="#cbd5e1" stroke="#141414" stroke-width="2.5"/>
+   <ellipse cx="320" cy="206" rx="145" ry="44" fill="#f1f5f9" stroke="#141414" stroke-width="2"/>
+   <path d="M235,198 Q320,125 405,198 Z" fill="#ffffff" stroke="#141414" stroke-width="2.5"/>
+   <circle cx="280" cy="198" r="16" fill="#ef4444" stroke="#141414" stroke-width="2"/><circle cx="360" cy="198" r="16" fill="#22c55e" stroke="#141414" stroke-width="2"/>
+  </svg>`,
+
+ /* দ - দোয়েল */
+ "দ": (sh) => `
+  <svg viewBox="115 35 410 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="দোয়েল">
+   <ellipse cx="320" cy="316" rx="175" ry="15" fill="${sh}"/>
+   <path d="M245,215 L155,155 L175,195 L238,236 Z" fill="#1e293b" stroke="#141414" stroke-width="2.5"/>
+   <ellipse cx="315" cy="204" rx="84" ry="56" fill="#1e293b" stroke="#141414" stroke-width="2.5"/>
+   <ellipse cx="348" cy="222" rx="48" ry="34" fill="#ffffff" stroke="#141414" stroke-width="2"/>
+   <circle cx="386" cy="144" r="44" fill="#1e293b" stroke="#141414" stroke-width="2.5"/>
+   <polygon points="428,136 485,146 428,158" fill="#334155" stroke="#141414" stroke-width="2"/>
+   <circle cx="394" cy="136" r="7" fill="#ffffff"/><circle cx="396" cy="136" r="3.5" fill="#141414"/>
+  </svg>`,
+
+ /* ধ - ধান */
+ "ধ": (sh) => `
+  <svg viewBox="130 30 380 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ধান">
+   <ellipse cx="320" cy="316" rx="160" ry="15" fill="${sh}"/>
+   <path d="M235,302 Q315,185 395,62" fill="none" stroke="#ca8a04" stroke-width="8" stroke-linecap="round"/>
+   <ellipse cx="365" cy="105" rx="26" ry="13" transform="rotate(-35 365 105)" fill="#facc15" stroke="#141414" stroke-width="2"/>
+   <ellipse cx="325" cy="122" rx="26" ry="13" transform="rotate(-145 325 122)" fill="#facc15" stroke="#141414" stroke-width="2"/>
+   <ellipse cx="338" cy="152" rx="26" ry="13" transform="rotate(-35 338 152)" fill="#eab308" stroke="#141414" stroke-width="2"/>
+   <ellipse cx="298" cy="170" rx="26" ry="13" transform="rotate(-145 298 170)" fill="#eab308" stroke="#141414" stroke-width="2"/>
+   <ellipse cx="312" cy="200" rx="26" ry="13" transform="rotate(-35 312 200)" fill="#facc15" stroke="#141414" stroke-width="2"/>
+  </svg>`,
+
+ /* ন - নৌকা */
+ "ন": (sh) => `
+  <svg viewBox="95 45 450 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="নৌকা">
+   <path d="M95,272 Q205,252 320,272 T545,272 L545,322 L95,322 Z" fill="#0ea5e9" stroke="#141414" stroke-width="2.5"/>
+   <path d="M125,218 L515,218 L465,274 L175,274 Z" fill="#b45309" stroke="#141414" stroke-width="2.5"/>
+   <line x1="320" y1="62" x2="320" y2="218" stroke="#78350f" stroke-width="8"/>
+   <path d="M324,72 L455,198 L324,198 Z" fill="#ffffff" stroke="#141414" stroke-width="2.5"/>
+   <path d="M316,88 L205,198 L316,198 Z" fill="#fde047" stroke="#141414" stroke-width="2.5"/>
+  </svg>`,
+
+ /* প - পাখি */
+ "প": (sh) => `
+  <svg viewBox="115 35 410 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="পাখি">
+   <ellipse cx="320" cy="316" rx="175" ry="15" fill="${sh}"/>
+   <path d="M235,212 L155,255 L182,272 L248,236 Z" fill="#3b82f6" stroke="#141414" stroke-width="2.5"/>
+   <ellipse cx="315" cy="198" rx="84" ry="62" fill="#38bdf8" stroke="#141414" stroke-width="2.5"/>
+   <path d="M275,186 Q315,156 355,196 Q315,228 275,186 Z" fill="#fde047" stroke="#141414" stroke-width="2"/>
+   <circle cx="384" cy="148" r="46" fill="#38bdf8" stroke="#141414" stroke-width="2.5"/>
+   <polygon points="428,142 484,154 428,166" fill="#fb923c" stroke="#141414" stroke-width="2"/>
+   <circle cx="394" cy="138" r="8" fill="#141414"/><circle cx="397" cy="136" r="3" fill="#ffffff"/>
+  </svg>`,
+
+ /* ফ - ফুল */
+ "ফ": (sh) => `
+  <svg viewBox="130 25 380 305" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ফুল">
+   <ellipse cx="320" cy="316" rx="150" ry="15" fill="${sh}"/>
+   <line x1="320" y1="205" x2="320" y2="310" stroke="#16a34a" stroke-width="12" stroke-linecap="round"/>
+   <ellipse cx="268" cy="268" rx="42" ry="20" transform="rotate(-22 268 268)" fill="#22c55e" stroke="#141414" stroke-width="2.5"/>
+   <ellipse cx="372" cy="268" rx="42" ry="20" transform="rotate(22 372 268)" fill="#22c55e" stroke="#141414" stroke-width="2.5"/>
+   <circle cx="320" cy="88" r="44" fill="#ff477e" stroke="#141414" stroke-width="2.5"/><circle cx="320" cy="216" r="44" fill="#ff477e" stroke="#141414" stroke-width="2.5"/>
+   <circle cx="256" cy="152" r="44" fill="#ff477e" stroke="#141414" stroke-width="2.5"/><circle cx="384" cy="152" r="44" fill="#ff477e" stroke="#141414" stroke-width="2.5"/>
+   <circle cx="320" cy="152" r="34" fill="#ffe629" stroke="#141414" stroke-width="2.5"/>
+  </svg>`,
+
+ /* ব - বাঘ */
+ "ব": (sh) => `
+  <svg viewBox="105 40 430 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="বাঘ">
+   <ellipse cx="320" cy="316" rx="195" ry="16" fill="${sh}"/>
+   <path d="M205,212 Q135,175 155,125" fill="none" stroke="#f97316" stroke-width="14" stroke-linecap="round"/>
+   <ellipse cx="305" cy="204" rx="108" ry="62" fill="#fb923c" stroke="#141414" stroke-width="2.5"/>
+   <path d="M265,152 L272,182 M305,146 L312,178 M345,152 L352,182" stroke="#141414" stroke-width="7" stroke-linecap="round"/>
+   <circle cx="412" cy="152" r="52" fill="#fb923c" stroke="#141414" stroke-width="2.5"/>
+   <circle cx="378" cy="108" r="16" fill="#fb923c" stroke="#141414" stroke-width="2.5"/><circle cx="446" cy="108" r="16" fill="#fb923c" stroke="#141414" stroke-width="2.5"/>
+   <ellipse cx="416" cy="172" rx="28" ry="18" fill="#fef3c7" stroke="#141414" stroke-width="2"/>
+   <circle cx="396" cy="144" r="7" fill="#141414"/><circle cx="432" cy="144" r="7" fill="#141414"/>
+  </svg>`,
+
+ /* ভ - ভালুক */
+ "ভ": (sh) => `
+  <svg viewBox="115 35 410 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ভালুক">
+   <ellipse cx="320" cy="316" rx="185" ry="16" fill="${sh}"/>
+   <circle cx="242" cy="96" r="28" fill="#78350f" stroke="#141414" stroke-width="2.5"/><circle cx="398" cy="96" r="28" fill="#78350f" stroke="#141414" stroke-width="2.5"/>
+   <ellipse cx="320" cy="222" rx="105" ry="74" fill="#92400e" stroke="#141414" stroke-width="2.5"/>
+   <circle cx="320" cy="146" r="64" fill="#92400e" stroke="#141414" stroke-width="2.5"/>
+   <ellipse cx="320" cy="164" rx="28" ry="20" fill="#fde68a" stroke="#141414" stroke-width="2"/>
+   <circle cx="296" cy="134" r="8" fill="#141414"/><circle cx="344" cy="134" r="8" fill="#141414"/><circle cx="320" cy="158" r="8" fill="#141414"/>
+  </svg>`,
+
+ /* ম - ময়ূর */
+ "ম": (sh) => `
+  <svg viewBox="110 25 420 305" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ময়ূর">
+   <ellipse cx="320" cy="316" rx="185" ry="16" fill="${sh}"/>
+   <path d="M275,215 C145,215 115,85 225,75 C275,70 305,135 295,195 Z" fill="#16a34a" stroke="#141414" stroke-width="2.5"/>
+   <circle cx="195" cy="118" r="14" fill="#38bdf8" stroke="#141414" stroke-width="2"/><circle cx="225" cy="156" r="14" fill="#38bdf8" stroke="#141414" stroke-width="2"/>
+   <ellipse cx="325" cy="218" rx="68" ry="52" fill="#0284c7" stroke="#141414" stroke-width="2.5"/>
+   <circle cx="378" cy="132" r="38" fill="#0284c7" stroke="#141414" stroke-width="2.5"/>
+   <polygon points="414,126 462,136 414,146" fill="#facc15" stroke="#141414" stroke-width="2"/>
+   <circle cx="386" cy="124" r="6" fill="#141414"/>
+  </svg>`,
+
+ /* য - যাত্রা (৩ডি পালকি/রথ) */
+ "য": (sh) => `
+  <svg viewBox="105 45 430 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="যাত্রা">
+   <ellipse cx="320" cy="316" rx="195" ry="15" fill="${sh}"/>
+   <line x1="115" y1="215" x2="525" y2="215" stroke="#b45309" stroke-width="10" stroke-linecap="round"/>
+   <path d="M185,132 L455,132 L435,215 L205,215 Z" fill="#f43f5e" stroke="#141414" stroke-width="2.5"/>
+   <path d="M165,132 Q320,58 475,132 Z" fill="#facc15" stroke="#141414" stroke-width="2.5"/>
+   <rect x="292" y="152" width="56" height="44" rx="8" fill="#fef08a" stroke="#141414" stroke-width="2"/>
+  </svg>`,
+
+ /* র - রংধনু */
+ "র": (sh) => `
+  <svg viewBox="100 45 440 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="রংধনু">
+   <ellipse cx="320" cy="316" rx="205" ry="15" fill="${sh}"/>
+   <path d="M135,282 A185,185 0 0,1 505,282" fill="none" stroke="#ef4444" stroke-width="20"/>
+   <path d="M155,282 A165,165 0 0,1 485,282" fill="none" stroke="#f97316" stroke-width="20"/>
+   <path d="M175,282 A145,145 0 0,1 465,282" fill="none" stroke="#facc15" stroke-width="20"/>
+   <path d="M195,282 A125,125 0 0,1 445,282" fill="none" stroke="#22c55e" stroke-width="20"/>
+   <path d="M215,282 A105,105 0 0,1 425,282" fill="none" stroke="#3b82f6" stroke-width="20"/>
+   <ellipse cx="145" cy="285" rx="48" ry="26" fill="#ffffff" stroke="#141414" stroke-width="2.5"/><ellipse cx="495" cy="285" rx="48" ry="26" fill="#ffffff" stroke="#141414" stroke-width="2.5"/>
+  </svg>`,
+
+ /* ল - লেবু */
+ "ল": (sh) => `
+  <svg viewBox="130 35 380 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="লেবু">
+   <ellipse cx="320" cy="316" rx="165" ry="15" fill="${sh}"/>
+   <ellipse cx="378" cy="96" rx="46" ry="22" transform="rotate(-24 378 96)" fill="#22c55e" stroke="#141414" stroke-width="2.5"/>
+   <path d="M188,186 C188,128 245,98 320,98 C395,98 452,128 452,186 C452,244 395,274 320,274 C245,274 188,244 188,186 Z" fill="#fde047" stroke="#141414" stroke-width="3"/>
+   <ellipse cx="286" cy="148" rx="44" ry="18" transform="rotate(-18 286 148)" fill="#ffffff" opacity="0.65"/>
+  </svg>`,
+
+ /* শ - শাপলা */
+ "শ": (sh) => `
+  <svg viewBox="105 45 430 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="শাপলা">
+   <ellipse cx="320" cy="316" rx="195" ry="16" fill="${sh}"/>
+   <ellipse cx="320" cy="276" rx="175" ry="34" fill="#16a34a" stroke="#141414" stroke-width="2.5"/>
+   <path d="M320,256 L215,152 L268,256 Z" fill="#f43f5e" stroke="#141414" stroke-width="2.5"/><path d="M320,256 L425,152 L372,256 Z" fill="#f43f5e" stroke="#141414" stroke-width="2.5"/>
+   <path d="M320,256 L268,118 L320,256 Z" fill="#fb7185" stroke="#141414" stroke-width="2.5"/><path d="M320,256 L372,118 L320,256 Z" fill="#fb7185" stroke="#141414" stroke-width="2.5"/>
+   <path d="M320,256 L320,96 L295,256 L345,256 Z" fill="#fda4af" stroke="#141414" stroke-width="2.5"/>
+  </svg>`,
+
+ /* ষ - ষাঁড় */
+ "ষ": (sh) => `
+  <svg viewBox="105 35 430 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ষাঁড়">
+   <ellipse cx="320" cy="316" rx="195" ry="16" fill="${sh}"/>
+   <rect x="215" y="218" width="24" height="90" rx="10" fill="#78350f" stroke="#141414" stroke-width="2.5"/><rect x="372" y="218" width="24" height="90" rx="10" fill="#78350f" stroke="#141414" stroke-width="2.5"/>
+   <path d="M235,158 Q295,108 355,158 L385,225 L210,225 Z" fill="#92400e" stroke="#141414" stroke-width="2.5"/>
+   <circle cx="438" cy="148" r="52" fill="#92400e" stroke="#141414" stroke-width="2.5"/>
+   <path d="M412,98 Q396,62 418,56 Q428,74 430,96 Z" fill="#fef08a" stroke="#141414" stroke-width="2.5"/><path d="M464,98 Q480,62 458,56 Q448,74 446,96 Z" fill="#fef08a" stroke="#141414" stroke-width="2.5"/>
+   <circle cx="422" cy="138" r="8" fill="#141414"/><circle cx="454" cy="138" r="8" fill="#141414"/>
+  </svg>`,
+
+ /* স - সূর্য */
+ "স": (sh) => `
+  <svg viewBox="120 25 400 305" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="সূর্য">
+   <ellipse cx="320" cy="316" rx="165" ry="15" fill="${sh}"/>
+   <line x1="320" y1="36" x2="320" y2="74" stroke="#f97316" stroke-width="10" stroke-linecap="round"/><line x1="320" y1="242" x2="320" y2="280" stroke="#f97316" stroke-width="10" stroke-linecap="round"/>
+   <line x1="184" y1="158" x2="222" y2="158" stroke="#f97316" stroke-width="10" stroke-linecap="round"/><line x1="418" y1="158" x2="456" y2="158" stroke="#f97316" stroke-width="10" stroke-linecap="round"/>
+   <line x1="224" y1="62" x2="252" y2="90" stroke="#f97316" stroke-width="10" stroke-linecap="round"/><line x1="388" y1="226" x2="416" y2="254" stroke="#f97316" stroke-width="10" stroke-linecap="round"/>
+   <line x1="416" y1="62" x2="388" y2="90" stroke="#f97316" stroke-width="10" stroke-linecap="round"/><line x1="252" y1="226" x2="224" y2="254" stroke="#f97316" stroke-width="10" stroke-linecap="round"/>
+   <circle cx="320" cy="158" r="76" fill="#facc15" stroke="#141414" stroke-width="3"/>
+   <circle cx="294" cy="146" r="9" fill="#141414"/><circle cx="346" cy="146" r="9" fill="#141414"/>
+   <path d="M294,182 Q320,204 346,182" fill="none" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/>
+  </svg>`,
+
+ /* হ - হাতি */
+ "হ": (sh) => `
+  <svg viewBox="105 30 430 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="হাতি">
+   <ellipse cx="320" cy="316" rx="200" ry="16" fill="${sh}"/>
+   <rect x="215" y="218" width="32" height="90" rx="12" fill="#94a3b8" stroke="#141414" stroke-width="2.5"/><rect x="342" y="218" width="32" height="90" rx="12" fill="#94a3b8" stroke="#141414" stroke-width="2.5"/>
+   <ellipse cx="295" cy="186" rx="115" ry="74" fill="#94a3b8" stroke="#141414" stroke-width="2.5"/>
+   <circle cx="408" cy="142" r="56" fill="#94a3b8" stroke="#141414" stroke-width="2.5"/>
+   <ellipse cx="378" cy="146" rx="26" ry="38" fill="#cbd5e1" stroke="#141414" stroke-width="2.5"/>
+   <path d="M454,158 C488,158 494,218 468,238" fill="none" stroke="#94a3b8" stroke-width="22" stroke-linecap="round"/>
+   <path d="M454,158 C488,158 494,218 468,238" fill="none" stroke="#141414" stroke-width="2.5" stroke-linecap="round"/>
+   <circle cx="422" cy="132" r="7" fill="#141414"/>
+  </svg>`,
+
+ /* ড় - গাড়ি */
+ "ড়": (sh) => `
+  <svg viewBox="95 55 450 275" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="গাড়ি">
+   <ellipse cx="320" cy="316" rx="205" ry="15" fill="${sh}"/>
+   <path d="M185,186 L235,112 L385,112 L438,186 Z" fill="#38bdf8" stroke="#141414" stroke-width="2.5"/>
+   <rect x="125" y="182" width="390" height="78" rx="24" fill="#ef4444" stroke="#141414" stroke-width="2.5"/>
+   <circle cx="205" cy="264" r="40" fill="#1e293b" stroke="#141414" stroke-width="3"/><circle cx="205" cy="264" r="16" fill="#e2e8f0" stroke="#141414" stroke-width="2"/>
+   <circle cx="435" cy="264" r="40" fill="#1e293b" stroke="#141414" stroke-width="3"/><circle cx="435" cy="264" r="16" fill="#e2e8f0" stroke="#141414" stroke-width="2"/>
+  </svg>`,
+
+ /* ঢ় - আষাঢ় (৩ডি মেঘ ও বৃষ্টি) */
+ "ঢ়": (sh) => `
+  <svg viewBox="115 35 410 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="আষাঢ়">
+   <ellipse cx="320" cy="316" rx="185" ry="15" fill="${sh}"/>
+   <circle cx="215" cy="158" r="52" fill="#94a3b8" stroke="#141414" stroke-width="2.5"/><circle cx="295" cy="126" r="68" fill="#cbd5e1" stroke="#141414" stroke-width="2.5"/><circle cx="388" cy="146" r="56" fill="#94a3b8" stroke="#141414" stroke-width="2.5"/>
+   <rect x="195" y="148" width="215" height="62" rx="28" fill="#cbd5e1" stroke="#141414" stroke-width="2.5"/>
+   <path d="M235,232 L222,278 M285,232 L272,286 M335,232 L322,286 M385,232 L372,278" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>
+  </svg>`,
+
+ /* য় - পায়রা */
+ "য়": (sh) => `
+  <svg viewBox="115 35 410 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="পায়রা">
+   <ellipse cx="320" cy="316" rx="175" ry="15" fill="${sh}"/>
+   <path d="M235,212 L152,258 L182,274 L248,236 Z" fill="#cbd5e1" stroke="#141414" stroke-width="2.5"/>
+   <ellipse cx="315" cy="198" rx="84" ry="58" fill="#f8fafc" stroke="#141414" stroke-width="2.5"/>
+   <circle cx="384" cy="146" r="44" fill="#f8fafc" stroke="#141414" stroke-width="2.5"/>
+   <polygon points="426,140 478,150 426,162" fill="#fb923c" stroke="#141414" stroke-width="2"/>
+   <circle cx="394" cy="136" r="7" fill="#141414"/>
+  </svg>`,
+
+ /* ৎ - কৎবেল */
+ "ৎ": (sh) => `
+  <svg viewBox="130 30 380 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="কৎবেল">
+   <ellipse cx="320" cy="316" rx="160" ry="15" fill="${sh}"/>
+   <path d="M320,52 L320,88" stroke="#78350f" stroke-width="8" stroke-linecap="round"/>
+   <ellipse cx="268" cy="76" rx="34" ry="16" transform="rotate(-20 268 76)" fill="#22c55e" stroke="#141414" stroke-width="2"/>
+   <circle cx="320" cy="192" r="98" fill="#a3b18a" stroke="#141414" stroke-width="3"/>
+   <circle cx="282" cy="158" r="14" fill="#588157" opacity="0.55"/><circle cx="352" cy="176" r="18" fill="#588157" opacity="0.55"/><circle cx="304" cy="228" r="16" fill="#588157" opacity="0.55"/>
+  </svg>`,
+
+ /* ং - রং (৩ডি রং তুলি ও প্যালেট) */
+ "ং": (sh) => `
+  <svg viewBox="110 35 420 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="রং">
+   <ellipse cx="320" cy="316" rx="190" ry="16" fill="${sh}"/>
+   <ellipse cx="305" cy="196" rx="135" ry="88" fill="#fef3c7" stroke="#141414" stroke-width="3"/>
+   <circle cx="242" cy="158" r="20" fill="#ef4444" stroke="#141414" stroke-width="2"/><circle cx="298" cy="138" r="20" fill="#3b82f6" stroke="#141414" stroke-width="2"/><circle cx="356" cy="158" r="20" fill="#22c55e" stroke="#141414" stroke-width="2"/><circle cx="256" cy="224" r="20" fill="#facc15" stroke="#141414" stroke-width="2"/>
+   <line x1="365" y1="245" x2="468" y2="92" stroke="#d97706" stroke-width="14" stroke-linecap="round"/>
+   <path d="M468,92 L494,64 L482,104 Z" fill="#ec4899" stroke="#141414" stroke-width="2.5"/>
+  </svg>`,
+
+ /* ঃ - দুঃখ (৩ডি নীল অশ্রুবিন্দু ও মেঘ) */
+ "ঃ": (sh) => `
+  <svg viewBox="130 30 380 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="দুঃখ">
+   <ellipse cx="320" cy="316" rx="160" ry="15" fill="${sh}"/>
+   <path d="M320,52 C245,148 212,188 212,226 C212,282 260,308 320,308 C380,308 428,282 428,226 C428,188 395,148 320,52 Z" fill="#38bdf8" stroke="#141414" stroke-width="3"/>
+   <ellipse cx="282" cy="196" rx="18" ry="34" transform="rotate(-16 282 196)" fill="#ffffff" opacity="0.65"/>
+  </svg>`,
+
+ /* ঁ - চাঁদ */
+ "ঁ": (sh) => `
+  <svg viewBox="140 30 360 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="চাঁদ">
+   <ellipse cx="320" cy="316" rx="145" ry="15" fill="${sh}"/>
+   <path d="M365,48 C245,48 175,118 175,185 C175,252 245,298 365,298 C295,274 265,232 265,176 C265,120 295,74 365,48 Z" fill="#ffe838" stroke="#141414" stroke-width="2.5"/>
+   <polygon points="435,95 446,118 472,122 453,140 458,166 435,153 412,166 417,140 398,122 424,118" fill="#ffe838" stroke="#141414" stroke-width="2"/>
   </svg>`
 };
-
-function makeFallback3DArt(char, palette, uid){
- return `
- <svg viewBox="110 25 420 305" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${char}">
-  <defs>
-   <linearGradient id="orb3D_${uid}" x1="0.15" y1="0.1" x2="0.85" y2="0.95">
-    <stop offset="0%" stop-color="#fff985"/>
-    <stop offset="48%" stop-color="#ffd919"/>
-    <stop offset="100%" stop-color="#e89b00"/>
-   </linearGradient>
-  </defs>
-  <ellipse cx="320" cy="314" rx="185" ry="18" fill="${palette.shadow}"/>
-  <circle cx="320" cy="176" r="116" fill="#8a6200" stroke="#141414" stroke-width="2.5"/>
-  <circle cx="320" cy="162" r="116" fill="url(#orb3D_${uid})" stroke="#141414" stroke-width="2.5"/>
-  <ellipse cx="278" cy="102" rx="44" ry="22" transform="rotate(-24 278 102)" fill="#ffffff" opacity="0.72"/>
-  <text x="320" y="202" text-anchor="middle" font-family="Noto Sans Bengali, Hind Siliguri, sans-serif" font-size="126" font-weight="900" fill="#fff038" stroke="#141414" stroke-width="3.5" paint-order="stroke fill">${char}</text>
- </svg>`;
-}
 
 const rawConsonants = [
  { char: "ক", word: "কাক", sentence: "কাক বসেছে গাছের ডালে।" },
@@ -520,16 +826,13 @@ const rawConsonants = [
 
 const banglaConsonants = rawConsonants.map((item, idx) => {
  const pal = palettes[idx % palettes.length];
- const artSvg = customArtByChar[item.char]
-  ? customArtByChar[item.char](pal.shadow)
-  : makeFallback3DArt(item.char, pal, idx + 1);
  return {
   ...item,
   heading: `${item.char} তে ${item.word}`,
   speechDetail: `${item.char} তে ${item.word}। ${item.sentence}`,
   bg: pal.bg,
   detailBg: pal.detailBg,
-  art: artSvg
+  art: customArtByChar[item.char](pal.shadow)
  };
 });
 
@@ -582,7 +885,7 @@ function speakBangla(text){
  const utterance = new SpeechSynthesisUtterance(text);
  utterance.lang = "bn-BD";
  utterance.rate = 0.82;
- utterance.pitch = 1.18;
+ utterance.pitch = 1.22;
  utterance.volume = 1;
 
  const voice = pickBanglaFemaleVoice();
