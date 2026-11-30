@@ -88,83 +88,85 @@ html,body{
 }
 .keyboard-scroll{
  flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;
- overscroll-behavior:contain;padding:4px 2px 16px;
+ overscroll-behavior:contain;padding:4px 3px 18px;
  scrollbar-width:thin;
  scrollbar-color:#6ca7ff #172447;
 }
 .key-row{
- display:flex;justify-content:center;gap:8px;
- margin-bottom:11px;width:100%;
+ display:flex;justify-content:center;gap:10px;
+ margin-bottom:12px;width:100%;
 }
 
-/* KIDS FRIENDLY BIG 3D KEYS */
+/* BIG COLORFUL 3D KIDS KEYBOARD BUTTONS (4-5 PER ROW) */
 .key{
- flex:1;min-width:0;min-height:68px;
+ flex:1;min-width:0;min-height:82px;
  border:3px solid #ffffff;
- border-radius:16px;
- background:linear-gradient(180deg,#ffffff 0%,#dff1ff 58%,#a3d5ff 100%);
- color:#0b2347;font-weight:900;
- font-size:clamp(22px,6vw,30px);
+ border-radius:18px;
+ background:var(--key-bg,linear-gradient(180deg,#ff6b8b 0%,#e11d48 100%));
+ color:#ffffff;font-weight:900;
+ font-size:clamp(28px,7.5vw,40px);
+ text-shadow:0 2px 0 rgba(0,0,0,0.45);
  box-shadow:
-  inset 0 2px 0 rgba(255,255,255,0.95),
-  0 6px 0 #3b699e,
-  0 8px 12px rgba(0,0,0,0.45);
+  inset 0 3px 0 rgba(255,255,255,0.65),
+  0 7px 0 var(--key-shadow,#881337),
+  0 10px 14px rgba(0,0,0,0.5);
  cursor:pointer;touch-action:manipulation;
  padding:6px 4px;
  transition:transform .08s ease,box-shadow .08s ease,filter .12s ease;
  -webkit-tap-highlight-color:transparent;
 }
 .key:hover{
- filter:brightness(1.05);
+ filter:brightness(1.08);
  transform:translateY(-1px);
 }
 .key:active{
  transform:translateY(5px);
  box-shadow:
-  inset 0 2px 0 rgba(255,255,255,0.7),
-  0 1px 0 #3b699e,
-  0 2px 4px rgba(0,0,0,0.4);
+  inset 0 2px 0 rgba(255,255,255,0.5),
+  0 2px 0 var(--key-shadow,#881337),
+  0 3px 5px rgba(0,0,0,0.4);
 }
 .key.special{
- flex:1.65;
- background:linear-gradient(180deg,#ffd466 0%,#ffaa22 60%,#eb7400 100%);
- border-color:#fff5cc;color:#241100;
- font-size:clamp(14px,3.8vw,19px);
+ flex:1.5;
+ background:linear-gradient(180deg,#fbbf24 0%,#d97706 100%);
+ border-color:#fef08a;color:#1e1b4b;
+ text-shadow:0 1px 0 rgba(255,255,255,0.6);
+ font-size:clamp(16px,4.2vw,22px);
  box-shadow:
-  inset 0 2px 0 rgba(255,255,255,0.85),
-  0 6px 0 #9c4700,
-  0 8px 12px rgba(0,0,0,0.45);
+  inset 0 3px 0 rgba(255,255,255,0.75),
+  0 7px 0 #78350f,
+  0 10px 14px rgba(0,0,0,0.5);
 }
 .key.special:active{
  box-shadow:
-  inset 0 2px 0 rgba(255,255,255,0.6),
-  0 1px 0 #9c4700,
-  0 2px 4px rgba(0,0,0,0.4);
+  inset 0 2px 0 rgba(255,255,255,0.5),
+  0 2px 0 #78350f;
 }
 .key.space{
- flex:3.4;
- background:linear-gradient(180deg,#8ef5be 0%,#34d382 62%,#0f9d58 100%);
- border-color:#d8ffea;color:#062816;
- font-size:clamp(16px,4.2vw,21px);
+ flex:2.4;
+ background:linear-gradient(180deg,#34d399 0%,#059669 100%);
+ border-color:#a7f3d0;color:#ffffff;
+ text-shadow:0 2px 0 rgba(0,0,0,0.4);
+ font-size:clamp(18px,4.5vw,24px);
  box-shadow:
-  inset 0 2px 0 rgba(255,255,255,0.85),
-  0 6px 0 #095c33,
-  0 8px 12px rgba(0,0,0,0.45);
+  inset 0 3px 0 rgba(255,255,255,0.7),
+  0 7px 0 #064e3b,
+  0 10px 14px rgba(0,0,0,0.5);
 }
 .key.space:active{
  box-shadow:
-  inset 0 2px 0 rgba(255,255,255,0.6),
-  0 1px 0 #095c33,
-  0 2px 4px rgba(0,0,0,0.4);
+  inset 0 2px 0 rgba(255,255,255,0.5),
+  0 2px 0 #064e3b;
 }
 .key.active{
- background:linear-gradient(180deg,#fff67a 0%,#ffd014 60%,#e59400 100%);
- color:#291800;
+ background:linear-gradient(180deg,#fef08a 0%,#eab308 100%);
+ color:#1e1b4b;
  border-color:#ffffff;
+ text-shadow:none;
  box-shadow:
-  inset 0 2px 0 rgba(255,255,255,0.95),
-  0 6px 0 #995c00,
-  0 0 12px rgba(255,230,60,0.65);
+  inset 0 3px 0 rgba(255,255,255,0.9),
+  0 7px 0 #854d0e,
+  0 0 14px rgba(250,204,21,0.75);
 }
 
 /* LANGUAGE BUTTONS */
@@ -213,10 +215,10 @@ html,body{
  .app{padding:6px;gap:5px}
  .monitor{flex-basis:39%;min-height:125px}
  .main-btn{min-height:46px}
- .key{min-height:58px}
+ .key{min-height:70px}
  .calc-key{min-height:53px}
  .panel-heading{padding-bottom:5px}
- .key-row{margin-bottom:8px}
+ .key-row{margin-bottom:9px}
 }
 </style>
 </head>
@@ -278,17 +280,147 @@ let capsOn=false;
 let calcExpression="";
 let calcFinished=false;
 
-/* LANGUAGE LAYOUTS */
+/* VOICE / SPEECH SYNTHESIS FOR ALL 10 LANGUAGES */
+const langLocaleMap={
+ english:"en-US",
+ bengali:"bn-BD",
+ arabic:"ar-SA",
+ hindi:"hi-IN",
+ spanish:"es-ES",
+ french:"fr-FR",
+ urdu:"ur-PK",
+ chinese:"zh-CN",
+ japanese:"ja-JP",
+ german:"de-DE"
+};
+
+const spokenSpecials={
+ SPACE:{
+  english:"Space",
+  bengali:"স্পেস",
+  arabic:"مسافة",
+  hindi:"स्पेस",
+  spanish:"Espacio",
+  french:"Espace",
+  urdu:"اسپیس",
+  chinese:"空格",
+  japanese:"スペース",
+  german:"Leertaste"
+ },
+ BACK:{
+  english:"Backspace",
+  bengali:"মুছে ফেলা",
+  arabic:"حذف",
+  hindi:"मिटाएं",
+  spanish:"Borrar",
+  french:"Effacer",
+  urdu:"مٹائیں",
+  chinese:"退格",
+  japanese:"バックスペース",
+  german:"Löschen"
+ },
+ ENTER:{
+  english:"Enter",
+  bengali:"এন্টার",
+  arabic:"إدخال",
+  hindi:"एंटर",
+  spanish:"Enter",
+  french:"Entrée",
+  urdu:"انٹر",
+  chinese:"回车",
+  japanese:"エンター",
+  german:"Eingabe"
+ },
+ SHIFT:{
+  english:"Shift",
+  bengali:"শিফট",
+  arabic:"شيفت",
+  hindi:"शिफ्ट",
+  spanish:"Mayús",
+  french:"Majuscule",
+  urdu:"شفٹ",
+  chinese:"换挡",
+  japanese:"シフト",
+  german:"Umschalt"
+ },
+ CAPS:{
+  english:"Caps Lock",
+  bengali:"ক্যাপস লক",
+  arabic:"أحرف كبيرة",
+  hindi:"कैप्स लॉक",
+  spanish:"Bloq Mayús",
+  french:"Verr Maj",
+  urdu:"کیپس لاک",
+  chinese:"大写锁定",
+  japanese:"キャップスロック",
+  german:"Feststelltaste"
+ }
+};
+
+let voicesCache=[];
+function refreshVoices(){
+ if(!("speechSynthesis" in window))return;
+ voicesCache=window.speechSynthesis.getVoices()||[];
+}
+refreshVoices();
+if("speechSynthesis" in window && typeof window.speechSynthesis.onvoiceschanged!=="undefined"){
+ window.speechSynthesis.onvoiceschanged=refreshVoices;
+}
+
+function speakText(text,langKey){
+ if(!("speechSynthesis" in window)||!text)return;
+ if(!voicesCache.length)refreshVoices();
+
+ const synth=window.speechSynthesis;
+ const targetLocale=langLocaleMap[langKey]||"en-US";
+ const shortCode=targetLocale.split("-")[0].toLowerCase();
+
+ const utterance=new SpeechSynthesisUtterance(String(text));
+ utterance.lang=targetLocale;
+ utterance.rate=0.92;
+ utterance.pitch=1.08;
+ utterance.volume=1;
+
+ const matchedVoice=voicesCache.find(v=>v.lang.toLowerCase()===targetLocale.toLowerCase())
+  || voicesCache.find(v=>v.lang.toLowerCase().startsWith(shortCode+"-"))
+  || voicesCache.find(v=>v.lang.toLowerCase()===shortCode);
+
+ if(matchedVoice){
+  utterance.voice=matchedVoice;
+ }
+
+ try{
+  synth.cancel();
+  synth.resume();
+  synth.speak(utterance);
+ }catch(e){}
+}
+
+/* KIDS COLOR PALETTE FOR KEYS */
+const kidKeyColors=[
+ {bg:"linear-gradient(180deg,#ff6b8b 0%,#e11d48 100%)",shadow:"#881337"},
+ {bg:"linear-gradient(180deg,#38bdf8 0%,#0284c7 100%)",shadow:"#075985"},
+ {bg:"linear-gradient(180deg,#4ade80 0%,#16a34a 100%)",shadow:"#14532d"},
+ {bg:"linear-gradient(180deg,#c084fc 0%,#9333ea 100%)",shadow:"#581c87"},
+ {bg:"linear-gradient(180deg,#fb923c 0%,#ea580c 100%)",shadow:"#7c2d12"},
+ {bg:"linear-gradient(180deg,#f472b6 0%,#db2777 100%)",shadow:"#831843"},
+ {bg:"linear-gradient(180deg,#2dd4bf 0%,#0d9488 100%)",shadow:"#134e4a"}
+];
+
+/* LANGUAGE LAYOUTS (4-5 KEYS PER ROW) */
 const languages={
 
 english:{
  name:"ENGLISH",
  rows:[
-  ["1","2","3","4","5","6","7","8","9","0"],
-  ["A","B","C","D","E","F","G","H","I"],
-  ["J","K","L","M","N","O","P","Q","R"],
-  ["S","T","U","V","W","X","Y","Z"],
-  ["SHIFT","CAPS","BACK"],
+  ["1","2","3","4","5"],
+  ["6","7","8","9","0"],
+  ["A","B","C","D","E"],
+  ["F","G","H","I","J"],
+  ["K","L","M","N","O"],
+  ["P","Q","R","S","T"],
+  ["U","V","W","X","Y"],
+  ["Z","SHIFT","CAPS","BACK"],
   ["SPACE","ENTER"]
  ]
 },
@@ -296,98 +428,125 @@ english:{
 bengali:{
  name:"বাংলা",
  rows:[
-  ["০","১","২","৩","৪","৫","৬","৭","৮","৯"],
-  ["অ","আ","ই","ঈ","উ","ঊ","ঋ"],
-  ["এ","ঐ","ও","ঔ","ক","খ","গ"],
-  ["ঘ","ঙ","চ","ছ","জ","ঝ","ঞ"],
-  ["ট","ঠ","ড","ঢ","ণ","ত","থ"],
-  ["দ","ধ","ন","প","ফ","ব","ভ"],
-  ["ম","য","র","ল","শ","ষ","স"],
-  ["হ","া","ি","ী","ু","ূ","ে"],
-  ["ৈ","ো","ৌ","ং","ঃ","্","ঁ"],
-  ["BACK","SPACE","ENTER"]
+  ["০","১","২","৩","৪"],
+  ["৫","৬","৭","৮","৯"],
+  ["অ","আ","ই","ঈ","উ"],
+  ["ঊ","ঋ","এ","ঐ","ও"],
+  ["ঔ","ক","খ","গ","ঘ"],
+  ["ঙ","চ","ছ","জ","ঝ"],
+  ["ঞ","ট","ঠ","ড","ঢ"],
+  ["ণ","ত","থ","দ","ধ"],
+  ["ন","প","ফ","ব","ভ"],
+  ["ম","য","র","ল","শ"],
+  ["ষ","স","হ","া","ি"],
+  ["ী","ু","ূ","ে","ৈ"],
+  ["ো","ৌ","ং","ঃ","্"],
+  ["ঁ","BACK","SPACE","ENTER"]
  ]
 },
 
 arabic:{
  name:"العربية",
  rows:[
-  ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"],
-  ["ض","ص","ث","ق","ف","غ","ع","ه","خ","ح","ج"],
-  ["ش","س","ي","ب","ل","ا","ت","ن","م","ك"],
-  ["ئ","ء","ؤ","ر","لا","ى","ة","و","ز","ظ"],
-  ["BACK","SPACE","ENTER"]
+  ["٠","١","٢","٣","٤"],
+  ["٥","٦","٧","٨","٩"],
+  ["ض","ص","ث","ق","ف"],
+  ["غ","ع","ه","خ","ح"],
+  ["ج","ش","س","ي","ب"],
+  ["ل","ا","ت","ن","م"],
+  ["ك","ئ","ء","ؤ","ر"],
+  ["لا","ى","ة","و","ز"],
+  ["ظ","BACK","SPACE","ENTER"]
  ]
 },
 
 hindi:{
  name:"हिन्दी",
  rows:[
-  ["०","१","२","३","४","५","६","७","८","९"],
-  ["अ","आ","इ","ई","उ","ऊ","ऋ"],
-  ["ए","ऐ","ओ","औ","क","ख","ग"],
-  ["घ","ङ","च","छ","ज","झ","ञ"],
-  ["ट","ठ","ड","ढ","ण","त","थ"],
-  ["द","ध","न","प","फ","ब","भ"],
-  ["म","य","र","ल","व","श","ष"],
-  ["स","ह","ा","ि","ी","ु","ू"],
-  ["े","ै","ो","ौ","ं","ः","्"],
-  ["BACK","SPACE","ENTER"]
+  ["०","१","२","३","४"],
+  ["५","६","७","८","९"],
+  ["अ","आ","इ","ई","उ"],
+  ["ऊ","ऋ","ए","ऐ","ओ"],
+  ["औ","क","ख","ग","घ"],
+  ["ङ","च","छ","ज","झ"],
+  ["ञ","ट","ठ","ड","ढ"],
+  ["ण","त","थ","द","ध"],
+  ["न","प","फ","ब","भ"],
+  ["म","य","र","ल","व"],
+  ["श","ष","स","ह","ा"],
+  ["ि","ी","ु","ू","े"],
+  ["ै","ो","ौ","ं","ः"],
+  ["्","BACK","SPACE","ENTER"]
  ]
 },
 
 spanish:{
  name:"ESPAÑOL",
  rows:[
-  ["1","2","3","4","5","6","7","8","9","0"],
-  ["A","B","C","D","E","F","G","H","I"],
-  ["J","K","L","M","N","Ñ","O","P","Q"],
-  ["R","S","T","U","V","W","X","Y","Z"],
-  ["Á","É","Í","Ó","Ú","Ü"],
-  ["SHIFT","CAPS","BACK","SPACE","ENTER"]
+  ["1","2","3","4","5"],
+  ["6","7","8","9","0"],
+  ["A","B","C","D","E"],
+  ["F","G","H","I","J"],
+  ["K","L","M","N","Ñ"],
+  ["O","P","Q","R","S"],
+  ["T","U","V","W","X"],
+  ["Y","Z","Á","É","Í"],
+  ["Ó","Ú","Ü","SHIFT","CAPS"],
+  ["BACK","SPACE","ENTER"]
  ]
 },
 
 french:{
  name:"FRANÇAIS",
  rows:[
-  ["1","2","3","4","5","6","7","8","9","0"],
-  ["A","B","C","D","E","F","G","H","I"],
-  ["J","K","L","M","N","O","P","Q","R"],
-  ["S","T","U","V","W","X","Y","Z"],
-  ["É","È","À","Ç","Ù","Ô","Ê"],
-  ["SHIFT","CAPS","BACK","SPACE","ENTER"]
+  ["1","2","3","4","5"],
+  ["6","7","8","9","0"],
+  ["A","B","C","D","E"],
+  ["F","G","H","I","J"],
+  ["K","L","M","N","O"],
+  ["P","Q","R","S","T"],
+  ["U","V","W","X","Y"],
+  ["Z","É","È","À","Ç"],
+  ["Ù","Ô","Ê","SHIFT","CAPS"],
+  ["BACK","SPACE","ENTER"]
  ]
 },
 
 urdu:{
  name:"اردو",
  rows:[
-  ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"],
-  ["ق","و","ع","ر","ت","ے","ء","ی","ہ","پ"],
-  ["ا","س","د","ف","گ","ح","ج","ک","ل"],
-  ["ز","ش","چ","ب","ن","م","ں","ٹ","ڈ"],
-  ["BACK","SPACE","ENTER"]
+  ["۰","۱","۲","۳","۴"],
+  ["۵","۶","۷","۸","۹"],
+  ["ق","و","ع","ر","ت"],
+  ["ے","ء","ی","ہ","پ"],
+  ["ا","س","د","ف","گ"],
+  ["ح","ج","ک","ل","ز"],
+  ["ش","چ","ب","ن","م"],
+  ["ں","ٹ","ڈ","BACK"],
+  ["SPACE","ENTER"]
  ]
 },
 
 chinese:{
  name:"中文",
  rows:[
-  ["1","2","3","4","5","6","7","8","9","0"],
-  ["a","o","e","i","u","ü"],
-  ["b","p","m","f","d","t"],
-  ["n","l","g","k","h","j"],
-  ["q","x","zh","ch","sh","r"],
-  ["z","c","s","y","w"],
-  ["BACK","SPACE","ENTER"]
+  ["1","2","3","4","5"],
+  ["6","7","8","9","0"],
+  ["a","o","e","i","u"],
+  ["ü","b","p","m","f"],
+  ["d","t","n","l","g"],
+  ["k","h","j","q","x"],
+  ["zh","ch","sh","r","z"],
+  ["c","s","y","w","BACK"],
+  ["SPACE","ENTER"]
  ]
 },
 
 japanese:{
  name:"日本語",
  rows:[
-  ["１","２","３","４","５","６","７","８","９","０"],
+  ["１","２","３","４","５"],
+  ["６","７","８","９","０"],
   ["あ","い","う","え","お"],
   ["か","き","く","け","こ"],
   ["さ","し","す","せ","そ"],
@@ -395,21 +554,25 @@ japanese:{
   ["な","に","ぬ","ね","の"],
   ["は","ひ","ふ","へ","ほ"],
   ["ま","み","む","め","も"],
-  ["や","ゆ","よ","わ","を","ん"],
-  ["ら","り","る","れ","ろ"],
-  ["BACK","SPACE","ENTER"]
+  ["や","ゆ","よ","わ","を"],
+  ["ん","ら","り","る","れ"],
+  ["ろ","BACK","SPACE","ENTER"]
  ]
 },
 
 german:{
  name:"DEUTSCH",
  rows:[
-  ["1","2","3","4","5","6","7","8","9","0"],
-  ["A","B","C","D","E","F","G","H","I"],
-  ["J","K","L","M","N","O","P","Q","R"],
-  ["S","T","U","V","W","X","Y","Z"],
-  ["Ä","Ö","Ü","ß"],
-  ["SHIFT","CAPS","BACK","SPACE","ENTER"]
+  ["1","2","3","4","5"],
+  ["6","7","8","9","0"],
+  ["A","B","C","D","E"],
+  ["F","G","H","I","J"],
+  ["K","L","M","N","O"],
+  ["P","Q","R","S","T"],
+  ["U","V","W","X","Y"],
+  ["Z","Ä","Ö","Ü","ß"],
+  ["SHIFT","CAPS","BACK"],
+  ["SPACE","ENTER"]
  ]
 }
 };
@@ -419,6 +582,7 @@ function clearScreen(){
  screen.value="";
  calcExpression="";
  calcFinished=false;
+ speakText(currentLanguage==="bengali"?"মুছে গেছে":"Cleared",currentLanguage);
 }
 
 /* MODE SWITCH */
@@ -468,6 +632,7 @@ function renderLanguages(){
    shiftOn=false;
    capsOn=false;
    renderKeyboard();
+   speakText(languages[code].name,code);
   };
 
   list.appendChild(btn);
@@ -495,6 +660,7 @@ function renderKeyboard(){
  const lang=languages[currentLanguage];
  heading.textContent="⌨️ "+lang.name+" KEYBOARD";
  area.innerHTML="";
+ let colorIdx=0;
 
  lang.rows.forEach(row=>{
   const rowDiv=document.createElement("div");
@@ -506,6 +672,11 @@ function renderKeyboard(){
 
    if(["SHIFT","CAPS","BACK","SPACE","ENTER"].includes(value)){
     btn.classList.add("special");
+   }else{
+    const c=kidKeyColors[colorIdx%kidKeyColors.length];
+    btn.style.setProperty("--key-bg",c.bg);
+    btn.style.setProperty("--key-shadow",c.shadow);
+    colorIdx++;
    }
 
    if(value==="SPACE")btn.classList.add("space");
@@ -524,30 +695,37 @@ function renderKeyboard(){
 
 /* TYPE KEY */
 function pressKey(key){
+ const specWord=spokenSpecials[key]?.[currentLanguage]||spokenSpecials[key]?.english;
+
  if(key==="SHIFT"){
   shiftOn=!shiftOn;
   renderKeyboard();
+  speakText(specWord||"Shift",currentLanguage);
   return;
  }
 
  if(key==="CAPS"){
   capsOn=!capsOn;
   renderKeyboard();
+  speakText(specWord||"Caps Lock",currentLanguage);
   return;
  }
 
  if(key==="BACK"){
   deleteAtCursor();
+  speakText(specWord||"Backspace",currentLanguage);
   return;
  }
 
  if(key==="SPACE"){
   insertText(" ");
+  speakText(specWord||"Space",currentLanguage);
   return;
  }
 
  if(key==="ENTER"){
   insertText("\n");
+  speakText(specWord||"Enter",currentLanguage);
   return;
  }
 
@@ -558,6 +736,7 @@ function pressKey(key){
  }
 
  insertText(value);
+ speakText(value,currentLanguage);
 
  if(shiftOn){
   shiftOn=false;
@@ -583,16 +762,21 @@ function deleteAtCursor(){
  }
 }
 
-/* SYMBOLS */
+/* SYMBOLS (4-5 PER ROW, COLORFUL) */
 function renderSymbols(){
  area.innerHTML="";
+ let colorIdx=0;
 
  const rows=[
-  ["1","2","3","4","5","6","7","8","9","0"],
-  ["!","@","#","$","%","&","*","(",")"],
-  ["-","+","=","/","\\","?",":",";"],
-  ["'","\"","[","]","{","}","<",">"],
-  ["০","১","২","৩","৪","৫","৬","৭","৮","৯"],
+  ["1","2","3","4","5"],
+  ["6","7","8","9","0"],
+  ["!","@","#","$","%"],
+  ["&","*","(",")","-"],
+  ["+","=","/","\\","?"],
+  [":",";","'","\"","["],
+  ["]","{","}","<",">"],
+  ["০","১","২","৩","৪"],
+  ["৫","৬","৭","৮","৯"],
   ["BACK","SPACE","ENTER"]
  ];
 
@@ -606,6 +790,11 @@ function renderSymbols(){
 
    if(["BACK","SPACE","ENTER"].includes(value)){
     btn.classList.add("special");
+   }else{
+    const c=kidKeyColors[colorIdx%kidKeyColors.length];
+    btn.style.setProperty("--key-bg",c.bg);
+    btn.style.setProperty("--key-shadow",c.shadow);
+    colorIdx++;
    }
    if(value==="SPACE")btn.classList.add("space");
 
@@ -615,10 +804,21 @@ function renderSymbols(){
     value==="ENTER"?"↵ ENTER":value;
 
    btn.onclick=()=>{
-    if(value==="BACK")deleteAtCursor();
-    else if(value==="SPACE")insertText(" ");
-    else if(value==="ENTER")insertText("\n");
-    else insertText(value);
+    const isBanglaDigit=/[০-৯]/.test(value);
+    const speakLang=isBanglaDigit?"bengali":currentLanguage;
+    if(value==="BACK"){
+     deleteAtCursor();
+     speakText(spokenSpecials.BACK[currentLanguage]||"Backspace",currentLanguage);
+    }else if(value==="SPACE"){
+     insertText(" ");
+     speakText(spokenSpecials.SPACE[currentLanguage]||"Space",currentLanguage);
+    }else if(value==="ENTER"){
+     insertText("\n");
+     speakText(spokenSpecials.ENTER[currentLanguage]||"Enter",currentLanguage);
+    }else{
+     insertText(value);
+     speakText(value,speakLang);
+    }
    };
 
    rowDiv.appendChild(btn);
@@ -670,6 +870,7 @@ function calculatorPress(key){
   calcExpression="";
   calcFinished=false;
   updateCalcScreen();
+  speakText("Clear","english");
   return;
  }
 
@@ -681,6 +882,7 @@ function calculatorPress(key){
    calcExpression=calcExpression.slice(0,-1);
   }
   updateCalcScreen();
+  speakText("Backspace","english");
   return;
  }
 
@@ -696,6 +898,7 @@ function calculatorPress(key){
    calcExpression=calcExpression.slice(0,-match[1].length)+number;
   }
   updateCalcScreen();
+  speakText("Percent","english");
   return;
  }
 
@@ -721,6 +924,8 @@ function calculatorPress(key){
 
  calcExpression+=key;
  updateCalcScreen();
+ const spokenOp=key==="+"?"Plus":key==="-"?"Minus":key==="*"?"Multiply":key==="/"?"Divide":key;
+ speakText(spokenOp,"english");
 }
 
 /* SAFE CALCULATOR */
@@ -779,11 +984,13 @@ function calculateResult(){
   calcExpression=String(Number(result.toPrecision(12)));
   calcFinished=true;
   updateCalcScreen();
+  speakText(calcExpression,"english");
 
  }catch(e){
   calcExpression="Error";
   calcFinished=true;
   updateCalcScreen();
+  speakText("Error","english");
  }
 }
 
