@@ -167,6 +167,9 @@ body{
  <button onclick="setCategory('Body',this)">🧍 Body</button>
  <button onclick="setCategory('Clothes',this)">👕 Clothes</button>
  <button onclick="setCategory('Weather',this)">⛅ Weather</button>
+ <button onclick="setCategory('Plants',this)">
+ 🌿 Plants & Flowers
+</button>
 </div>
 
 <main class="grid-area" id="gridArea">
@@ -299,7 +302,58 @@ const words=[
 ["❄️","Snow","তুষার","बर्फ","ثلج","Nieve","Neige","برف","雪","雪","Schnee","Weather"],
 ["🌬️","Wind","বাতাস","हवा","رياح","Viento","Vent","ہوا","风","風","Wind","Weather"]
 ];
-
+[
+["🌹","Rose","গোলাপ","गुलाब","وردة","Rosa","Rose","گلاب","玫瑰","バラ","Rose","Plants"],
+["🌻","Sunflower","সূর্যমুখী","सूरजमुखी","عباد الشمس","Girasol","Tournesol","سورج مکھی","向日葵","ひまわり","Sonnenblume","Plants"],
+["🌷","Tulip","টিউলিপ","ट्यूलिप","توليب","Tulipán","Tulipe","ٹیولپ","郁金香","チューリップ","Tulpe","Plants"],
+["🌺","Hibiscus","জবা","गुड़हल","كركديه","Hibisco","Hibiscus","گڑہل","木槿","ハイビスカス","Hibiskus","Plants"],
+["🌼","Daisy","ডেইজি","गुलबहार","أقحوان","Margarita","Marguerite","گل داؤدی","雏菊","デイジー","Gänseblümchen","Plants"],
+["🪷","Lotus","পদ্ম","कमल","لوتس","Loto","Lotus","کنول","莲花","蓮","Lotus","Plants"],
+["💐","Bouquet","ফুলের তোড়া","फूलों का गुलदस्ता","باقة زهور","Ramo de flores","Bouquet de fleurs","پھولوں کا گلدستہ","花束","花束","Blumenstrauß","Plants"],
+["🌸","Cherry Blossom","চেরি ফুল","चेरी का फूल","زهرة الكرز","Flor de cerezo","Fleur de cerisier","چیری کا پھول","樱花","桜","Kirschblüte","Plants"],
+["🪻","Hyacinth","হায়াসিন্থ","जलकुंभी","صفير","Jacinto","Jacinthe","ہایاسنتھ","风信子","ヒヤシンス","Hyazinthe","Plants"],
+["🌿","Herb","ভেষজ উদ্ভিদ","जड़ी बूटी","عشبة","Hierba","Herbe","جڑی بوٹی","草本植物","ハーブ","Kraut","Plants"],
+["🌱","Seedling","চারা","अंकुर","شتلة","Plántula","Plantule","پودا","幼苗","苗","Setzling","Plants"],
+["🌳","Tree","গাছ","पेड़","شجرة","Árbol","Arbre","درخت","树","木","Baum","Plants"],
+["🌴","Palm Tree","নারকেল গাছ","ताड़ का पेड़","نخلة","Palmera","Palmier","کھجور کا درخت","棕榈树","ヤシの木","Palme","Plants"],
+["🎋","Bamboo","বাঁশ","बाँस","خيزران","Bambú","Bambou","بانس","竹子","竹","Bambus","Plants"],
+["🌵","Cactus","ক্যাকটাস","कैक्टस","صبار","Cactus","Cactus","کیکٹس","仙人掌","サボテン","Kaktus","Plants"],
+["🍀","Clover","ক্লোভার","तिपतिया घास","برسيم","Trébol","Trèfle","شبدری","三叶草","クローバー","Klee","Plants"],
+["🌾","Rice Plant","ধান গাছ","धान का पौधा","نبات الأرز","Planta de arroz","Plant de riz","چاول کا پودا","水稻","稲","Reispflanze","Plants"],
+["🌵","Desert Plant","মরুভূমির গাছ","रेगिस्तानी पौधा","نبات صحراوي","Planta del desierto","Plante du désert","صحرائی پودا","沙漠植物","砂漠の植物","Wüstenpflanze","Plants"],
+["🍃","Leaf","পাতা","पत्ता","ورقة","Hoja","Feuille","پتہ","叶子","葉","Blatt","Plants"],
+["🌰","Chestnut","চেস্টনাট","शाहबलूत","كستناء","Castaña","Châtaigne","شاہ بلوط","栗子","栗","Kastanie","Plants"],
+["🌲","Pine Tree","পাইন গাছ","चीड़ का पेड़","صنوبر","Pino","Pin","صنوبر کا درخت","松树","松の木","Kiefer","Plants"],
+["🌳","Oak Tree","ওক গাছ","बलूत का पेड़","بلوط","Roble","Chêne","بلوط کا درخت","橡树","オークの木","Eiche","Plants"],
+["🌺","Orchid","অর্কিড","आर्किड","أوركيد","Orquídea","Orchidée","آرکڈ","兰花","蘭","Orchidee","Plants"],
+["🌼","Marigold","গাঁদা","गेंदा","القطيفة","Caléndula","Souci","گیندا","万寿菊","マリーゴールド","Ringelblume","Plants"],
+["🌷","Lily","লিলি","लिली","زنبق","Lirio","Lis","کنول","百合","ユリ","Lilie","Plants"],
+["🌹","Jasmine","জুঁই","चमेली","ياسمين","Jazmín","Jasmin","چنبیلی","茉莉花","ジャスミン","Jasmin","Plants"],
+["🌸","Magnolia","ম্যাগনোলিয়া","मैगनोलिया","ماغنوليا","Magnolia","Magnolia","میگنولیا","木兰","モクレン","Magnolie","Plants"],
+["🌼","Dandelion","ড্যান্ডেলিয়ন","सिंहपर्णी","الهندباء","Diente de león","Pissenlit","ڈینڈیلین","蒲公英","タンポポ","Löwenzahn","Plants"],
+["🌺","Dahlia","ডালিয়া","डहलिया","داليا","Dalia","Dahlia","ڈاہلیا","大丽花","ダリア","Dahlie","Plants"],
+["🌷","Carnation","কার্নেশন","कार्नेशन","قرنفل","Clavel","Œillet","کارنیشن","康乃馨","カーネーション","Nelke","Plants"],
+["🪴","Potted Plant","টবের গাছ","गमले का पौधा","نبات أصيص","Planta en maceta","Plante en pot","گملے کا پودا","盆栽植物","鉢植え","Topfpflanze","Plants"],
+["🌿","Mint","পুদিনা","पुदीना","نعناع","Menta","Menthe","پودینہ","薄荷","ミント","Minze","Plants"],
+["🌿","Basil","তুলসী","तुलसी","ريحان","Albahaca","Basilic","تلسی","罗勒","バジル","Basilikum","Plants"],
+["🌿","Neem","নিম","नीम","النيم","Neem","Margousier","نیم","印楝","ニーム","Niem","Plants"],
+["🌿","Aloe Vera","অ্যালোভেরা","घृतकुमारी","صبار الألوفيرا","Aloe vera","Aloe vera","ایلو ویرا","芦荟","アロエ","Aloe vera","Plants"],
+["🌱","Ginger Plant","আদা গাছ","अदरक का पौधा","نبات الزنجبيل","Planta de jengibre","Plant de gingembre","ادرک کا پودا","姜植物","ショウガ","Ingwerpflanze","Plants"],
+["🌱","Turmeric Plant","হলুদ গাছ","हल्दी का पौधा","نبات الكركم","Planta de cúrcuma","Plant de curcuma","ہلدی کا پودا","姜黄植物","ウコン","Kurkumapflanze","Plants"],
+["🌾","Wheat Plant","গম গাছ","गेहूँ का पौधा","نبات القمح","Planta de trigo","Plant de blé","گندم کا پودا","小麦植物","小麦","Weizenpflanze","Plants"],
+["🌾","Corn Plant","ভুট্টা গাছ","मक्का का पौधा","نبات الذرة","Planta de maíz","Plant de maïs","مکئی کا پودا","玉米植物","トウモロコシ","Maispflanze","Plants"],
+["🌱","Banana Plant","কলা গাছ","केले का पौधा","نبات الموز","Planta de banano","Bananier","کیلے کا پودا","香蕉树","バナナの木","Bananenpflanze","Plants"],
+["🌴","Coconut Tree","নারকেল গাছ","नारियल का पेड़","شجرة جوز الهند","Cocotero","Cocotier","ناریل کا درخت","椰子树","ココヤシ","Kokospalme","Plants"],
+["🌳","Mango Tree","আম গাছ","आम का पेड़","شجرة المانجو","Árbol de mango","Manguier","آم کا درخت","芒果树","マンゴーの木","Mangobaum","Plants"],
+["🌳","Guava Tree","পেয়ারা গাছ","अमरूद का पेड़","شجرة الجوافة","Árbol de guayaba","Goyavier","امرود کا درخت","番石榴树","グアバの木","Guavenbaum","Plants"],
+["🌳","Jackfruit Tree","কাঁঠাল গাছ","कटहल का पेड़","شجرة الجاك فروت","Árbol de yaca","Jacquier","کٹہل کا درخت","菠萝蜜树","ジャックフルーツの木","Jackfruchtbaum","Plants"],
+["🌹","Water Lily","শাপলা","कुमुदिनी","زنبق الماء","Nenúfar","Nénuphar","آبی کنول","睡莲","スイレン","Seerose","Plants"],
+["🌸","Periwinkle","নয়নতারা","सदाबहार","ونكا","Vinca","Pervenche","سدا بہار","长春花","ニチニチソウ","Immergrün","Plants"],
+["🌼","Chrysanthemum","চন্দ্রমল্লিকা","गुलदाउदी","أقحوان","Crisantemo","Chrysanthème","گل داؤدی","菊花","菊","Chrysantheme","Plants"],
+["🌺","Bougainvillea","বাগানবিলাস","बोगनवेलिया","الجهنمية","Bugambilia","Bougainvillier","بوگن ویلیا","三角梅","ブーゲンビリア","Bougainvillea","Plants"],
+["🌱","Fern","ফার্ন","फर्न","سرخس","Helecho","Fougère","سرخس","蕨类","シダ","Farn","Plants"],
+["🌿","Creeper","লতানো গাছ","लता","نبات متسلق","Enredadera","Plante grimpante","بیل","藤蔓植物","つる植物","Kletterpflanze","Plants"]
+]
 /* LANGUAGE SETTINGS */
 const languages=[
  ["🇬🇧 EN","en",1],
