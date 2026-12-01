@@ -1,1 +1,445 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0575e6">
+<title>SUPER LEARN KIDS - Dictionary</title>
 
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:linear-gradient(145deg,#061b52,#087eea,#04c9e8);
+ color:white;height:100dvh;overflow:hidden;
+}
+.app{
+ height:100dvh;display:flex;flex-direction:column;
+ padding:7px;gap:7px;
+}
+.header{
+ flex-shrink:0;text-align:center;padding:8px;
+ border:2px solid #77eaff;border-radius:17px;
+ background:linear-gradient(135deg,#0647a8,#087ce9,#2521a9);
+ box-shadow:0 5px 0 #032e73,0 8px 18px #001b5580;
+}
+.logo{
+ font-size:clamp(21px,5vw,34px);font-weight:1000;
+ letter-spacing:1px;text-shadow:2px 3px 0 #03265c,0 0 12px #65eaff;
+}
+.logo span:nth-child(1){color:#ffe42e}
+.logo span:nth-child(2){color:#fff}
+.logo span:nth-child(3){color:#ff4b9b}
+.subtitle{color:#fff5a2;font-size:12px;font-weight:bold;margin-top:3px}
+
+.language-area{
+ flex-shrink:0;overflow:hidden;border:2px solid #7deaff;
+ border-radius:15px;background:linear-gradient(90deg,#062f83,#0755b7);
+ box-shadow:0 4px 0 #03265d;
+}
+.language-track{
+ display:flex;width:max-content;gap:8px;padding:7px;
+ animation:moveLeft 45s linear infinite;
+}
+.language-area:active .language-track,
+.language-area:hover .language-track{animation-play-state:paused}
+@keyframes moveLeft{
+ from{transform:translateX(0)}
+ to{transform:translateX(-50%)}
+}
+.lang{
+ border:2px solid white;border-radius:12px;padding:9px 13px;
+ min-width:78px;color:white;font-weight:900;font-size:13px;
+ background:linear-gradient(145deg,#00c9ff,#0753d7);
+ box-shadow:0 4px 0 #022c82;white-space:nowrap;cursor:pointer;
+}
+.lang.active{
+ background:linear-gradient(145deg,#ffdc28,#ff7800);
+ color:#542100;border-color:#fff4a2;
+}
+.search-area{flex-shrink:0;display:flex;gap:6px}
+.search-area input{
+ flex:1;min-width:0;padding:13px;border:3px solid #8cecff;
+ border-radius:14px;font-size:15px;font-weight:bold;outline:none;
+ background:#fff;color:#123;box-shadow:0 4px 0 #06438b;
+}
+.search-area button{
+ border:2px solid white;border-radius:13px;padding:8px 13px;
+ font-weight:bold;color:white;
+ background:linear-gradient(145deg,#ffb900,#ff6200);
+ box-shadow:0 4px 0 #853b00;
+}
+.categories{
+ flex-shrink:0;display:flex;gap:7px;overflow-x:auto;
+ padding:3px 2px 7px;scrollbar-width:thin;
+}
+.categories button{
+ flex-shrink:0;border:2px solid white;border-radius:20px;
+ padding:7px 13px;color:white;font-weight:bold;
+ background:linear-gradient(145deg,#bc39ff,#5533d9);
+ box-shadow:0 3px 0 #28117d;
+}
+.categories button.active{
+ background:linear-gradient(145deg,#ffdc28,#ff7800);color:#542100;
+}
+.grid-area{
+ flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;
+ padding:5px 3px 20px;border:2px solid #6deaff;border-radius:17px;
+ background:linear-gradient(160deg,#d7f9ff,#a9dfff,#e7e7ff);
+ box-shadow:inset 0 0 15px #158de6;
+}
+.grid-area::-webkit-scrollbar{width:6px}
+.grid-area::-webkit-scrollbar-thumb{background:#0875da;border-radius:10px}
+.word-grid{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;
+}
+.word-card{
+ min-width:0;text-align:center;padding:7px 3px 9px;
+ border:2px solid white;border-radius:15px;
+ background:linear-gradient(145deg,#fff,#d9f2ff);
+ box-shadow:0 5px 0 #72a9dd,0 8px 12px #0754a550,inset 0 2px 5px white;
+ cursor:pointer;transition:transform .15s;
+}
+.word-card:active{transform:scale(.94)}
+.picture{
+ height:clamp(53px,12vw,105px);display:flex;
+ justify-content:center;align-items:center;
+ font-size:clamp(39px,9vw,78px);
+ filter:drop-shadow(3px 5px 3px #234c8070);
+}
+.word-title{
+ font-size:clamp(11px,2.6vw,17px);font-weight:1000;
+ color:#0755bd;overflow-wrap:anywhere;
+}
+.english{
+ font-size:clamp(9px,2.1vw,13px);font-weight:bold;
+ color:#a51c9b;margin-top:3px;overflow-wrap:anywhere;
+}
+.bangla{
+ font-size:clamp(9px,2vw,13px);font-weight:bold;
+ color:#087b64;margin-top:2px;overflow-wrap:anywhere;
+}
+.empty{
+ color:#15539b;text-align:center;padding:30px 10px;
+ font-weight:bold;grid-column:1/-1;
+}
+@media(min-width:700px){
+ .app{max-width:1000px;margin:auto}
+ .word-grid{gap:13px}
+ .word-card{padding:12px}
+ .picture{height:110px;font-size:80px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header class="header">
+ <div class="logo">
+  <span>SUPER</span> <span>LEARN</span> <span>KIDS</span>
+ </div>
+ <div class="subtitle">🌍 3D DIGITAL WORD DICTIONARY 🌍</div>
+</header>
+
+<div class="language-area">
+ <div class="language-track" id="languageTrack"></div>
+</div>
+
+<div class="search-area">
+ <input id="search" type="search"
+ placeholder="🔍 Search English or বাংলা word...">
+ <button onclick="clearSearch()">CLEAR</button>
+</div>
+
+<div class="categories" id="categories">
+ <button class="active" onclick="setCategory('All',this)">🌍 All</button>
+ <button onclick="setCategory('Fruits',this)">🍎 Fruits</button>
+ <button onclick="setCategory('Animals',this)">🦁 Animals</button>
+ <button onclick="setCategory('Birds',this)">🐦 Birds</button>
+ <button onclick="setCategory('Nature',this)">🌞 Nature</button>
+ <button onclick="setCategory('School',this)">📚 School</button>
+ <button onclick="setCategory('Home',this)">🏠 Home</button>
+ <button onclick="setCategory('Transport',this)">🚗 Transport</button>
+ <button onclick="setCategory('Colors',this)">🌈 Colors</button>
+ <button onclick="setCategory('Numbers',this)">🔢 Numbers</button>
+ <button onclick="setCategory('Family',this)">👨‍👩‍👧 Family</button>
+ <button onclick="setCategory('Food',this)">🍲 Food</button>
+ <button onclick="setCategory('Body',this)">🧍 Body</button>
+ <button onclick="setCategory('Clothes',this)">👕 Clothes</button>
+ <button onclick="setCategory('Weather',this)">⛅ Weather</button>
+</div>
+
+<main class="grid-area" id="gridArea">
+ <div class="word-grid" id="wordGrid"></div>
+</main>
+</div>
+
+<script>
+/*
+WORD FORMAT:
+[Picture, English, বাংলা, हिन्दी, العربية,
+ Español, Français, اردو, 中文, 日本語, Deutsch, Category]
+*/
+
+const words=[
+["🍎","Apple","আপেল","सेब","تفاحة","Manzana","Pomme","سیب","苹果","りんご","Apfel","Fruits"],
+["🍌","Banana","কলা","केला","موز","Plátano","Banane","کیلا","香蕉","バナナ","Banane","Fruits"],
+["🥭","Mango","আম","आम","مانجو","Mango","Mangue","آم","芒果","マンゴー","Mango","Fruits"],
+["🍊","Orange","কমলা","संतरा","برتقال","Naranja","Orange","سنگترہ","橙子","オレンジ","Orange","Fruits"],
+["🍇","Grapes","আঙুর","अंगूर","عنب","Uvas","Raisins","انگور","葡萄","ぶどう","Trauben","Fruits"],
+["🍉","Watermelon","তরমুজ","तरबूज","بطيخ","Sandía","Pastèque","تربوز","西瓜","スイカ","Wassermelone","Fruits"],
+["🍍","Pineapple","আনারস","अनानास","أناناس","Piña","Ananas","انناس","菠萝","パイナップル","Ananas","Fruits"],
+["🍓","Strawberry","স্ট্রবেরি","स्ट्रॉबेरी","فراولة","Fresa","Fraise","اسٹرابیری","草莓","いちご","Erdbeere","Fruits"],
+["🍋","Lemon","লেবু","नींबू","ليمون","Limón","Citron","لیموں","柠檬","レモン","Zitrone","Fruits"],
+["🍐","Pear","নাশপাতি","नाशपाती","كمثرى","Pera","Poire","ناشپاتی","梨","梨","Birne","Fruits"],
+["🍑","Peach","পিচ","आड़ू","خوخ","Melocotón","Pêche","آڑو","桃","桃","Pfirsich","Fruits"],
+["🍒","Cherry","চেরি","चेरी","كرز","Cereza","Cerise","چیری","樱桃","さくらんぼ","Kirsche","Fruits"],
+["🥥","Coconut","নারকেল","नारियल","جوز الهند","Coco","Noix de coco","ناریل","椰子","ココナッツ","Kokosnuss","Fruits"],
+["🍈","Melon","বাঙ্গি","खरबूजा","شمام","Melón","Melon","خربوزہ","甜瓜","メロン","Melone","Fruits"],
+["🍅","Tomato","টমেটো","टमाटर","طماطم","Tomate","Tomate","ٹماٹر","番茄","トマト","Tomate","Fruits"],
+
+["🐱","Cat","বিড়াল","बिल्ली","قطة","Gato","Chat","بلی","猫","猫","Katze","Animals"],
+["🐶","Dog","কুকুর","कुत्ता","كلب","Perro","Chien","کتا","狗","犬","Hund","Animals"],
+["🦁","Lion","সিংহ","शेर","أسد","León","Lion","شیر","狮子","ライオン","Löwe","Animals"],
+["🐯","Tiger","বাঘ","बाघ","نمر","Tigre","Tigre","شیر","老虎","虎","Tiger","Animals"],
+["🐘","Elephant","হাতি","हाथी","فيل","Elefante","Éléphant","ہاتھی","大象","象","Elefant","Animals"],
+["🐄","Cow","গরু","गाय","بقرة","Vaca","Vache","گائے","牛","牛","Kuh","Animals"],
+["🐎","Horse","ঘোড়া","घोड़ा","حصان","Caballo","Cheval","گھوڑا","马","馬","Pferd","Animals"],
+["🐰","Rabbit","খরগোশ","खरगोश","أرنب","Conejo","Lapin","خرگوش","兔子","うさぎ","Kaninchen","Animals"],
+["🐒","Monkey","বানর","बंदर","قرد","Mono","Singe","بندر","猴子","猿","Affe","Animals"],
+["🐻","Bear","ভালুক","भालू","دب","Oso","Ours","ریچھ","熊","熊","Bär","Animals"],
+["🦒","Giraffe","জিরাফ","जिराफ़","زرافة","Jirafa","Girafe","زرافہ","长颈鹿","キリン","Giraffe","Animals"],
+["🦓","Zebra","জেব্রা","ज़ेबरा","حمار وحشي","Cebra","Zèbre","زیبرا","斑马","シマウマ","Zebra","Animals"],
+["🐼","Panda","পান্ডা","पांडा","باندا","Panda","Panda","پانڈا","熊猫","パンダ","Panda","Animals"],
+["🦊","Fox","শিয়াল","लोमड़ी","ثعلب","Zorro","Renard","لومڑی","狐狸","狐","Fuchs","Animals"],
+["🐑","Sheep","ভেড়া","भेड़","خروف","Oveja","Mouton","بھیڑ","绵羊","羊","Schaf","Animals"],
+
+["🐦","Bird","পাখি","पक्षी","طائر","Pájaro","Oiseau","پرندہ","鸟","鳥","Vogel","Birds"],
+["🦆","Duck","হাঁস","बतख","بطة","Pato","Canard","بطخ","鸭子","アヒル","Ente","Birds"],
+["🦚","Peacock","ময়ূর","मोर","طاووس","Pavo real","Paon","مور","孔雀","孔雀","Pfau","Birds"],
+["🦜","Parrot","টিয়া","तोता","ببغاء","Loro","Perroquet","طوطا","鹦鹉","オウム","Papagei","Birds"],
+["🦉","Owl","পেঁচা","उल्लू","بومة","Búho","Hibou","الو","猫头鹰","フクロウ","Eule","Birds"],
+["🐓","Rooster","মোরগ","मुर्गा","ديك","Gallo","Coq","مرغا","公鸡","雄鶏","Hahn","Birds"],
+
+["☀️","Sun","সূর্য","सूरज","شمس","Sol","Soleil","سورج","太阳","太陽","Sonne","Nature"],
+["🌙","Moon","চাঁদ","चाँद","قمر","Luna","Lune","چاند","月亮","月","Mond","Nature"],
+["⭐","Star","তারা","तारा","نجمة","Estrella","Étoile","ستارہ","星星","星","Stern","Nature"],
+["🌈","Rainbow","রংধনু","इंद्रधनुष","قوس قزح","Arcoíris","Arc-en-ciel","قوس قزح","彩虹","虹","Regenbogen","Nature"],
+["💧","Water","পানি","पानी","ماء","Agua","Eau","پانی","水","水","Wasser","Nature"],
+["🌳","Tree","গাছ","पेड़","شجرة","Árbol","Arbre","درخت","树","木","Baum","Nature"],
+["🌸","Flower","ফুল","फूल","زهرة","Flor","Fleur","پھول","花","花","Blume","Nature"],
+["🌧️","Rain","বৃষ্টি","बारिश","مطر","Lluvia","Pluie","بارش","雨","雨","Regen","Nature"],
+["🔥","Fire","আগুন","आग","نار","Fuego","Feu","آگ","火","火","Feuer","Nature"],
+["🌍","Earth","পৃথিবী","पृथ्वी","الأرض","Tierra","Terre","زمین","地球","地球","Erde","Nature"],
+
+["📖","Book","বই","किताब","كتاب","Libro","Livre","کتاب","书","本","Buch","School"],
+["🖊️","Pen","কলম","कलम","قلم","Bolígrafo","Stylo","قلم","钢笔","ペン","Stift","School"],
+["✏️","Pencil","পেন্সিল","पेंसिल","قلم رصاص","Lápiz","Crayon","پنسل","铅笔","鉛筆","Bleistift","School"],
+["🎒","Bag","ব্যাগ","बैग","حقيبة","Bolsa","Sac","بیگ","包","かばん","Tasche","School"],
+["📏","Ruler","স্কেল","पैमाना","مسطرة","Regla","Règle","پیمانہ","尺子","定規","Lineal","School"],
+["📚","School","বিদ্যালয়","विद्यालय","مدرسة","Escuela","École","اسکول","学校","学校","Schule","School"],
+["📝","Notebook","খাতা","कॉपी","دفتر","Cuaderno","Cahier","کاپی","笔记本","ノート","Heft","School"],
+["✂️","Scissors","কাঁচি","कैंची","مقص","Tijeras","Ciseaux","قینچی","剪刀","はさみ","Schere","School"],
+
+["🏠","House","বাড়ি","घर","منزل","Casa","Maison","گھر","房子","家","Haus","Home"],
+["🚪","Door","দরজা","दरवाज़ा","باب","Puerta","Porte","دروازہ","门","ドア","Tür","Home"],
+["🪟","Window","জানালা","खिड़की","نافذة","Ventana","Fenêtre","کھڑکی","窗户","窓","Fenster","Home"],
+["🪑","Chair","চেয়ার","कुर्सी","كرسي","Silla","Chaise","کرسی","椅子","椅子","Stuhl","Home"],
+["🛏️","Bed","বিছানা","बिस्तर","سرير","Cama","Lit","بستر","床","ベッド","Bett","Home"],
+["🚿","Shower","গোসল","स्नान","دش","Ducha","Douche","غسل","淋浴","シャワー","Dusche","Home"],
+["🧹","Broom","ঝাড়ু","झाड़ू","مكنسة","Escoba","Balai","جھاڑو","扫帚","ほうき","Besen","Home"],
+
+["🚗","Car","গাড়ি","कार","سيارة","Coche","Voiture","گاڑی","汽车","車","Auto","Transport"],
+["🚌","Bus","বাস","बस","حافلة","Autobús","Bus","بس","公共汽车","バス","Bus","Transport"],
+["🚆","Train","ট্রেন","रेलगाड़ी","قطار","Tren","Train","ٹرین","火车","電車","Zug","Transport"],
+["✈️","Airplane","বিমান","हवाई जहाज","طائرة","Avión","Avion","ہوائی جہاز","飞机","飛行機","Flugzeug","Transport"],
+["🚲","Bicycle","সাইকেল","साइकिल","دراجة","Bicicleta","Vélo","سائیکل","自行车","自転車","Fahrrad","Transport"],
+["🚢","Ship","জাহাজ","जहाज़","سفينة","Barco","Bateau","جہاز","船","船","Schiff","Transport"],
+
+["🔴","Red","লাল","लाल","أحمر","Rojo","Rouge","لال","红色","赤","Rot","Colors"],
+["🔵","Blue","নীল","नीला","أزرق","Azul","Bleu","نیلا","蓝色","青","Blau","Colors"],
+["🟢","Green","সবুজ","हरा","أخضر","Verde","Vert","سبز","绿色","緑","Grün","Colors"],
+["🟡","Yellow","হলুদ","पीला","أصفر","Amarillo","Jaune","پیلا","黄色","黄色","Gelb","Colors"],
+["⚫","Black","কালো","काला","أسود","Negro","Noir","کالا","黑色","黒","Schwarz","Colors"],
+["⚪","White","সাদা","सफेद","أبيض","Blanco","Blanc","سفید","白色","白","Weiß","Colors"],
+
+["1️⃣","One","এক","एक","واحد","Uno","Un","ایک","一","一","Eins","Numbers"],
+["2️⃣","Two","দুই","दो","اثنان","Dos","Deux","دو","二","二","Zwei","Numbers"],
+["3️⃣","Three","তিন","तीन","ثلاثة","Tres","Trois","تین","三","三","Drei","Numbers"],
+["4️⃣","Four","চার","चार","أربعة","Cuatro","Quatre","چار","四","四","Vier","Numbers"],
+["5️⃣","Five","পাঁচ","पाँच","خمسة","Cinco","Cinq","پانچ","五","五","Fünf","Numbers"],
+["6️⃣","Six","ছয়","छह","ستة","Seis","Six","چھ","六","六","Sechs","Numbers"],
+["7️⃣","Seven","সাত","सात","سبعة","Siete","Sept","سات","七","七","Sieben","Numbers"],
+
+["👩","Mother","মা","माँ","أم","Madre","Mère","ماں","母亲","母","Mutter","Family"],
+["👨","Father","বাবা","पिता","أب","Padre","Père","والد","父亲","父","Vater","Family"],
+["👦","Brother","ভাই","भाई","أخ","Hermano","Frère","بھائی","兄弟","兄弟","Bruder","Family"],
+["👧","Sister","বোন","बहन","أخت","Hermana","Sœur","بہن","姐妹","姉妹","Schwester","Family"],
+["👨‍👩‍👧","Family","পরিবার","परिवार","عائلة","Familia","Famille","خاندان","家庭","家族","Familie","Family"],
+
+["🍚","Rice","ভাত","चावल","أرز","Arroz","Riz","چاول","米饭","ご飯","Reis","Food"],
+["🍞","Bread","রুটি","रोटी","خبز","Pan","Pain","روٹی","面包","パン","Brot","Food"],
+["🥛","Milk","দুধ","दूध","حليب","Leche","Lait","دودھ","牛奶","牛乳","Milch","Food"],
+["🥚","Egg","ডিম","अंडा","بيضة","Huevo","Œuf","انڈا","鸡蛋","卵","Ei","Food"],
+["🍯","Honey","মধু","शहद","عسل","Miel","Miel","شہد","蜂蜜","蜂蜜","Honig","Food"],
+
+["👁️","Eye","চোখ","आँख","عين","Ojo","Œil","آنکھ","眼睛","目","Auge","Body"],
+["👂","Ear","কান","कान","أذن","Oreja","Oreille","کان","耳朵","耳","Ohr","Body"],
+["👃","Nose","নাক","नाक","أنف","Nariz","Nez","ناک","鼻子","鼻","Nase","Body"],
+["👄","Mouth","মুখ","मुंह","فم","Boca","Bouche","منہ","嘴巴","口","Mund","Body"],
+["✋","Hand","হাত","हाथ","يد","Mano","Main","ہاتھ","手","手","Hand","Body"],
+
+["👕","Shirt","জামা","कमीज़","قميص","Camisa","Chemise","قمیض","衬衫","シャツ","Hemd","Clothes"],
+["👖","Pants","প্যান্ট","पतलून","بنطال","Pantalón","Pantalon","پتلون","裤子","ズボン","Hose","Clothes"],
+["👟","Shoes","জুতা","जूते","حذاء","Zapatos","Chaussures","جوتے","鞋子","靴","Schuhe","Clothes"],
+["🧢","Cap","টুপি","टोपी","قبعة","Gorra","Casquette","ٹوپی","帽子","帽子","Kappe","Clothes"],
+
+["☁️","Cloud","মেঘ","बादल","سحابة","Nube","Nuage","بادل","云","雲","Wolke","Weather"],
+["⛈️","Storm","ঝড়","तूफान","عاصفة","Tormenta","Tempête","طوفان","暴风雨","嵐","Sturm","Weather"],
+["❄️","Snow","তুষার","बर्फ","ثلج","Nieve","Neige","برف","雪","雪","Schnee","Weather"],
+["🌬️","Wind","বাতাস","हवा","رياح","Viento","Vent","ہوا","风","風","Wind","Weather"]
+];
+
+/* LANGUAGE SETTINGS */
+const languages=[
+ ["🇬🇧 EN","en",1],
+ ["🇧🇩 BN","bn",2],
+ ["🇮🇳 HI","hi",3],
+ ["🇸🇦 AR","ar",4],
+ ["🇪🇸 ES","es",5],
+ ["🇫🇷 FR","fr",6],
+ ["🇵🇰 UR","ur",7],
+ ["🇨🇳 ZH","zh",8],
+ ["🇯🇵 JA","ja",9],
+ ["🇩🇪 DE","de",10]
+];
+
+const voiceCodes={
+ en:"en-US",bn:"bn-BD",hi:"hi-IN",ar:"ar-SA",
+ es:"es-ES",fr:"fr-FR",ur:"ur-PK",zh:"zh-CN",
+ ja:"ja-JP",de:"de-DE"
+};
+
+let selectedLanguage="en";
+let currentCategory="All";
+let autoRunning=true;
+let scrollTimer=null;
+
+const track=document.getElementById("languageTrack");
+const grid=document.getElementById("wordGrid");
+const area=document.getElementById("gridArea");
+
+/* TWO COPIES FOR SMOOTH MOVING BAR */
+function makeLanguageButtons(){
+ [...languages,...languages].forEach((item,index)=>{
+  const b=document.createElement("button");
+  b.className="lang";
+  b.textContent=item[0];
+  b.dataset.lang=item[1];
+  if(item[1]==="en")b.classList.add("active");
+  b.onclick=()=>{
+   selectedLanguage=item[1];
+   document.querySelectorAll(".lang").forEach(x=>{
+    x.classList.toggle("active",x.dataset.lang===selectedLanguage);
+   });
+   updateDisplay();
+  };
+  track.appendChild(b);
+ });
+}
+makeLanguageButtons();
+
+/* DISPLAY WORDS */
+function showWords(list){
+ grid.innerHTML="";
+ if(!list.length){
+  grid.innerHTML='<div class="empty">😕 No words found!<br>Try another search.</div>';
+ }
+ list.forEach(w=>{
+  const card=document.createElement("div");
+  card.className="word-card";
+  const translated=w[languages.find(x=>x[1]===selectedLanguage)[2]];
+  card.innerHTML=`
+   <div class="picture">${w[0]}</div>
+   <div class="word-title">${translated}</div>
+   <div class="english">${w[1]}</div>
+   <div class="bangla">${w[2]}</div>
+  `;
+  card.onclick=()=>speak(translated);
+  grid.appendChild(card);
+ });
+ document.getElementById("count");
+ area.scrollTop=0;
+}
+
+/* SEARCH AND CATEGORY */
+function updateDisplay(){
+ const query=document.getElementById("search").value.toLowerCase().trim();
+ const langIndex=languages.find(x=>x[1]===selectedLanguage)[2];
+
+ const filtered=words.filter(w=>{
+  const categoryOK=currentCategory==="All"||w[11]===currentCategory;
+  const searchOK=w.some(v=>String(v).toLowerCase().includes(query));
+  return categoryOK&&searchOK;
+ });
+ showWords(filtered);
+}
+
+function setCategory(cat,button){
+ currentCategory=cat;
+ document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ updateDisplay();
+}
+
+document.getElementById("search").addEventListener("input",updateDisplay);
+
+function clearSearch(){
+ document.getElementById("search").value="";
+ currentCategory="All";
+ document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+ document.querySelector(".categories button").classList.add("active");
+ updateDisplay();
+}
+
+/* LANGUAGE PRONUNCIATION */
+function speak(text){
+ if(!("speechSynthesis" in window)){
+  alert("Your browser does not support speech.");
+  return;
+ }
+ speechSynthesis.cancel();
+ const voice=new SpeechSynthesisUtterance(text);
+ voice.lang=voiceCodes[selectedLanguage];
+ voice.rate=0.78;
+ voice.pitch=1.12;
+ speechSynthesis.speak(voice);
+}
+
+/* AUTOMATIC SCROLL */
+function startAuto(){
+ clearInterval(scrollTimer);
+ scrollTimer=setInterval(()=>{
+  if(!autoRunning)return;
+  if(document.getElementById("search").value.trim())return;
+  if(area.scrollHeight<=area.clientHeight)return;
+  area.scrollTop+=1;
+  if(area.scrollTop+area.clientHeight>=area.scrollHeight-2){
+   area.scrollTop=0;
+  }
+ },45);
+}
+
+/* STOP AUTOMATIC SCROLL WHEN USER TOUCHES */
+function stopAuto(){
+ autoRunning=false;
+}
+area.addEventListener("touchstart",stopAuto,{passive:true});
+area.addEventListener("wheel",stopAuto,{passive:true});
+area.addEventListener("mousedown",stopAuto);
+
+showWords(words);
+startAuto();
+</script>
+</body>
+</html>
