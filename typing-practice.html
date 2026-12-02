@@ -1,1 +1,442 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#03aafa">
+<title>SUPER LEARN KIDS - Drag & Write</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100dvh;overflow:hidden;padding:5px;font-family:Arial,sans-serif;background:linear-gradient(140deg,#00c9ff,#6234e9)}
+.app{height:100%;display:flex;flex-direction:column;gap:5px;min-height:0}
+.header{height:40px;min-height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+.brand{font-weight:1000;color:white;font-size:clamp(12px,3vw,18px);text-shadow:0 2px 3px #0752a5}
+.hbtn{width:36px;height:36px;border:3px solid white;border-radius:50%;color:white;font-size:18px;background:linear-gradient(#48caff,#0758d9);box-shadow:0 3px 0 #073b88}
+.stars{background:linear-gradient(#ffe95b,#ff9900);padding:7px 12px;border:2px solid white;border-radius:20px;font-weight:900;color:#673900}
+.monitor{flex:1;min-height:85px;background:linear-gradient(145deg,#087df5,#003b9d);border:4px solid #48e5ff;border-radius:19px;padding:6px;box-shadow:0 4px 0 #063d88}
+.screen{height:100%;width:100%;position:relative;overflow:hidden;border:3px solid #9af5ff;border-radius:12px;background:linear-gradient(145deg,#baf4ff,#73dfff,#b5f8e9)}
+.hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#2673ad;font-size:13px;font-weight:bold;pointer-events:none}
+.hint.hide{display:none}
+.item{position:absolute;display:flex;align-items:center;justify-content:center;user-select:none;touch-action:none;cursor:grab;z-index:2}
+.item.picture{width:clamp(90px,17vw,140px);height:clamp(85px,16vw,125px);font-size:clamp(65px,12vw,100px);filter:drop-shadow(3px 6px 4px #315b7b88)}
+.item.letter{width:auto;height:auto;padding:0;border:0;background:none;box-shadow:none;color:#ef2525;font-size:clamp(38px,8vw,65px);font-weight:1000;text-shadow:2px 3px 0 white,3px 5px 2px #42658c}
+.actions{height:36px;min-height:36px;display:flex;align-items:center;justify-content:center;gap:9px}
+.actions button{min-width:82px;height:32px;border:2px solid white;border-radius:12px;color:white;font-weight:900;font-size:11px;box-shadow:0 3px 0 #555}
+.delete{background:linear-gradient(#ff7777,#e32323)}
+.clear{background:linear-gradient(#7aff83,#079d35)}
+.reset{background:linear-gradient(#c17aff,#7100cf)}
+.line{height:68px;min-height:68px;display:flex;align-items:center;gap:5px;padding:4px;border:3px solid white;border-radius:16px;box-shadow:0 3px 0 #36508b}
+.picture-line{background:linear-gradient(135deg,#8dff47,#13b75a)}
+.letter-line{background:linear-gradient(135deg,#d78bff,#7822dd)}
+.scroll{height:100%;flex:1;display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;min-width:0;touch-action:pan-x}
+.scroll::-webkit-scrollbar,.small-scroll::-webkit-scrollbar{display:none}
+.arrow{width:29px;min-width:29px;height:43px;border:2px solid white;border-radius:12px;background:linear-gradient(#8bff4b,#13a52b);color:white;font-size:20px;font-weight:bold;box-shadow:0 3px 0 #08752b}
+.tile{flex:0 0 59px;height:57px;border:3px solid white;border-radius:12px;background:linear-gradient(145deg,#fff,#d5efff);box-shadow:0 3px 0 #7c9fcb,inset 0 2px 5px white;display:flex;align-items:center;justify-content:center;font-size:35px;user-select:none;touch-action:pan-x}
+.tile.selected{outline:3px solid #ffb500}
+.small-line{height:35px;min-height:35px;display:flex;gap:5px;overflow:hidden}
+.small-scroll{display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x}
+.cat,.lang{flex:0 0 auto;padding:6px 12px;border:2px solid white;border-radius:11px;color:white;font-size:12px;font-weight:900;background:linear-gradient(#318dff,#0750c3);box-shadow:0 2px 0 #063b87;white-space:nowrap}
+.cat.active,.lang.active{background:linear-gradient(#ffe95b,#ff9000);color:#653000}
+@media(orientation:portrait){
+ .monitor{flex:1.05}
+ .line{height:63px;min-height:63px}
+ .tile{flex-basis:53px;height:52px;font-size:30px}
+ .small-line{height:33px;min-height:33px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header class="header">
+ <button class="hbtn" onclick="resetBoard()">⌂</button>
+ <div class="brand">⭐ SUPER LEARN KIDS</div>
+ <div class="stars">⭐ <span id="score">0</span></div>
+ <button class="hbtn" onclick="speak()">🔊</button>
+</header>
+
+<section class="monitor">
+ <div class="screen" id="screen">
+  <div class="hint" id="hint">🌟</div>
+ </div>
+</section>
+
+<div class="actions">
+ <button class="delete" onclick="deleteSelected()">🗑 DELETE</button>
+ <button class="clear" onclick="clearLetters()">✏️ CLEAR</button>
+ <button class="reset" onclick="resetBoard()">↻ RESET</button>
+</div>
+
+<!-- PICTURE LINE -->
+<div class="line picture-line">
+ <button class="arrow" onclick="scrollLine('pictureTray',-1)">❮</button>
+ <div class="scroll" id="pictureTray"></div>
+ <button class="arrow" onclick="scrollLine('pictureTray',1)">❯</button>
+</div>
+
+<!-- CATEGORY LINE -->
+<div class="small-line">
+ <div class="small-scroll" id="categoryTray"></div>
+</div>
+
+<!-- LETTER LINE -->
+<div class="line letter-line">
+ <button class="arrow" onclick="scrollLine('letterTray',-1)">❮</button>
+ <div class="scroll" id="letterTray"></div>
+ <button class="arrow" onclick="scrollLine('letterTray',1)">❯</button>
+</div>
+
+<!-- LANGUAGE LINE -->
+<div class="small-line">
+ <div class="small-scroll" id="languageTray"></div>
+</div>
+
+</div>
+
+<script>
+
+/* 200 PICTURE ITEMS - 10 CATEGORIES */
+
+const groups={
+"প্রাণী":[
+"🐘","🦁","🐯","🐱","🐶","🐼","🐻","🐨","🐵","🦊",
+"🐺","🐮","🐷","🐸","🐰","🦌","🐪","🐫","🦒","🦓"],
+"পাখি":[
+"🦜","🦚","🦢","🦩","🦉","🦅","🦆","🐓","🐔","🐧",
+"🐦","🕊️","🦃","🐤","🐣","🪿","🐥","🦆","🦜","🦢"],
+"ফল":[
+"🍎","🍏","🍐","🍊","🍋","🍌","🍉","🍇","🍓","🫐",
+"🍒","🍑","🥭","🍍","🥥","🥝","🍈","🍅","🍎","🍌"],
+"সবজি":[
+"🥕","🥔","🍆","🥒","🥬","🥦","🌽","🌶️","🫑","🧄",
+"🧅","🍄","🥑","🍠","🥗","🥜","🫛","🥕","🥔","🥦"],
+"ফুল":[
+"🌹","🌷","🌻","🌼","🌺","🌸","💐","🪷","🏵️","🥀",
+"🪻","🌱","🌿","☘️","🍀","🌾","🌵","🪴","🌳","🌲"],
+"যানবাহন":[
+"🚗","🚕","🚙","🚌","🚎","🚐","🚑","🚒","🚓","🚚",
+"🚛","🚜","🏍️","🚲","🛵","✈️","🚁","🚢","⛵","🚀"],
+"প্রকৃতি":[
+"🌳","🌲","🌴","🌵","🌾","🌿","🍃","🍂","🍁","🌻",
+"🌞","🌈","☁️","🌧️","⛈️","❄️","🌊","🔥","🌙","⭐"],
+"সমুদ্র প্রাণী":[
+"🐬","🐳","🐋","🦈","🐟","🐠","🐡","🦀","🦞","🦐",
+"🦑","🐙","🪼","🦭","🐢","🐚","🪸","🐬","🐟","🦈"],
+"খাবার":[
+"🍞","🥐","🥖","🧀","🥚","🍳","🥞","🧇","🥓","🍔",
+"🍟","🍕","🌭","🥪","🌮","🌯","🍜","🍚","🍰","🍦"],
+"বাড়ির জিনিস":[
+"🪑","🛏️","🛋️","🚪","🪟","🪞","💡","🕯️","📺","📻",
+"🧸","🪆","🧹","🧺","🧴","🪥","🧼","🪣","🖼️","⏰"]
+};
+
+/* PICTURE CATEGORY BUTTONS */
+
+const pictureTray=document.getElementById("pictureTray");
+const categoryTray=document.getElementById("categoryTray");
+const screen=document.getElementById("screen");
+const hint=document.getElementById("hint");
+const letterTray=document.getElementById("letterTray");
+
+let currentCategory="প্রাণী";
+let currentLanguage="en";
+let selectedItem=null;
+let selectedPicture=null;
+let score=0;
+
+function showPictures(category){
+ currentCategory=category;
+ pictureTray.innerHTML="";
+
+ groups[category].forEach((emoji,i)=>{
+  const el=document.createElement("div");
+  el.className="tile";
+  el.textContent=emoji;
+  el.dataset.emoji=emoji;
+
+  el.addEventListener("pointerdown",e=>{
+   startGesture(e,el,"picture",emoji,pictureTray);
+  });
+
+  pictureTray.appendChild(el);
+ });
+}
+
+Object.keys(groups).forEach((category,i)=>{
+ const b=document.createElement("button");
+ b.className="cat"+(i===0?" active":"");
+ b.textContent=category;
+ b.onclick=()=>{
+  document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  showPictures(category);
+ };
+ categoryTray.appendChild(b);
+});
+
+showPictures(currentCategory);
+
+/* TEN LANGUAGE OPTIONS */
+
+const languages=[
+ {id:"en",name:"English",flag:"🇬🇧"},
+ {id:"bn",name:"বাংলা",flag:"🇧🇩"},
+ {id:"ar",name:"العربية",flag:"🇸🇦"},
+ {id:"hi",name:"हिन्दी",flag:"🇮🇳"},
+ {id:"es",name:"Español",flag:"🇪🇸"},
+ {id:"fr",name:"Français",flag:"🇫🇷"},
+ {id:"ur",name:"اردو",flag:"🇵🇰"},
+ {id:"zh",name:"中文",flag:"🇨🇳"},
+ {id:"ja",name:"日本語",flag:"🇯🇵"},
+ {id:"de",name:"Deutsch",flag:"🇩🇪"}
+];
+
+const alphabets={
+ en:"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""),
+ bn:"অআইঈউঊঋএঐওঔকখগঘঙচছজঝঞটঠডঢণতথদধনপফবভমযরলশষসহড়ঢ়য়ৎা িীুূৃেৈোৌংঃঁ্ৗ়".replaceAll(" ","").split(""),
+ ar:"ابتثجحخدذرزسشصضطظعغفقكلمنهوي".split(""),
+ hi:"अआइईउऊऋएऐओऔकखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसह".split(""),
+ es:"ABCDEFGHIJKLMNÑOPQRSTUVWXYZ".split(""),
+ fr:"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""),
+ ur:"ابتثجحخدذرزسشصضطظعغفقکلمنہوی".split(""),
+ zh:"一二三四五六七八九十大小中上下左右天地人日月水火山木".split(""),
+ ja:"あいうえおかきくけこさしすせそたちつてとなにぬねの".split(""),
+ de:"ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜß".split(""),
+ numbers:"0123456789".split(""),
+ symbols:["+","−","×","÷","=","%","@","#","&","?","!","★","♥","$"]
+};
+
+function showLetters(id){
+ letterTray.innerHTML="";
+ const chars=alphabets[id]||alphabets.en;
+
+ chars.forEach(char=>{
+  const el=document.createElement("div");
+  el.className="tile";
+  el.textContent=char;
+  el.style.color="#ed3429";
+
+  el.addEventListener("pointerdown",e=>{
+   startGesture(e,el,"letter",char,letterTray);
+  });
+
+  letterTray.appendChild(el);
+ });
+}
+
+function showLanguages(){
+ const tray=document.getElementById("languageTray");
+ tray.innerHTML="";
+
+ languages.forEach(l=>{
+  const b=document.createElement("button");
+  b.className="lang"+(l.id==="en"?" active":"");
+  b.textContent=l.flag+" "+l.name;
+
+  b.onclick=()=>{
+   currentLanguage=l.id;
+   document.querySelectorAll(".lang").forEach(x=>x.classList.remove("active"));
+   b.classList.add("active");
+   showLetters(l.id);
+  };
+
+  tray.appendChild(b);
+ });
+
+ const more=document.createElement("button");
+ more.className="lang";
+ more.textContent="123";
+ more.onclick=()=>{
+  currentLanguage="numbers";
+  document.querySelectorAll(".lang").forEach(x=>x.classList.remove("active"));
+  more.classList.add("active");
+  showLetters("numbers");
+ };
+ tray.appendChild(more);
+
+ const sym=document.createElement("button");
+ sym.className="lang";
+ sym.textContent="✦ Symbols";
+ sym.onclick=()=>{
+  currentLanguage="symbols";
+  document.querySelectorAll(".lang").forEach(x=>x.classList.remove("active"));
+  sym.classList.add("active");
+  showLetters("symbols");
+ };
+ tray.appendChild(sym);
+}
+
+showLanguages();
+showLetters("en");
+
+/* SCROLL ARROWS */
+
+function scrollLine(id,dir){
+ document.getElementById(id).scrollBy({
+  left:dir*240,behavior:"smooth"
+ });
+}
+
+/* DRAG AND SCROLL */
+
+let gesture=null;
+
+function startGesture(e,source,type,value,container){
+ if(e.button!==undefined && e.button!==0)return;
+ e.preventDefault();
+
+ const existing=source.classList.contains("item");
+
+ gesture={
+  source,type,value,container,
+  x:e.clientX,y:e.clientY,
+  lastX:e.clientX,
+  existing,
+  startLeft:existing?parseFloat(source.style.left)||0:0,
+  startTop:existing?parseFloat(source.style.top)||0:0,
+  mode:existing?"move":"pending",
+  ghost:null
+ };
+}
+
+document.addEventListener("pointermove",e=>{
+ if(!gesture)return;
+ const g=gesture;
+ const dx=e.clientX-g.x;
+ const dy=e.clientY-g.y;
+
+ if(g.mode==="pending"){
+  if(Math.abs(dx)<7 && Math.abs(dy)<7)return;
+
+  if(Math.abs(dx)>Math.abs(dy)){
+   g.mode="scroll";
+  }else{
+   g.mode="drag";
+   hint.classList.add("hide");
+   g.ghost=document.createElement("div");
+   g.ghost.className="item "+g.type;
+   g.ghost.textContent=g.value;
+   g.ghost.style.position="fixed";
+   g.ghost.style.pointerEvents="none";
+   g.ghost.style.zIndex="9999";
+   document.body.appendChild(g.ghost);
+  }
+ }
+
+ if(g.mode==="scroll"){
+  if(!g.existing){
+   g.container.scrollLeft-=e.clientX-g.lastX;
+  }
+ }
+ else if(g.mode==="drag"){
+  g.ghost.style.left=(e.clientX-35)+"px";
+  g.ghost.style.top=(e.clientY-35)+"px";
+ }
+ else if(g.mode==="move"){
+  const r=screen.getBoundingClientRect();
+  g.source.style.left=Math.max(0,Math.min(
+   g.startLeft+dx,r.width-g.source.offsetWidth
+  ))+"px";
+  g.source.style.top=Math.max(0,Math.min(
+   g.startTop+e.clientY-g.y,r.height-g.source.offsetHeight
+  ))+"px";
+ }
+ g.lastX=e.clientX;
+},{passive:false});
+
+document.addEventListener("pointerup",e=>{
+ if(!gesture)return;
+ const g=gesture;
+ const r=screen.getBoundingClientRect();
+
+ if(g.mode==="drag"){
+  const inside=e.clientX>=r.left&&e.clientX<=r.right&&
+               e.clientY>=r.top&&e.clientY<=r.bottom;
+
+  if(inside){
+   const el=document.createElement("div");
+   el.className="item "+g.type;
+   el.textContent=g.value;
+   el.style.left=Math.max(0,Math.min(
+    e.clientX-r.left-35,r.width-65
+   ))+"px";
+   el.style.top=Math.max(0,Math.min(
+    e.clientY-r.top-35,r.height-65
+   ))+"px";
+
+   el.addEventListener("pointerdown",ev=>{
+    if(selectedItem)selectedItem.style.outline="";
+    selectedItem=el;
+    el.style.outline="2px dashed #ff9800";
+    startGesture(ev,el,g.type,g.value,screen);
+   });
+
+   screen.appendChild(el);
+   selectedItem=el;
+   if(g.type==="picture")selectedPicture=g.value;
+  }
+  g.ghost.remove();
+ }
+
+ gesture=null;
+});
+
+/* DELETE AND CLEAR */
+
+function deleteSelected(){
+ if(selectedItem){
+  selectedItem.remove();
+  selectedItem=null;
+ }
+}
+
+function clearLetters(){
+ screen.querySelectorAll(".item.letter").forEach(x=>x.remove());
+}
+
+function resetBoard(){
+ screen.querySelectorAll(".item").forEach(x=>x.remove());
+ selectedItem=null;
+ selectedPicture=null;
+ hint.classList.remove("hide");
+}
+
+/* SOUND */
+
+function speak(){
+ if(!selectedPicture)return;
+ const utter=new SpeechSynthesisUtterance(selectedPicture);
+ const codes={
+  en:"en-US",bn:"bn-BD",ar:"ar-SA",hi:"hi-IN",
+  es:"es-ES",fr:"fr-FR",ur:"ur-PK",zh:"zh-CN",
+  ja:"ja-JP",de:"de-DE"
+ };
+ utter.lang=codes[currentLanguage]||"en-US";
+ speechSynthesis.cancel();
+ speechSynthesis.speak(utter);
+}
+
+/* BASIC CHECK */
+
+function checkWord(){
+ const letters=[...screen.querySelectorAll(".item.letter")];
+ letters.sort((a,b)=>parseFloat(a.style.left)-parseFloat(b.style.left));
+ const answer=letters.map(x=>x.textContent).join("");
+
+ if(!answer){
+  alert("অক্ষর টেনে আনুন!");
+  return;
+ }
+
+ if(!selectedPicture){
+  alert("প্রথমে একটি ছবি বসান!");
+  return;
+ }
+
+ alert("আপনার লেখা: "+answer);
+}
+
+</script>
+</body>
+</html>
